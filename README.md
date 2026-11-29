@@ -86,7 +86,7 @@ Riferimenti: struttura workspace, `.gitignore`, `.github/workflows/*`, `.github/
 | pip | installazione dipendenze Python | versione recente |
 | Java | Allure CLI e workflow report | 17 consigliata |
 | Allure CLI | generazione e apertura report | 2.x compatibile |
-| Node.js + npm | Playwright JS, hook di delega degli agenti custom | 18+ consigliata |
+| Node.js + npm | Playwright JS, script del runtime ACE | 18+ consigliata |
 | jq | parsing JSON nei workflow Linux | richiesto in CI FdR e AI report analysis |
 
 Dipendenze Python principali presenti nel progetto:
@@ -1039,6 +1039,12 @@ Riferimenti: `scenario_parser.py`, `.github/workflows/landing_pages.yaml`.
 Indici degli asset AI: [agenti](.github/agents/README.md),
 [skill](.github/skills/README.md), [istruzioni](.github/instructions/README.md)
 e [profili](.github/profiles/README.md), con scope, modalita d'uso ed esempi.
+
+Le [deleghe degli agenti](.github/agents/README.md#deleghe-procedurali) seguono
+descrizioni, guardrail e workflow: verificare identità registrata, scope,
+autorizzazioni correnti ed evidenze a ogni passaggio. Questi vincoli sono
+procedurali, non una garanzia deterministica del runtime; `agents` configura
+le deleghe in Local, non in Copilot.
 
 Per tradurre uno Use Case (UC) in feature, seguire il
 [workflow UC](docs/use-cases/uc-workflow.md): esplicitare il focus funzionale,
