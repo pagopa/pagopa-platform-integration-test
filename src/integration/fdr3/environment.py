@@ -144,6 +144,7 @@ def after_scenario(context, scenario):
 
 
 def after_feature(context, feature):
+    """Run after each feature and clear feature-scoped revision state."""
     LOGGER.info("after_feature: %s", getattr(feature, "name", "<unnamed>"))
     # Nothing heavy here; clients stay alive for the test run
     clear_transient(context)
@@ -203,6 +204,16 @@ def clear_transient(context):
     context.sum_payments = None
     context.sender = None
     context.receiver = None
+    clear_revision_state(context)
+
+
+def clear_revision_state(context):
+    """Clear revision markers from runtime context state."""
+    vars_map = getattr(context, "vars", None)
+    if isinstance(vars_map, dict):
+        vars_map.pop("revision", None)
+    if hasattr(context, "expected_revision"):
+        delattr(context, "expected_revision")
 
 
 def clear_context(context):
