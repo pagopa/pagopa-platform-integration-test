@@ -14,20 +14,30 @@ Funzionalità: Invio di un flusso con la modalità legacy e recupero con la moda
   @fdrhybrid_002_01 @positive
   Schema dello scenario: Il PSP invia un flusso con la modalità legacy e l'EC lo recupera con la modalità nuova
     Dato che il flusso contiene <numero_pagamenti> pagamenti con importi <importi>, esiti <esiti> e indici di trasferimento <indici_trasferimento>
+
+    # Fase 1: invio con modalità legacy
     Quando il PSP invia il flusso con la modalità legacy
-    Allora la piattaforma convalida l'invio, conserva il flusso e risponde con esito positivo
-    Quando l'EC consulta con la modalità nuova l'elenco dei flussi pubblicati del PSP
-    Allora l'elenco contiene il flusso associato al PSP mittente entro il tempo massimo previsto dalla conferma dell'invio
-    E la voce del flusso riporta la revisione prevista
-    Quando l'EC richiede il dettaglio del flusso individuato
-    Allora l'EC riceve il dettaglio del flusso pubblicato
-    E l'identificativo del flusso recuperato è uguale a quello inviato
-    E la data e ora del flusso e il giorno di regolamento sono uguali a quelli inviati, senza spostamento del giorno di calendario
+    Allora la piattaforma convalida l'invio e conserva il flusso con i seguenti valori:
+      | attributo        | valore atteso                 |
+      | esito invio      | positivo                      |
+      | conservazione    | flusso conservato             |
+      | numero pagamenti | <numero_pagamenti>            |
+
+    # Fase 2: recupero con modalità nuova
+    Quando l'EC consulta con la modalità nuova l'elenco dei flussi pubblicati del PSP e richiede il dettaglio del flusso individuato
+    Allora l'EC riceve il dettaglio del flusso entro il tempo massimo previsto dalla conferma dell'invio con i seguenti valori:
+      | attributo             | valore atteso                                                      |
+      | presenza in elenco    | entro il tempo massimo previsto dalla conferma dell'invio          |
+      | revisione             | prevista                                                           |
+      | identificativo        | uguale a quello inviato                                            |
+      | data e ora            | uguale a quelle inviate                                            |
+      | giorno di regolamento | uguale a quello inviato, senza spostamento di giorno               |
+      | numero pagamenti      | <numero_pagamenti>                                                 |
+      | importo totale        | uguale a quello inviato e a quello ricostruito dai pagamenti recuperati |
+
+    # Fase 3: recupero dei pagamenti
     Quando l'EC richiede i pagamenti del flusso
-    Allora l'EC ottiene tutti i pagamenti del flusso
-    E il numero e l'importo totale dichiarati sono uguali a quelli inviati e a quelli ricostruiti dai pagamenti recuperati
-    E i pagamenti recuperati sono tutti e soli quelli inviati, senza mancanti, duplicati o aggiunti
-    E per ogni pagamento importo, esito, indice di trasferimento e giorno dell'esito sono uguali a quelli inviati
+    Allora l'EC ottiene tutti i pagamenti del flusso, senza mancanti, duplicati o aggiunti, e per ogni pagamento importo, esito, indice di trasferimento e giorno dell'esito sono uguali a quelli inviati
 
     Esempi:
       | numero_pagamenti | importi                                | esiti                                                                                              | indici_trasferimento |
