@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <title>🤖 AI Analysis · FDR-3 - AGGREGATE NRT ANALYSIS · 2026-11-30_14:18:37</title>
+  <title>🤖 AI Analysis · FDR-3 - AGGREGATE NRT ANALYSIS · 2026-11-30_16:29:29</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
@@ -63,7 +63,7 @@
 
 <header class="hero">
   <h1 class="display-6">🤖 AI Analysis · FDR-3 - AGGREGATE NRT ANALYSIS</h1>
-  <p class="lead mb-1">Run: <code>2026-11-30_14:18:37</code></p>
+  <p class="lead mb-1">Run: <code>2026-11-30_16:29:29</code></p>
   
 </header>
 
@@ -80,7 +80,7 @@
 </footer>
 
 <script>
-  const markdown = "## Suite: fdr3\n\n# 1. Creazione della revisione 3\n- **status**: failed\n- **fullName**: `Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione: Creazione della revisione 3`\n- **message**: AssertionError: FAILED SUB-STEP: Dato che lo scenario \"Pubblicazione della revisione 2\" \u00e8 stato eseguito con successo... Flow with ID not found (FDR-3001)\n- **trace**:\n```\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status\n```\n### Root cause\nThe referenced reporting flow ID does not exist in the database, causing a 404 Not Found (FDR-3001) during prerequisite step execution.\n### Category\ntest data\n### Recommended action\nEnsure that prerequisite flows are correctly created and seeded before executing dependent revision workflows.\n\n---\n\n# 2. Pubblicazione della revisione 2\n- **status**: failed\n- **fullName**: `Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione: Pubblicazione della revisione 2`\n- **message**: AssertionError: FAILED SUB-STEP: Dato che lo scenario \"Creazione della revisione 2 confermata\" \u00e8 stato eseguito con successo... Flow with ID not found (FDR-3001)\n- **trace**:\n```\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status\n```\n### Root cause\nPrerequisite flow ID is missing or expired, leading to a 404 Not Found error when attempting to publish revision 2.\n### Category\ntest data\n### Recommended action\nVerify test setup steps to ensure flow creation precedes publication steps within the same test context.\n\n---\n\n# 3. Aggiunta di 2 pagamenti alla revisione 2\n- **status**: failed\n- **fullName**: `Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione: Aggiunta di 2 pagamenti alla revisione 2`\n- **message**: AssertionError: FAILED SUB-STEP: Dato che lo scenario \"Verifica revisione dopo prima pubblicazione\" \u00e8 stato eseguito con successo... Flow with ID not found (FDR-3001)\n- **trace**:\n```\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status\n```\n### Root cause\nThe target flow for adding payments cannot be found, resulting in error FDR-3001.\n### Category\ntest data\n### Recommended action\nCheck test execution order and ensure state persistence between dependent feature scenarios.\n\n### Common patterns\nAll failures across the suite stem from missing flow IDs (error FDR-3001, HTTP 404) during prerequisite verification steps in chained Behave scenarios.\n\n## Cross-suite correlation\n- **Shared Root Causes**: Failures are predominantly driven by missing test data or broken setup dependencies where preceding flows are not found in the target environment.\n- **Recommended Action**: Review test data setup scripts and environment cleanup routines to guarantee reliable state propagation across dependent test steps.";
+  const markdown = "## Suite: fdr3\n\nNo test failures were found in the FDR-3 suite, but execution completeness and skipped tests should be confirmed.\n\n## Cross-suite correlation\n\nNo cross-suite failure patterns could be identified as only a single suite report was provided with no recorded failures.";
   const target = document.getElementById('analysis-content');
   if (markdown && markdown.trim().length > 0) {
     target.innerHTML = marked.parse(markdown);
