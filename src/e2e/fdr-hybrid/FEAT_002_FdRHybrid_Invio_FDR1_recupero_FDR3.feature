@@ -15,7 +15,7 @@ Funzionalità: Invio di un flusso con la modalità legacy e recupero con la moda
   Schema dello scenario: Il PSP invia un flusso con la modalità legacy e l'EC lo recupera con la modalità nuova
     Dato che il flusso contiene <numero_pagamenti> pagamenti con importi <importi>, esiti <esiti> e indici di trasferimento <indici_trasferimento>
 
-    # Fase 1: invio con modalità legacy
+    # Phase 1: submission with the legacy mode
     Quando il PSP invia il flusso con la modalità legacy
     Allora la piattaforma convalida l'invio e conserva il flusso con i seguenti valori:
       | attributo        | valore atteso                 |
@@ -23,7 +23,7 @@ Funzionalità: Invio di un flusso con la modalità legacy e recupero con la moda
       | conservazione    | flusso conservato             |
       | numero pagamenti | <numero_pagamenti>            |
 
-    # Fase 2: recupero con modalità nuova
+    # Phase 2: retrieval with the new mode
     Quando l'EC consulta con la modalità nuova l'elenco dei flussi pubblicati del PSP e richiede il dettaglio del flusso individuato
     Allora l'EC riceve il dettaglio del flusso entro il tempo massimo previsto dalla conferma dell'invio con i seguenti valori:
       | attributo             | valore atteso                                                      |
@@ -35,7 +35,7 @@ Funzionalità: Invio di un flusso con la modalità legacy e recupero con la moda
       | numero pagamenti      | <numero_pagamenti>                                                 |
       | importo totale        | uguale a quello inviato e a quello ricostruito dai pagamenti recuperati |
 
-    # Fase 3: recupero dei pagamenti
+    # Phase 3: payment retrieval
     Quando l'EC richiede i pagamenti del flusso
     Allora l'EC ottiene tutti i pagamenti del flusso, senza mancanti, duplicati o aggiunti, e per ogni pagamento importo, esito, indice di trasferimento e giorno dell'esito sono uguali a quelli inviati
 

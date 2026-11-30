@@ -14,7 +14,7 @@ Funzionalità: Pubblicazione di un flusso con la modalità nuova e recupero con 
   Schema dello scenario: Il PSP pubblica un flusso con la modalità nuova e l'EC lo recupera con la modalità legacy
     Dato che il flusso contiene <numero_pagamenti> pagamenti con importi <importi>, esiti <esiti> e indici di trasferimento <indici_trasferimento>
 
-    # Fase 1: pubblicazione con modalità nuova
+    # Phase 1: publication with the new mode
     Quando il PSP crea il flusso con la modalità nuova, aggiunge i pagamenti e lo pubblica
     Allora la piattaforma conferma la pubblicazione con i seguenti valori:
       | attributo        | valore atteso                                |
@@ -23,7 +23,7 @@ Funzionalità: Pubblicazione di un flusso con la modalità nuova e recupero con 
       | numero pagamenti | <numero_pagamenti>                           |
       | importo totale   | uguale alla somma degli importi dichiarati   |
 
-    # Fase 2: recupero con modalità legacy
+    # Phase 2: retrieval with the legacy mode
     Quando l'EC consulta con la modalità legacy l'elenco dei flussi del PSP e richiede il flusso individuato
     Allora l'EC riceve il flusso entro il tempo massimo previsto dalla conferma con i seguenti valori:
       | attributo             | valore atteso                                                  |
@@ -35,7 +35,7 @@ Funzionalità: Pubblicazione di un flusso con la modalità nuova e recupero con 
       | numero pagamenti      | <numero_pagamenti>                                             |
       | importo totale        | uguale a quello pubblicato e a quello ricostruito dai pagamenti |
 
-    # Fase 3: verifica pagamento per pagamento
+    # Phase 3: payment-by-payment verification
     Quando l'EC ottiene i pagamenti ricevuti dal flusso
     Allora i pagamenti ricevuti sono tutti e soli quelli pubblicati, senza mancanti né duplicati, e per ogni pagamento importo, esito, indice di trasferimento e giorno dell'esito sono uguali a quelli pubblicati
 
