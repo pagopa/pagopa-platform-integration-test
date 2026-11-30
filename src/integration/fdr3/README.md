@@ -67,7 +67,17 @@ Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "None" c
 ```
 
 I payload di creazione usano `$tot_payments$` e `$sum_payments$`. Gli step
-che impostano questi valori devono precedere lo step del payload.
+che impostano questi valori devono precedere lo step del payload. Un valore
+assente o `None` (gli hook lo azzerano a ogni scenario) è trattato come non
+fornito: alla creazione del flusso i placeholder `$tot_payments$`,
+`$sum_payments$`, `$totPayments$` e `$sumPayments$` valgono `1`; nella
+sostituzione generica i placeholder numerici non risolti valgono `0`. I valori
+impostati esplicitamente dagli step hanno sempre la precedenza.
+
+Prima e dopo ogni scenario, e alla chiusura di ogni feature, gli hook
+(`clear_transient`) rimuovono lo stato `revision` da `context.vars`, così la
+revisione verificata in uno scenario non viene riusata dal successivo: senza
+`revision` la richiesta di lettura usa la revisione `1`.
 
 Lo step `E un payload di creazione FdR create_payload`, senza blocco
 `""" ... """`, carica il template `TEST_DATA.create_payload` da
