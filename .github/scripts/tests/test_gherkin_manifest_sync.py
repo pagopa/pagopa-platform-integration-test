@@ -336,6 +336,8 @@ def test_renamed_file_keeps_id_and_drops_retired_fields(sync, tmp_path):
     assert entry == {
         "id": "FEAT_001_Checkout",
         "path": "features/moved/login_renamed.feature",
+        "raw": sync._raw_url("src/e2e/checkout/features/moved/login_renamed.feature"),
+        "tags": ["@FEAT_001_Checkout"],
     }
 
 
@@ -361,6 +363,8 @@ def test_header_id_change_removes_legacy_status_and_estimate(sync, tmp_path):
     assert entry == {
         "id": "FEAT_007_Checkout",
         "path": "features/login.feature",
+        "raw": sync._raw_url("src/e2e/checkout/features/login.feature"),
+        "tags": ["@FEAT_001_Checkout"],
     }
 
 
@@ -492,13 +496,24 @@ def test_quote_escapes_backslash_and_double_quote(sync):
 # ---------------------------------------------------------------- validation
 
 
+VALID_RAW = (
+    "https://raw.githubusercontent.com/pagopa/pagopa-platform-integration-test/main/"
+    "src/integration/wisp/features/a.feature"
+)
+
+
 def valid_manifest() -> dict:
     """Return a minimal manifest that passes every rule, as a fresh dictionary."""
     return {
         "version": 1,
         "suites": [
             {"id": "wisp", "root": "src/integration/wisp", "test_type": "integration",
-             "nrt": True, "features": [{"id": "F_1", "path": "features/a.feature"}]}
+             "nrt": True, "features": [{
+                 "id": "F_1",
+                 "path": "features/a.feature",
+                 "raw": VALID_RAW,
+                 "tags": ["@wisp", "@positive"],
+             }]}
         ],
     }
 
@@ -533,6 +548,17 @@ VALIDATION_CASES = [
     ("retired estimate", lambda d: d["suites"][0]["features"][0].update(estimate_days=1)),
     ("retired suite status", lambda d: d["suites"][0].update(enabled=False)),
     ("retired feature status", lambda d: d["suites"][0]["features"][0].update(enabled=False)),
+    ("feature raw missing", lambda d: d["suites"][0]["features"][0].pop("raw")),
+    ("feature raw on another branch", lambda d: d["suites"][0]["features"][0].update(
+        raw=VALID_RAW.replace("/main/", "/feature-x/"))),
+    ("feature raw not on raw.githubusercontent.com", lambda d: d["suites"][0]["features"][0].update(
+        raw="https://github.com/pagopa/x/blob/main/src/integration/wisp/features/a.feature")),
+    ("feature raw pointing to another path", lambda d: d["suites"][0]["features"][0].update(
+        raw=VALID_RAW.replace("a.feature", "b.feature"))),
+    ("feature tags missing", lambda d: d["suites"][0]["features"][0].pop("tags")),
+    ("feature tags not a list", lambda d: d["suites"][0]["features"][0].update(tags="@wisp")),
+    ("feature tag without '@'", lambda d: d["suites"][0]["features"][0].update(tags=["wisp"])),
+    ("feature tags repeat a tag", lambda d: d["suites"][0]["features"][0].update(tags=["@wisp", "@wisp"])),
     ("full path repeated in another suite", lambda d: d["suites"].append(
         {"id": "other", "root": "src/integration/wisp", "features": [{"id": "Y", "path": "features/a.feature"}]})),
 ]
@@ -583,12 +609,12 @@ def test_second_consecutive_run_does_not_modify_the_file(sync, tmp_path, capsys)
 
 @pytest.mark.skipif(not (REPO_ROOT / "src").is_dir(), reason="src/ is not part of this checkout")
 def test_real_repository_produces_the_expected_manifest_in_memory(sync):
-    """On the real src/ tree all 11 suites and 44 features have valid unique ids."""
+    """On the real src/ tree all 13 suites and 48 features have valid unique ids, raw addresses and tags."""
     discovered = sync.discover_suites(REPO_ROOT)
     registry = sync.load_registry(REPO_ROOT / REGISTRY)
     suites, _changes = sync.reconcile_suites([], discovered, REPO_ROOT, registry)
-    assert len(suites) == 11
-    assert sum(len(suite["features"]) for suite in suites) == 44
+    assert len(suites) == 13
+    assert sum(len(suite["features"]) for suite in suites) == 48
     assert sync.validate_manifest({"version": 1, "suites": suites}) == []
     assert {suite["id"] for suite in suites if suite["nrt"]} == {"checkout", "fdr3", "wisp"}
     assert {suite["id"] for suite in suites if suite["test_type"] == "tas"} == {
@@ -599,3 +625,73 @@ def test_real_repository_produces_the_expected_manifest_in_memory(sync):
         assert len(ids) == len(set(ids))
         for entry in suite["features"]:
             assert (REPO_ROOT / suite["root"] / entry["path"]).is_file()
+
+
+# ---------------------------------------------------------------- raw address and tags
+
+
+def test_feature_tags_are_distinct_and_in_order_of_appearance(sync, tmp_path):
+    """Feature and scenario tags are listed once, in first-appearance order; comments and docstrings are skipped."""
+    text = (
+        "# qa-hub: FEAT_001_Checkout\n"
+        "@checkout @positive # comment after tags\n"
+        "# @commented_out\n"
+        "@negative @checkout\n"
+        "Feature: Esempio\n"
+        "  Scenario: uno\n"
+        "    Given qualcosa\n"
+        '    """\n'
+        "    @not_a_tag\n"
+        '    """\n'
+        "  @positive @extra\n"
+        "  Scenario: due\n"
+    )
+    path = write(tmp_path / "a.feature", text)
+    assert sync._feature_tags(path) == ["@checkout", "@positive", "@negative", "@extra"]
+
+
+def test_raw_address_encodes_path_and_follows_github_repository(sync, monkeypatch):
+    """The raw address points at main, percent-encodes each path character and honours GITHUB_REPOSITORY."""
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+    path = "src/e2e/checkout/features/FEAT 005 - dell'EC.feature"
+    assert sync._raw_url(path) == (
+        "https://raw.githubusercontent.com/pagopa/pagopa-platform-integration-test/main/"
+        "src/e2e/checkout/features/FEAT%20005%20-%20dell%27EC.feature"
+    )
+    monkeypatch.setenv("GITHUB_REPOSITORY", "fork-owner/fork-repo")
+    assert sync._raw_url(path).startswith("https://raw.githubusercontent.com/fork-owner/fork-repo/main/src/")
+
+
+def test_tags_change_with_the_feature_and_are_logged(sync, tmp_path, capsys):
+    """A new tag in a feature file updates its tags on the next run; a second run changes nothing."""
+    base_repo(tmp_path)
+    run_sync(sync, tmp_path)
+    write(
+        tmp_path / "src/e2e/checkout/features/login.feature",
+        feature("FEAT_001_Checkout") + "\n  @added\n  Scenario: tre\n",
+    )
+    capsys.readouterr()
+    assert run_sync(sync, tmp_path) == 0
+    assert "tags updated" in capsys.readouterr().out
+    entry = suite_by_id(read_manifest(tmp_path), "checkout")["features"][0]
+    assert entry["tags"] == ["@FEAT_001_Checkout", "@added"]
+    assert run_sync(sync, tmp_path) == 0
+    assert "manifest unchanged" in capsys.readouterr().out
+
+
+def test_manifest_without_raw_and_tags_is_completed_on_next_run(sync, tmp_path):
+    """A manifest written before raw and tags existed is accepted and completed without manual steps."""
+    base_repo(tmp_path)
+    run_sync(sync, tmp_path)
+
+    def drop_new_fields(data):
+        """Remove the fields that older manifests do not have."""
+        for entry in suite_by_id(data, "checkout")["features"]:
+            entry.pop("raw")
+            entry.pop("tags")
+
+    edit_manifest(tmp_path, drop_new_fields)
+    assert run_sync(sync, tmp_path) == 0
+    entry = suite_by_id(read_manifest(tmp_path), "checkout")["features"][0]
+    assert entry["tags"] == ["@FEAT_001_Checkout"]
+    assert entry["raw"] == sync._raw_url("src/e2e/checkout/features/login.feature")

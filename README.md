@@ -843,6 +843,15 @@ destinato a QA Central Hub (Knowledge Base > Gherkin Feature Files).
   cambia. Il controllo delle convenzioni rifiuta i `.feature` modificati
   fuori dal percorso canonico. Stato e stime appartengono a QA Central Hub e
   non sono campi del manifest.
+- Campi delle feature: oltre a `id` e `path`, ogni feature ha `raw` e `tags`.
+  `raw` è l'indirizzo `https://raw.githubusercontent.com/<repository>/main/<path>`
+  del file sul branch `main`, con ogni segmento percent-encoded (uno spazio
+  diventa `%20`); `<repository>` è `GITHUB_REPOSITORY` in GitHub Actions,
+  altrimenti `pagopa/pagopa-platform-integration-test`. `tags` elenca i tag `@`
+  presenti nel file, senza ripetizioni e nell'ordine della prima comparsa; sono
+  inclusi i tag di feature e di scenario, mentre commenti e docstring sono
+  esclusi. Entrambi si ricalcolano a ogni rigenerazione, come `id`, e i manifest
+  precedenti senza questi campi vengono completati automaticamente.
 - Metadati delle suite: `test_type` e `nrt` sono sempre presenti e ricalcolati
   a ogni rigenerazione. `test_type` deriva dal percorso `src/<tipo>/<suite>`:
   `api`, `integration` o `e2e`; le suite chiamate `tas` o con prefisso `tas_`
@@ -861,7 +870,8 @@ destinato a QA Central Hub (Knowledge Base > Gherkin Feature Files).
   per l'ambito, preservando i vecchi tag degli scenari come alias. Una
   modifica manuale al manifest sul branch cumulativo richiede revisione e
   merge della PR prima di rigenerare. Non modificare manualmente `test_type`
-  o `nrt`: la sincronizzazione ripristina i valori derivati dalle fonti.
+  o `nrt`, né `raw` e `tags` delle feature: la sincronizzazione ripristina i
+  valori derivati dalle fonti.
 - Protezioni: se `main` avanza durante la generazione, se il branch riceve un
   push concorrente o se ci sono conflitti, il workflow si ferma senza
   sovrascrivere il branch remoto. Una PR cumulativa che contiene modifiche a

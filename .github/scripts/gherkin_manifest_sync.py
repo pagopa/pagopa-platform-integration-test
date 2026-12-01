@@ -23,6 +23,7 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import yaml
 
@@ -31,6 +32,8 @@ FEATURE_SUFFIX = ".feature"
 FEATURES_FOLDER = "features"
 DEFAULT_MANIFEST = ".github/gherkin-manifest.yml"
 DEFAULT_REGISTRY = ".github/nrt-suites.json"
+DEFAULT_REPOSITORY = "pagopa/pagopa-platform-integration-test"
+RAW_REF = "main"
 MANIFEST_MAX_BYTES = 256 * 1024
 
 SUITE_ID_PATTERN = re.compile(r"[a-z0-9_-]{1,64}")
@@ -41,10 +44,12 @@ QA_HUB_HEADER_MARKER_PATTERN = re.compile(r"^#\s*qa-hub\b", re.IGNORECASE)
 FEATURE_KEYWORD_PATTERN = re.compile(r"^\s*(?:Feature|Funzionalità|Funzionalita)\s*:", re.IGNORECASE)
 FEATURE_TAG_PATTERN = re.compile(r"@([A-Za-z0-9_-]+)")
 LEGACY_FEATURE_ID_TAG_PATTERN = re.compile(r"_[0-9]{3}(?:_|$)")
+TAG_PATTERN = re.compile(r"@[^\s#]+")
+RAW_URL_PATTERN = re.compile(r"https://raw\.githubusercontent\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/main/.+")
 
 ALLOWED_ROOT_KEYS = {"version", "suites"}
 ALLOWED_SUITE_KEYS = {"id", "label", "root", "test_type", "nrt", "features"}
-ALLOWED_FEATURE_KEYS = {"id", "path"}
+ALLOWED_FEATURE_KEYS = {"id", "path", "raw", "tags"}
 
 HEADER_LINES = [
     "# Gherkin manifest: suites and feature files for QA Central Hub's",
@@ -176,12 +181,50 @@ def discover_suites(repo_root: Path) -> list[DiscoveredSuite]:
     return suites
 
 
-def _feature_id_from_file(feature_file: Path) -> str:
-    """Resolve a feature id from its QA Hub header or legacy tag/filename."""
+def _read_feature_text(feature_file: Path) -> str:
+    """Read a feature file as UTF-8 text, with or without a byte order mark."""
     try:
-        text = feature_file.read_text(encoding="utf-8-sig")
+        return feature_file.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError as exc:
         raise ManifestError(f"{feature_file}: not valid UTF-8 ({exc.reason})") from exc
+
+
+def _feature_tags(feature_file: Path) -> list[str]:
+    """Return the distinct tags written in a feature file, in order of first appearance.
+
+    A tag is an '@' token on a line that starts with '@'. Feature and scenario tags both
+    count. Comment lines, trailing '#' comments and lines inside docstrings are ignored.
+    """
+    tags: list[str] = []
+    in_docstring = False
+    for line in _read_feature_text(feature_file).splitlines():
+        stripped = line.strip()
+        if stripped.count('"""') % 2:
+            in_docstring = not in_docstring
+            continue
+        if in_docstring or not stripped.startswith("@"):
+            continue
+        for token in stripped.split():
+            if token.startswith("#"):
+                break
+            if token not in tags:
+                tags.append(token)
+    return tags
+
+
+def _raw_url(full_path: str) -> str:
+    """Return the raw.githubusercontent.com address of a file on the main branch.
+
+    The repository is GITHUB_REPOSITORY in GitHub Actions and DEFAULT_REPOSITORY
+    elsewhere. Each path segment is percent-encoded, so spaces become '%20'.
+    """
+    repository = os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPOSITORY
+    return f"https://raw.githubusercontent.com/{repository}/{RAW_REF}/{quote(full_path, safe='/')}"
+
+
+def _feature_id_from_file(feature_file: Path) -> str:
+    """Resolve a feature id from its QA Hub header or legacy tag/filename."""
+    text = _read_feature_text(feature_file)
     lines = text.splitlines()
     first_line = lines[0].strip() if lines else ""
     header_lines = [
@@ -337,6 +380,26 @@ def _feature_path_problem(value: Any) -> str | None:
     return None
 
 
+def _raw_problem(value: Any, full_path: str | None) -> str | None:
+    """Return why a raw address is invalid, or None. full_path is checked only when given."""
+    if not isinstance(value, str) or RAW_URL_PATTERN.fullmatch(value) is None:
+        return "must be a raw.githubusercontent.com address on the main branch"
+    if full_path is not None and not value.endswith("/" + quote(full_path, safe="/")):
+        return "must end with the feature path"
+    return None
+
+
+def _tags_problem(value: Any) -> str | None:
+    """Return why a tag list is invalid, or None when it is a list of distinct '@' tags."""
+    if not isinstance(value, list) or not all(
+        isinstance(tag, str) and TAG_PATTERN.fullmatch(tag) for tag in value
+    ):
+        return "must be a list of tags such as '@positive'"
+    if len(set(value)) != len(value):
+        return "must not repeat a tag"
+    return None
+
+
 def _is_exact_int(value: Any, expected: int) -> bool:
     """Tell whether value is the integer expected; booleans are not accepted as integers."""
     return isinstance(value, int) and not isinstance(value, bool) and value == expected
@@ -434,13 +497,25 @@ def validate_manifest(data: Any, *, allow_legacy: bool = False) -> list[str]:
                 feature_ids.add(feature_id.casefold())
 
             path_problem = _feature_path_problem(feature.get("path"))
+            known_path = None
             if path_problem:
                 errors.append(f"{here}: path {path_problem}")
             else:
-                full_path = _join_root(root, feature["path"])
-                if full_path in full_paths:
-                    errors.append(f"{here}: the path '{full_path}' appears twice")
-                full_paths.add(full_path)
+                known_path = _join_root(root, feature["path"])
+                if known_path in full_paths:
+                    errors.append(f"{here}: the path '{known_path}' appears twice")
+                full_paths.add(known_path)
+
+            # Legacy input may hold a stale raw address or tag list, which the sync recomputes,
+            # so only the generated output is checked against the feature path.
+            if "raw" in feature or not allow_legacy:
+                problem = _raw_problem(feature.get("raw"), None if allow_legacy else known_path)
+                if problem:
+                    errors.append(f"{here}: raw {problem}")
+            if "tags" in feature or not allow_legacy:
+                problem = _tags_problem(feature.get("tags"))
+                if problem:
+                    errors.append(f"{here}: tags {problem}")
 
     return errors
 
@@ -461,6 +536,28 @@ def _suite_metadata(
     _, suite_type, name = source_root.split("/")
     test_type = "tas" if name == "tas" or name.startswith("tas_") else suite_type
     return {"test_type": test_type, "nrt": source_root in registry}
+
+
+def _with_feature_details(
+    suite_id: str,
+    root: str,
+    entries: list[dict[str, Any]],
+    repo_root: Path,
+    changes: list[str],
+) -> list[dict[str, Any]]:
+    """Recompute raw and tags of each feature from its file, the same way as the id.
+
+    A change is logged only when the field already existed, so a newly added feature is
+    reported once, as added.
+    """
+    for entry in entries:
+        full_path = _join_root(root, entry["path"])
+        details = {"raw": _raw_url(full_path), "tags": _feature_tags(repo_root / full_path)}
+        for key, value in details.items():
+            if key in entry and entry[key] != value:
+                changes.append(f"feature '{suite_id}/{entry['id']}' {key} updated")
+            entry[key] = value
+    return entries
 
 
 def reconcile_features(
@@ -509,6 +606,7 @@ def reconcile_features(
             changes.append(
                 f"feature '{suite_id}/{entry['id']}' removed: '{entry['path']}' not found"
             )
+        live = _with_feature_details(suite_id, root, live, repo_root, changes)
         return sorted(live, key=lambda item: item["path"].casefold()), changes
 
     listed = {entry["path"] for entry in entries}
@@ -537,6 +635,7 @@ def reconcile_features(
         feature_id = feature_ids[path]
         live.append({"id": feature_id, "path": path})
         changes.append(f"feature '{suite_id}/{feature_id}' added: '{path}'")
+    live = _with_feature_details(suite_id, root, live, repo_root, changes)
     return sorted(live, key=lambda item: item["path"].casefold()), changes
 
 
@@ -659,6 +758,12 @@ def render_manifest(suites: list[dict[str, Any]]) -> str:
         for feature in features:
             lines.append(f"      - id: {_quote(feature['id'])}")
             lines.append(f"        path: {_quote(feature['path'])}")
+            lines.append(f"        raw: {_quote(feature['raw'])}")
+            if not feature["tags"]:
+                lines.append("        tags: []")
+                continue
+            lines.append("        tags:")
+            lines.extend(f"          - {_quote(tag)}" for tag in feature["tags"])
     return "\n".join(lines) + "\n"
 
 
