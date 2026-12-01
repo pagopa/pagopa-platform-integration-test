@@ -1,0 +1,319 @@
+<testsuite name="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" tests="8" errors="3" failures="1" skipped="0" time="138.698842" timestamp="2026-12-01T10:25:02.781847" hostname="runnervm3lb7s"><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Un pagamento con configurazione carta &quot;Poste&quot; viene completato con successo -- @1.1 " status="failed" time="32.716327"><error type="TimeoutError" message="Locator.wait_for: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;#frame_CARD_NUMBER&quot;) to be visible&#10;    6 × locator resolved to hidden &lt;iframe seamless=&quot;&quot; id=&quot;frame_CARD_NUMBER&quot;&gt;&lt;/iframe&gt;&#10;    58 × locator resolved to hidden &lt;iframe seamless=&quot;&quot; id=&quot;frame_CARD_NUMBER&quot; src=&quot;https://stg-ta.nexigroup.com/phoenix-0.0/v3/?id=CARD_NUMBER&amp;lang=ITA&amp;correlationid=65aee7b6-2c71-4d3e-b7c7-41078b0483fb&amp;sessionid=30b52090-0dc1-4fcd-8cf8-cc7883e6ee77&amp;placeholder=Y&quot;&gt;&lt;/iframe&gt;&#10;">
+<![CDATA[
+Failing step: E L'utente inserisce il numero carta "5255000260000014" ... failed in 30.017s
+Location: src/e2e/checkout/features/FEAT_003_Checkout - Attivazione pagamento.feature:30
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 146, in step_fill_card_number
+    page.locator("#frame_CARD_NUMBER").wait_for(state="visible", timeout=30000)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 20298, in wait_for
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_locator.py", line 741, in wait_for
+    await self._frame.wait_for_selector(
+        self._selector, strict=True, timeout=timeout, state=state
+    )
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+        "waitForSelector", self._timeout, locals_to_params(locals())
+    )
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_connection.py", line 563, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#frame_CARD_NUMBER") to be visible
+    6 × locator resolved to hidden <iframe seamless="" id="frame_CARD_NUMBER"></iframe>
+    58 × locator resolved to hidden <iframe seamless="" id="frame_CARD_NUMBER" src="https://stg-ta.nexigroup.com/phoenix-0.0/v3/?id=CARD_NUMBER&lang=ITA&correlationid=65aee7b6-2c71-4d3e-b7c7-41078b0483fb&sessionid=30b52090-0dc1-4fcd-8cf8-cc7883e6ee77&placeholder=Y"></iframe>
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_003_01
+  Schema dello scenario: Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.179s
+    E La lingua è impostata su "it" ... passed in 0.343s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30200" ... passed in 0.269s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.153s
+    E L'utente clicca il pulsante verifica ... passed in 0.044s
+    E L'utente clicca il pulsante paga ... passed in 0.812s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.260s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.304s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.336s
+    E L'utente inserisce il numero carta "5255000260000014" ... failed in 30.017s
+    E L'utente inserisce la data di scadenza "12/30" ... skipped in 0.000s
+    E L'utente inserisce il codice di sicurezza "123" ... skipped in 0.000s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... skipped in 0.000s
+    E L'utente seleziona il PSP con id "BPPIITRRXXX" ... skipped in 0.000s
+    E L'utente conferma la selezione del PSP ... skipped in 0.000s
+    E L'utente clicca il pulsante paga finale ... skipped in 0.000s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Un pagamento con configurazione carta &quot;Wordline&quot; viene completato con successo -- @1.2 " status="failed" time="32.731556"><error type="TimeoutError" message="Locator.wait_for: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;#frame_CARD_NUMBER&quot;) to be visible&#10;    11 × locator resolved to hidden &lt;iframe seamless=&quot;&quot; id=&quot;frame_CARD_NUMBER&quot;&gt;&lt;/iframe&gt;&#10;    53 × locator resolved to hidden &lt;iframe seamless=&quot;&quot; id=&quot;frame_CARD_NUMBER&quot; src=&quot;https://stg-ta.nexigroup.com/phoenix-0.0/v3/?id=CARD_NUMBER&amp;lang=ITA&amp;correlationid=62a76862-207f-4d2d-b67c-6c72685d4277&amp;sessionid=38cbc049-1ea7-4c74-a47d-8dfcfb7eaa29&amp;placeholder=Y&quot;&gt;&lt;/iframe&gt;&#10;">
+<![CDATA[
+Failing step: E L'utente inserisce il numero carta "5255000260000014" ... failed in 30.002s
+Location: src/e2e/checkout/features/FEAT_003_Checkout - Attivazione pagamento.feature:30
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 146, in step_fill_card_number
+    page.locator("#frame_CARD_NUMBER").wait_for(state="visible", timeout=30000)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 20298, in wait_for
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_locator.py", line 741, in wait_for
+    await self._frame.wait_for_selector(
+        self._selector, strict=True, timeout=timeout, state=state
+    )
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+        "waitForSelector", self._timeout, locals_to_params(locals())
+    )
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_connection.py", line 563, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#frame_CARD_NUMBER") to be visible
+    11 × locator resolved to hidden <iframe seamless="" id="frame_CARD_NUMBER"></iframe>
+    53 × locator resolved to hidden <iframe seamless="" id="frame_CARD_NUMBER" src="https://stg-ta.nexigroup.com/phoenix-0.0/v3/?id=CARD_NUMBER&lang=ITA&correlationid=62a76862-207f-4d2d-b67c-6c72685d4277&sessionid=38cbc049-1ea7-4c74-a47d-8dfcfb7eaa29&placeholder=Y"></iframe>
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_003_01
+  Schema dello scenario: Un pagamento con configurazione carta "Wordline" viene completato con successo -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.174s
+    E La lingua è impostata su "it" ... passed in 0.372s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30201" ... passed in 0.271s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.156s
+    E L'utente clicca il pulsante verifica ... passed in 0.045s
+    E L'utente clicca il pulsante paga ... passed in 0.811s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.257s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.306s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.337s
+    E L'utente inserisce il numero carta "5255000260000014" ... failed in 30.002s
+    E L'utente inserisce la data di scadenza "12/30" ... skipped in 0.000s
+    E L'utente inserisce il codice di sicurezza "123" ... skipped in 0.000s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... skipped in 0.000s
+    E L'utente seleziona il PSP con id "BNLIITRR" ... skipped in 0.000s
+    E L'utente conferma la selezione del PSP ... skipped in 0.000s
+    E L'utente clicca il pulsante paga finale ... skipped in 0.000s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Un pagamento con configurazione carta &quot;Worldpay&quot; viene completato con successo -- @1.3 " status="failed" time="32.680521"><error type="TimeoutError" message="Locator.wait_for: Timeout 30000ms exceeded.&#10;Call log:&#10;  - waiting for locator(&quot;#frame_CARD_NUMBER&quot;) to be visible&#10;    5 × locator resolved to hidden &lt;iframe seamless=&quot;&quot; id=&quot;frame_CARD_NUMBER&quot;&gt;&lt;/iframe&gt;&#10;    59 × locator resolved to hidden &lt;iframe seamless=&quot;&quot; id=&quot;frame_CARD_NUMBER&quot; src=&quot;https://stg-ta.nexigroup.com/phoenix-0.0/v3/?id=CARD_NUMBER&amp;lang=ITA&amp;correlationid=9074a252-d91e-4e6e-aae4-2b35563cf878&amp;sessionid=9a245b38-1852-4ba8-a4f8-c9067dde13df&amp;placeholder=Y&quot;&gt;&lt;/iframe&gt;&#10;">
+<![CDATA[
+Failing step: E L'utente inserisce il numero carta "4242424242424242" ... failed in 30.002s
+Location: src/e2e/checkout/features/FEAT_003_Checkout - Attivazione pagamento.feature:30
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 146, in step_fill_card_number
+    page.locator("#frame_CARD_NUMBER").wait_for(state="visible", timeout=30000)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 20298, in wait_for
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.wait_for(timeout=to_milliseconds(timeout), state=state)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_locator.py", line 741, in wait_for
+    await self._frame.wait_for_selector(
+        self._selector, strict=True, timeout=timeout, state=state
+    )
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py", line 394, in wait_for_selector
+    await self._channel.send(
+        "waitForSelector", self._timeout, locals_to_params(locals())
+    )
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_connection.py", line 563, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#frame_CARD_NUMBER") to be visible
+    5 × locator resolved to hidden <iframe seamless="" id="frame_CARD_NUMBER"></iframe>
+    59 × locator resolved to hidden <iframe seamless="" id="frame_CARD_NUMBER" src="https://stg-ta.nexigroup.com/phoenix-0.0/v3/?id=CARD_NUMBER&lang=ITA&correlationid=9074a252-d91e-4e6e-aae4-2b35563cf878&sessionid=9a245b38-1852-4ba8-a4f8-c9067dde13df&placeholder=Y"></iframe>
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_003_01
+  Schema dello scenario: Un pagamento con configurazione carta "Worldpay" viene completato con successo -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.174s
+    E La lingua è impostata su "it" ... passed in 0.346s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30201" ... passed in 0.263s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.153s
+    E L'utente clicca il pulsante verifica ... passed in 0.047s
+    E L'utente clicca il pulsante paga ... passed in 0.810s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.259s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.289s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.337s
+    E L'utente inserisce il numero carta "4242424242424242" ... failed in 30.002s
+    E L'utente inserisce la data di scadenza "12/30" ... skipped in 0.000s
+    E L'utente inserisce il codice di sicurezza "123" ... skipped in 0.000s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... skipped in 0.000s
+    E L'utente seleziona il PSP con id "WOLLNLB1" ... skipped in 0.000s
+    E L'utente conferma la selezione del PSP ... skipped in 0.000s
+    E L'utente clicca il pulsante paga finale ... skipped in 0.000s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1 " status="failed" time="1.780665"><failure type="AssertionError" message="Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemi nella risposta'">
+<![CDATA[
+Failing step: E L'intestazione della modale di errore contiene "Non riusciamo a trovare l’avviso" ... failed in 0.005s
+Location: src/e2e/checkout/features/FEAT_003_Checkout - Attivazione pagamento.feature:57
+Assertion Failed: Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemi nella risposta']]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.173s
+    E La lingua è impostata su "it" ... passed in 0.342s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302400000000000000" a "302409999999999999" ... passed in 0.258s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.160s
+    E L'utente clicca il pulsante verifica ... passed in 0.062s
+    Allora Viene mostrata una modale di errore dopo "5" secondi ... passed in 0.781s
+    E L'intestazione della modale di errore contiene "Non riusciamo a trovare l’avviso" ... failed in 0.005s
+    E Il corpo della modale di errore contiene "L'avviso potrebbe essere stato già pagato. Per ricevere assistenza, contatta l’Ente Creditore." ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PAA_PAGAMENTO_SCADUTO per codice avviso non valido nell'intervallo 302990000000000000-302999999999999999 -- @1.2 " status="passed" time="1.792428"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PAA_PAGAMENTO_SCADUTO per codice avviso non valido nell'intervallo 302990000000000000-302999999999999999 -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.173s
+    E La lingua è impostata su "it" ... passed in 0.363s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302990000000000000" a "302999999999999999" ... passed in 0.265s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.153s
+    E L'utente clicca il pulsante verifica ... passed in 0.046s
+    Allora Viene mostrata una modale di errore dopo "60" secondi ... passed in 0.783s
+    E L'intestazione della modale di errore contiene "L’avviso è scaduto e non è più possibile pagarlo" ... passed in 0.005s
+    E Il corpo della modale di errore contiene "Contatta l’Ente per maggiori informazioni." ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PPT_STAZIONE_INT_PA_TIMEOUT per codice avviso non valido nell'intervallo 302980000000000000-302989999999999999 -- @1.3 " status="passed" time="33.429077"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PPT_STAZIONE_INT_PA_TIMEOUT per codice avviso non valido nell'intervallo 302980000000000000-302989999999999999 -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.177s
+    E La lingua è impostata su "it" ... passed in 0.340s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302980000000000000" a "302989999999999999" ... passed in 0.275s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.158s
+    E L'utente clicca il pulsante verifica ... passed in 0.059s
+    Allora Viene mostrata una modale di errore dopo "60" secondi ... passed in 32.409s
+    E L'intestazione della modale di errore contiene "Si è verificato un errore imprevisto" ... passed in 0.006s
+    E Il corpo della modale di errore contiene "Riprova, oppure contatta l’assistenza" ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PAA_PAGAMENTO_DUPLICATO per codice avviso non valido nell'intervallo 302950100443009424-302950100443009424 -- @1.4 " status="passed" time="1.77194"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PAA_PAGAMENTO_DUPLICATO per codice avviso non valido nell'intervallo 302950100443009424-302950100443009424 -- @1.4 
+    Dato La pagina di checkout è aperta ... passed in 0.173s
+    E La lingua è impostata su "it" ... passed in 0.351s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302950100443009424" a "302950100443009424" ... passed in 0.259s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.159s
+    E L'utente clicca il pulsante verifica ... passed in 0.044s
+    Allora Viene mostrata una modale di errore dopo "5" secondi ... passed in 0.782s
+    E L'intestazione della modale di errore contiene "Questo avviso è stato già pagato!" ... passed in 0.005s
+    E Il corpo della modale di errore contiene "" ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato il codice di errore per ente creditore non raggiungibile -- @1.1 " status="passed" time="1.796327"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_03
+  Schema dello scenario: Viene mostrato il codice di errore per ente creditore non raggiungibile -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.176s
+    E La lingua è impostata su "it" ... passed in 0.342s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302970000000000000" a "302979999999999999" ... passed in 0.271s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.152s
+    E L'utente clicca il pulsante verifica ... passed in 0.060s
+    Allora Viene mostrata una modale di errore ... passed in 0.781s
+    E L'intestazione della modale di errore contiene "L’Ente Creditore sta avendo problemi nella risposta" ... passed in 0.005s
+    E Il corpo della modale di errore contiene "Codice di errore per l'assistenza" ... passed in 0.004s
+    E Il codice di errore mostrato contiene "PPT_STAZIONE_INT_PA_IRRAGGIUNGIBILE" ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
