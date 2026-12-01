@@ -1,13 +1,15 @@
 # qa-hub: FEAT_006_WISP
 # language: it
-@WISP_006 @integration
-Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da posizione debitoria esistente tramite nodoInviaCarrelloRPT
-  L'utente paga carrelli di pagamento da posizione debitoria esistente tramite nodoInviaCarrelloRPT
+@WISP_006
+@integration
+Funzionalità: L'utente paga carrelli di pagamento da posizione debitoria esistente tramite nodoInviaCarrelloRPT
 
   Contesto:
     Dati i sistemi sono operativi
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @happy_path @nodo_invia_carrello_rpt @runnable @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @positive
   @WISP_006_01
   Scenario: L'utente paga un carrello con singola RPT senza marca da bollo gia esistente in GPD
     Dato un carrello di RPT non multi-beneficiario
@@ -17,7 +19,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora l'utente viene reindirizzato su Checkout completando il pagamento
     E la posizione debitoria è chiusa
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @happy_path @nodo_invia_carrello_rpt @runnable @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @positive
   @WISP_006_02
   Scenario: L'utente paga un carrello con singola RPT con versamenti multipli gia esistente in GPD
     Dato un carrello di RPT non multi-beneficiario
@@ -27,7 +31,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora l'utente viene reindirizzato su Checkout completando il pagamento
     E la posizione debitoria è chiusa
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @happy_path @nodo_invia_carrello_rpt @runnable @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @positive
   @WISP_006_03
   Scenario: L'utente paga un carrello con singola RPT con una marca da bollo gia esistente in GPD
     Dato un carrello di RPT non multi-beneficiario
@@ -37,7 +43,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora l'utente viene reindirizzato su Checkout completando il pagamento
     E la posizione debitoria è chiusa
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @happy_path @nodo_invia_carrello_rpt @runnable @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @positive
   @WISP_006_04
   Scenario: L'utente paga un carrello con due RPT senza marca da bollo di cui una gia esistente in GPD
     Dato un carrello di RPT non multi-beneficiario
@@ -48,7 +56,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora l'utente viene reindirizzato su Checkout completando il pagamento
     E la posizione debitoria è chiusa
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @happy_path @nodo_invia_carrello_rpt @runnable @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @positive
   @WISP_006_05
   Scenario: L'utente paga un carrello con due RPT con versamenti multipli gia esistente in GPD
     Dato un carrello di RPT non multi-beneficiario
@@ -59,7 +69,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora l'utente viene reindirizzato su Checkout completando il pagamento
     E la posizione debitoria è chiusa
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @happy_path @nodo_invia_carrello_rpt @runnable @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @positive
   @WISP_006_06
   Scenario: L'utente paga un carrello con due RPT con almeno una marca da bollo gia esistente in GPD
     Dato un carrello di RPT non multi-beneficiario
@@ -70,7 +82,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora l'utente viene reindirizzato su Checkout completando il pagamento
     E la posizione debitoria è chiusa
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_07
   Scenario: L'utente tenta di pagare un carrello con singola RPT gia esistente in GPD in stato non valido
     Dato un carrello di RPT non multi-beneficiario
@@ -80,7 +94,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_08
   Scenario: L'utente tenta di pagare un carrello con singola RPT inserita da ACA e in stato valido
     Dato un carrello di RPT non multi-beneficiario
@@ -90,7 +106,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_09
   Scenario: L'utente tenta di pagare un carrello con singola RPT inserita da ACA e in stato non valido
     Dato un carrello di RPT non multi-beneficiario
@@ -100,7 +118,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_10
   Scenario: L'utente tenta di pagare un carrello con due RPT gia esistenti in GPD in stato non valido
     Dato un carrello di RPT non multi-beneficiario
@@ -111,7 +131,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_11
   Scenario: L'utente tenta di pagare un carrello con due RPT inserite da ACA e in stato valido
     Dato un carrello di RPT non multi-beneficiario
@@ -122,7 +144,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_12
   Scenario: L'utente tenta di pagare un carrello con due RPT inserite da ACA e in stato non valido
     Dato un carrello di RPT non multi-beneficiario
@@ -133,7 +157,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_13
   Scenario: L'utente tenta di pagare un carrello multibeneficiario gia esistente in GPD in stato non valido
     Dato un carrello di RPT multi-beneficiario
@@ -144,7 +170,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_14
   Scenario: L'utente tenta di pagare un carrello multibeneficiario inserito da ACA e in stato valido
     Dato un carrello di RPT multi-beneficiario
@@ -155,7 +183,9 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @runnable @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @runnable
+  @negative
   @WISP_006_15
   Scenario: L'utente tenta di pagare un carrello multibeneficiario inserito da ACA e in stato non valido
     Dato un carrello di RPT multi-beneficiario
@@ -166,7 +196,8 @@ Funzionalità: ExistingPaymentPosition_L'utente paga carrelli di pagamento da po
     Allora la conversione al nuovo modello fallisce nel wisp-converter
     E la ricevuta KO è inviata
 
-  @NodoInviaCarrelloRPT_ExistingPaymentPosition_006 @nodo_invia_carrello_rpt @unhappy_path @positive
+  @nodo_invia_carrello_rpt
+  @negative
   @WISP_006_16
   Scenario: L'utente paga un carrello multibeneficiario gia esistente in GPD
     Dato un carrello di RPT multi-beneficiario

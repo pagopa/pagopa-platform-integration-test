@@ -1,13 +1,14 @@
 # qa-hub: FEAT_005_FdR3
 # language: it
 @FDR3_005
-Funzionalità: Verifica KO dell'aggiunta di pagamenti
-  Recupero degli fdr da parte dell'EC
+@integration
+Funzionalità: Verifica KO dei pagamenti
+  Verifiche negative sui flussi: creazione, aggiunta pagamenti in eccesso e richiesta con subscription key non valida
 
   Contesto:
     Dato che i sistemi sono operativi
 
-  @positivo
+  @positive
   @FDR3_005_01
   Scenario: Creazione del FdR
     Dato un nome di flusso di rendicontazione univoco chiamato flow_name
@@ -16,7 +17,7 @@ Funzionalità: Verifica KO dell'aggiunta di pagamenti
     Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
     Allora il PSP riceve il codice di stato HTTP 201
 
-  @positivo
+  @negative
   @FDR3_005_02
   Scenario: Aggiunta di pagamenti in eccesso
     Dato che il PSP deve inviare 1001 pagamenti al flusso
@@ -25,7 +26,8 @@ Funzionalità: Verifica KO dell'aggiunta di pagamenti
     Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
     Allora il PSP riceve il codice di stato HTTP 400
 
-  @runnable @positivo
+  @runnable
+  @negative
   @FDR3_005_03
   Scenario: Aggiunta pagamenti con subscription_key non valida
     Dato che il PSP deve inviare 3 pagamenti al flusso

@@ -1,12 +1,13 @@
 # qa-hub: FEAT_010_FdR3
 # language: it
 @FDR3_010
+@integration
 Funzionalità: Verifica paginazione per le API PSP
 
   Contesto:
     Dato che i sistemi sono operativi
 
-  @positivo
+  @positive
   @FDR3_010_01
   Scenario: Creazione del flusso di rendicontazione per test paginazione PSP
     Dato un nome di flusso di rendicontazione univoco chiamato flow_name
@@ -15,7 +16,7 @@ Funzionalità: Verifica paginazione per le API PSP
     Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
     Allora il PSP riceve il codice di stato HTTP 201
 
-  @positivo
+  @positive
   @FDR3_010_02
   Scenario: Inserimento pagamenti per test paginazione PSP
     Dato che il PSP deve inviare 100 pagamenti al flusso
@@ -25,14 +26,15 @@ Funzionalità: Verifica paginazione per le API PSP
     E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @positive
   @FDR3_010_03
   Scenario: Pubblicazione del flusso per test paginazione PSP
     Dato che lo scenario "Inserimento pagamenti per test paginazione PSP" è stato eseguito con successo
     Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @runnable @positivo
+  @runnable
+  @positive
   @FDR3_010_04
   Scenario: Verifica paginazione pagamenti creati pagina 1
     Dato che lo scenario "Inserimento pagamenti per test paginazione PSP" è stato eseguito con successo
@@ -43,7 +45,8 @@ Funzionalità: Verifica paginazione per le API PSP
     Allora il PSP riceve il codice di stato HTTP 200
     E il PSP riceve pagina 1 con 99 elementi come risposta
 
-  @runnable @positivo
+  @runnable
+  @positive
   @FDR3_010_05
   Scenario: Verifica paginazione pagamenti creati pagina 2
     Dato che lo scenario "Inserimento pagamenti per test paginazione PSP" è stato eseguito con successo
@@ -54,7 +57,8 @@ Funzionalità: Verifica paginazione per le API PSP
     Allora il PSP riceve il codice di stato HTTP 200
     E il PSP riceve pagina 2 con 1 elemento come risposta
 
-  @runnable @positivo
+  @runnable
+  @positive
   @FDR3_010_06
   Scenario: Verifica paginazione FdR creati pagina 1
     Dato che lo scenario "Inserimento pagamenti per test paginazione PSP" è stato eseguito con successo
@@ -65,7 +69,8 @@ Funzionalità: Verifica paginazione per le API PSP
     Allora il PSP riceve il codice di stato HTTP 200
     E il PSP riceve pagina 1 con 1 elemento come risposta
 
-  @runnable @positivo
+  @runnable
+  @positive
   @FDR3_010_07
   Scenario: Verifica paginazione FdR creati pagina 2
     Dato che lo scenario "Inserimento pagamenti per test paginazione PSP" è stato eseguito con successo
@@ -76,7 +81,8 @@ Funzionalità: Verifica paginazione per le API PSP
     Allora il PSP riceve il codice di stato HTTP 200
     E il PSP riceve pagina 2 con 1 elemento come risposta
 
-  @runnable @positivo
+  @runnable
+  @positive
   @FDR3_010_08
   Schema dello scenario: Verifica paginazione pagamenti pubblicati dal PSP
     Dato che lo scenario "Pubblicazione del flusso per test paginazione PSP" è stato eseguito con successo
@@ -93,7 +99,8 @@ Funzionalità: Verifica paginazione per le API PSP
       | 1           | 1         |
       | 2           | 50        |
 
-  @runnable @positivo
+  @runnable
+  @positive
   @FDR3_010_09
   Schema dello scenario: Verifica paginazione FdR pubblicati dal PSP
     Dato che lo scenario "Pubblicazione del flusso per test paginazione PSP" è stato eseguito con successo

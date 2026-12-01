@@ -1,13 +1,13 @@
 # qa-hub: FEAT_004_FdR3
 # language: it
 @FDR3_004
-Funzionalità: Cancellazione di uno o più pagamenti
-  Cancellazione di uno o più pagamenti
+@integration
+Funzionalità: Rimozione di pagamenti da un flusso di rendicontazione
 
   Contesto:
     Dato che i sistemi sono operativi
 
-  @positivo
+  @positive
   @FDR3_004_01
   Scenario: Creazione del flusso e inserimento iniziale di pagamenti
     Dato un nome di flusso di rendicontazione univoco chiamato flow_name
@@ -16,7 +16,7 @@ Funzionalità: Cancellazione di uno o più pagamenti
     Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
     Allora il PSP riceve il codice di stato HTTP 201
 
-  @positivo
+  @positive
   @FDR3_004_02
   Scenario: Inserimento di 3 pagamenti
     Dato che il PSP deve inviare 3 pagamenti al flusso
@@ -26,7 +26,7 @@ Funzionalità: Cancellazione di uno o più pagamenti
     E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @positive
   @FDR3_004_03
   Scenario: Verifica pagamenti creati
     Dato che lo scenario "Inserimento di 3 pagamenti" è stato eseguito con successo
@@ -34,7 +34,7 @@ Funzionalità: Cancellazione di uno o più pagamenti
     Allora il PSP riceve il codice di stato HTTP 200
     E la risposta contiene 3 pagamenti
 
-  @positivo
+  @positive
   @FDR3_004_04
   Scenario: Rimozione di 1 pagamento
     Dato che lo scenario "Verifica pagamenti creati" è stato eseguito con successo
@@ -42,7 +42,7 @@ Funzionalità: Cancellazione di uno o più pagamenti
     E il PSP invia la richiesta di "Cancellazione pagamenti" con il payload "remove_payment_payload"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @positive
   @FDR3_004_05
   Scenario: Verifica pagamenti dopo cancellazione
     Dato che lo scenario "Rimozione di 1 pagamento" è stato eseguito con successo
@@ -50,7 +50,8 @@ Funzionalità: Cancellazione di uno o più pagamenti
     Allora il PSP riceve il codice di stato HTTP 200
     E la risposta contiene 2 pagamenti
 
-  @runnable @positivo
+  @runnable
+  @negative
   @FDR3_004_06
   Scenario: Tentativo di pubblicazione dopo cancella pagamenti
     Dato che lo scenario "Verifica pagamenti dopo cancellazione" è stato eseguito con successo

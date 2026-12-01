@@ -1,13 +1,14 @@
 # qa-hub: FEAT_002_FdR3
 # language: it
 @FDR3_002
-Funzionalità: Revisione flusso di rendicontazione
-  Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione
+@integration
+Funzionalità: Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione
 
   Contesto:
     Dato che i sistemi sono operativi
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_01
   Scenario: Creazione del flusso iniziale utilizzato per i test di revisione
     Dato un nome di flusso di rendicontazione univoco chiamato flow_name
@@ -18,7 +19,8 @@ Funzionalità: Revisione flusso di rendicontazione
     Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
     Allora il PSP riceve il codice di stato HTTP 201
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_02
   Scenario: Aggiunta di 3 pagamenti alla revisione iniziale
     Dato che il PSP deve inviare 3 pagamenti al flusso
@@ -28,14 +30,16 @@ Funzionalità: Revisione flusso di rendicontazione
     Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_03
   Scenario: Pubblicazione della prima revisione
     Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
     Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_04
   Scenario: Verifica revisione dopo prima pubblicazione
     Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
@@ -43,7 +47,8 @@ Funzionalità: Revisione flusso di rendicontazione
     Allora il PSP riceve il codice di stato HTTP 200
     E la risposta contiene revision = 1
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_05
   Scenario: Creazione di una nuova versione (revisione 2) dello stesso FdR
     Dato una data di flusso di rendicontazione univoco chiamato flow_date
@@ -51,7 +56,8 @@ Funzionalità: Revisione flusso di rendicontazione
     Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_2_payload"
     Allora il PSP riceve il codice di stato HTTP 201
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_06
   Scenario: Creazione della revisione 2 confermata
     Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
@@ -62,7 +68,8 @@ Funzionalità: Revisione flusso di rendicontazione
     E la risposta contiene revision = 2
     E lo stato del flusso è "CREATED"
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_07
   Scenario: Aggiunta di 2 pagamenti alla revisione 2
     Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
@@ -70,14 +77,16 @@ Funzionalità: Revisione flusso di rendicontazione
     E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_08
   Scenario: Pubblicazione della revisione 2
     Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
     Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_09
   Scenario: Verifica revisione dopo seconda pubblicazione
     Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo
@@ -86,7 +95,8 @@ Funzionalità: Revisione flusso di rendicontazione
     E la risposta contiene revision = 2
     E la risposta contiene totPayments = 2
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_10
   Scenario: Creazione della revisione 3
     Dato una data di flusso di rendicontazione univoco chiamato flow_date
@@ -98,7 +108,8 @@ Funzionalità: Revisione flusso di rendicontazione
     E la risposta contiene revision = 3
     E lo stato del flusso è "CREATED"
 
-  @positivo
+  @runnable
+  @positive
   @FDR3_002_11
   Scenario: Aggiunta di 2 pagamenti invece di 1 nella revisione 3
     Dato che lo scenario "Creazione della revisione 3" è stato eseguito con successo
@@ -106,7 +117,8 @@ Funzionalità: Revisione flusso di rendicontazione
     E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @runnable @positivo
+  @runnable
+  @negative
   @FDR3_002_12
   Scenario: Tentativo di pubblicazione della revisione 3 non valido
     Dato che lo scenario "Aggiunta di 2 pagamenti invece di 1 nella revisione 3" è stato eseguito con successo
