@@ -1,6 +1,33 @@
 ## Suite: checkout
 
-# 1. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
+# 1. Un pagamento con configurazione carta "Wordline" viene completato con successo -- @1.2
+- **status**: failed
+- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta "Wordline" viene completato con successo`
+- **message**: AssertionError: Expected 'Hai pagato' in result message, but got: 'Attendi la conferma del pagamento'
+- **trace**:
+```
+File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 309, in step_check_payment_success
+    assert "Hai pagato" in message_text, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+### Root cause
+Payment transaction remained in a pending state ('Attendi la conferma del pagamento') instead of finalizing synchronously during test execution.
+
+### Category
+flaky
+
+### Recommended action
+Increase explicit wait timeout or add retry logic for receipt/status confirmation steps when integrated with Wordline gateway.
+
+---
+
+# 2. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
 - **status**: failed
 - **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta "Poste" viene completato con successo`
 - **message**: AssertionError: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'
@@ -17,17 +44,17 @@ File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-The payment attempt failed at the gateway/NPG level for card brand "Poste", returning an unexpected failure message instead of success confirmation.
+Payment authorization or capture failed for Poste provider in the downstream gateway, returning an unsuccessful payment message.
 
 ### Category
-application bug
+environment
 
 ### Recommended action
-Inspect NPG payment gateway backend logs for the transaction ID to identify why the Poste card configuration transaction was rejected.
+Check NPG/Poste gateway sandbox availability and mock/test credentials used during checkout authentication.
 
 ---
 
-# 2. Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1
+# 3. Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1
 - **status**: failed
 - **fullName**: `Attivazione pagamento: Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999`
 - **message**: AssertionError: Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemi nella risposta'
@@ -44,17 +71,17 @@ File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-The backend downstream service returned a creditor entity timeout/error instead of handling the invalid notice code with `PAA_PAGAMENTO_SCONOSCIUTO`.
+Creditor Institution mock service returned a generic timeout/unresponsive error instead of the specific unknown payment (`PAA_PAGAMENTO_SCONOSCIUTO`) error response.
 
 ### Category
 environment
 
 ### Recommended action
-Check mock/stub responsiveness for the Creditor Entity in the test environment to ensure deterministic unknown notice responses.
+Verify mock/stub services for Creditor Institution responses to ensure correct handling of the invalid notice code range.
 
 ---
 
-# 3. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
+# 4. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
 - **status**: failed
 - **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta "Poste" viene completato con successo`
 - **message**: AssertionError: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'
@@ -71,201 +98,296 @@ File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-The unauthenticated payment scenario for card brand "Poste" also failed during authorization processing.
+Unauthenticated payment flow using Poste provider failed payment completion.
 
 ### Category
-application bug
+environment
 
 ### Recommended action
-Verify NPG test environment credentials and backend authorization handlers for Poste card configurations.
+Inspect payment gateway downstream logs for Poste provider errors during activation without authentication.
 
 ---
 
 ## Common patterns
-- **Poste Card Failure**: Both authenticated and unauthenticated test flows for "Poste" card payments consistently fail during authorization/completion.
+- **Poste Card Payment Failures**: Multiple tests (#2, #4) failed with `Il pagamento non è andato a buon fine` specifically when configured with the Poste payment provider, indicating an underlying provider integration issue.
 
 ---
 
 ## Suite: fdr3
 
-# 1. Aggiunta di 2 pagamenti alla revisione 2
-- **status**: failed
-- **fullName**: `Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione: Aggiunta di 2 pagamenti alla revisione 2`
-- **message**: AssertionError: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo... Codice di stato atteso 200 ma ottenuto 404: Flow with ID [2026-11-3088888888888-064438084164] not found.
-- **trace**:
-```
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
-    assert context.response.status_code == status
-```
-### Root cause
-The flow entity was not persisted or was deleted prior to execution, causing prerequisite sub-steps expecting HTTP 200 to fail with 404 (`FDR-3001`).
-
-### Category
-environment
-
-### Recommended action
-Verify database state persistence and lifecycle management for reporting flows in the FDR-3 test environment.
-
----
-
-# 2. Aggiunta di 2 pagamenti invece di 1 nella revisione 3
-- **status**: failed
-- **fullName**: `Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione: Aggiunta di 2 pagamenti invece di 1 nella revisione 3`
-- **message**: AssertionError: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo... Codice di stato atteso 200 ma ottenuto 404: Flow with ID [2026-11-3088888888888-064439789885] not found.
-- **trace**:
-```
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
-    assert context.response.status_code == status
-```
-### Root cause
-Cascading prerequisite failure; downstream step failed because the underlying reporting flow instance returned 404 (`FDR-3001`).
-
-### Category
-environment
-
-### Recommended action
-Ensure setup steps properly create and verify reporting flows before sub-step execution.
-
----
-
-# 3. Tentativo di pubblicazione della revisione 3 non valido
-- **status**: failed
-- **fullName**: `Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione: Tentativo di pubblicazione della revisione 3 non valido`
-- **message**: AssertionError: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo... Codice di stato atteso 200 ma ottenuto 404: Flow with ID [2026-11-3088888888888-064440220412] not found.
-- **trace**:
-```
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
-    assert context.response.status_code == status
-```
-### Root cause
-Prerequisite workflow scenario failed due to missing reporting flow entity (404 `FDR-3001`).
-
-### Category
-environment
-
-### Recommended action
-Investigate FDR-3 service storage layer to ensure newly generated flow IDs are available immediately.
-
----
-
-## Common patterns
-- **FDR-3001 Flow Not Found**: Cascading failures in multi-revision test workflows caused by reporting flows returning HTTP 404 on initial validation steps.
+Execution was complete and all tests passed successfully with no skips or failures.
 
 ---
 
 ## Suite: wisp
 
-# 1. L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo
+# 1. L'utente paga un carrello con singola RPT con cinque versamenti
 - **status**: failed
-- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo`
+- **fullName**: `NoStamp_L'utente paga carrelli di pagamento senza marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con cinque versamenti`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-  File "src/integration/wisp/steps/steps.py", line 172, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
-    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
     assert assertion_value, message
+           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-The backend event hub / logging system did not record a `receipt-ok` event (`RT_SEND_SUCCESS`) following payment redirection.
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
 
 ### Category
 application bug
 
 ### Recommended action
-Check the event store service and asynchronous receipt processing worker for missing `RT_SEND_SUCCESS` event publications.
+Investigate event stream/messaging pipeline (e.g., event-dispatcher / Kafka consumer) for missing receipt generation.
 
 ---
 
-# 2. Utente paga un pagamento singolo con due versamenti semplici e una marca da bollo
+# 2. L'utente paga un carrello con singola RPT senza marca da bollo gia esistente in GPD
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento da posizione debitoria esistente tramite nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT senza marca da bollo gia esistente in GPD`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
+
+### Category
+application bug
+
+### Recommended action
+Investigate receipt-ok event generation pipeline when paying existing GPD debt positions.
+
+---
+
+# 3. Utente paga un pagamento singolo con due versamenti semplici e una marca da bollo
 - **status**: failed
 - **fullName**: `Utente paga un pagamento singolo con marca da bollo tramite nodoInviaRPT: Utente paga un pagamento singolo con due versamenti semplici e una marca da bollo`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-  File "src/integration/wisp/steps/steps.py", line 172, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
-    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
     assert assertion_value, message
+           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Receipt generation or delivery failed to trigger the required `receipt-ok` event during single RPT execution.
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
 
 ### Category
 application bug
 
 ### Recommended action
-Verify receipt generation logic for single RPTs containing revenue stamps.
+Check receipt publication logic for single payments with digital stamps (marca da bollo).
 
 ---
 
-# 3. Utente esegue un primo reindirizzamento, poi ripete il reindirizzamento e completa il flusso di pagamento
+# 4. L'utente paga un carrello con due RPT senza marca da bollo di cui una gia esistente in GPD
 - **status**: failed
-- **fullName**: `Utente paga un pagamento singolo senza marche da bollo tramite nodoInviaRPT: Utente esegue un primo reindirizzamento, poi ripete il reindirizzamento e completa il flusso di pagamento`
+- **fullName**: `L'utente paga carrelli di pagamento da posizione debitoria esistente tramite nodoInviaCarrelloRPT: L'utente paga un carrello con due RPT senza marca da bollo di cui una gia esistente in GPD`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-  File "src/integration/wisp/steps/steps.py", line 184, in user_redirected_again_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
-    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
     assert assertion_value, message
+           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Re-redirection flow completed without generating the `receipt-ok` telemetry event.
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
 
 ### Category
 application bug
 
 ### Recommended action
-Ensure session timer deletion and RT dispatch logic are correctly invoked when handling duplicate checkout redirects.
+Verify receipt-ok processing for mixed cart payments involving existing GPD positions.
 
 ---
 
-# 4. L'utente paga un carrello con tre RPT, con quantita diverse di versamenti semplici e marche da bollo
+# 5. L'utente paga un carrello con due RPT, entrambe senza versamento semplice e con una marca da bollo
 - **status**: failed
-- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con tre RPT, con quantita diverse di versamenti semplici e marche da bollo`
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con due RPT, entrambe senza versamento semplice e con una marca da bollo`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-  File "src/integration/wisp/steps/steps.py", line 172, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
-    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
     assert assertion_value, message
+           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Multi-RPT cart processing failed to emit expected `receipt-ok` business events.
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
 
 ### Category
 application bug
 
 ### Recommended action
-Inspect event streaming component for failures in propagating receipt events for multi-RPT transactions.
+Check handling of multi-RPT cart payments containing stamp-only items in event processing.
+
+---
+
+# 6. L'utente paga un carrello multibeneficiario con due RPT con un totale di quattro versamenti
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento multi-beneficiari su nodoInviaCarrelloRPT: L'utente paga un carrello multibeneficiario con due RPT con un totale di quattro versamenti`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
+
+### Category
+application bug
+
+### Recommended action
+Verify multi-beneficiary cart workflow receipt publishing logic.
+
+---
+
+# 7. L'utente paga un carrello con tre RPT con un versamento ciascuna
+- **status**: failed
+- **fullName**: `NoStamp_L'utente paga carrelli di pagamento senza marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con tre RPT con un versamento ciascuna`
+- **message**: AssertionError: There are not events suffering business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
+
+### Category
+application bug
+
+### Recommended action
+Inspect event dispatcher for multiple RPT cart payment confirmations.
+
+---
+
+# 8. Utente paga un pagamento singolo con cinque versamenti e nessuna marca da bollo
+- **status**: failed
+- **fullName**: `Utente paga un pagamento singolo senza marche da bollo tramite nodoInviaRPT: Utente paga un pagamento singolo con cinque versamenti e nessuna marca da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
+
+### Category
+application bug
+
+### Recommended action
+Check single-RPT multi-transfer receipt generation.
+
+---
+
+# 9. L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+The expected asynchronous business process event `receipt-ok` was not emitted or indexed within the verification window.
+
+### Category
+application bug
+
+### Recommended action
+Verify event generation pipeline for cart single RPT payments with digital stamps.
 
 ---
 
 ## Common patterns
-- **Missing `receipt-ok` Events**: Across all WISP scenarios, tests fail because `check_wisp_session_timers_del_and_rts_were_sent` cannot locate `receipt-ok` events (`RT_SEND_SUCCESS`), indicating a systematic event dispatch or event store latency issue.
+- **Systemic Receipt Event Failure**: All 9 failures in the `wisp` suite consistently failed on `AssertionError: There are not events with business process receipt-ok.` at `steps_utils.py:431`. This indicates a breakdown in receipt event publishing, asynchronous indexing, or event-store polling across WISP payment flows.
 
 ---
 
 ## Cross-suite correlation
 
-1. **Payment Execution & Event Flow Disruptions (checkout & wisp)**:
-   - Both `checkout` and `wisp` suites exhibit downstream failures post-payment authorization. While `checkout` experiences payment completion failures ('Il pagamento non è andato a buon fine'), `wisp` fails to verify corresponding successful receipt events (`RT_SEND_SUCCESS`). This points to potential integration failures between the payment gateway (NPG) and the receipt/event distribution subsystem.
+Across the analyzed suites (`checkout`, `fdr3`, `wisp`), two primary core patterns emerge:
 
-2. **Backend Persistence & State Failures (fdr3 & checkout)**:
-   - `fdr3` failures stem from entities not being found (`404 FDR-3001`), and `checkout` experienced backend failure responses ('L’Ente Creditore sta avendo problemi nella risposta'). Both indicate infrastructure/stub instability or database latency in the shared execution environment.
+1. **WISP Suite Systemic Outage (Event Generation / Ingestion)**:
+   - **Pattern**: Every failure in the `wisp` suite (9/9) stems from a single common cause: missing `receipt-ok` events (`AssertionError: There are not events with business process receipt-ok`).
+   - **Shared Root Cause**: Interruption in the event streaming pipeline (e.g., Kafka / Event Hubs, event store logger, or background receipt generator) responsible for recording successful payment business processes.
+   - **Recommended Action**: Inspect backend event bus health and receipt generation microservices handling WISP events.
+
+2. **Checkout Suite Integration & Gateway Degradation**:
+   - **Pattern**: Failures in `checkout` concentrate around third-party payment gateway interactions (Poste, Wordline) and mock dependencies.
+   - **Shared Root Cause**: Downstream integration unresponsiveness (Poste provider authorizations failing and Creditor Institution mock timeouts).
+   - **Recommended Action**: Verify connectivity and sandbox environment health for NPG payment providers (Poste, Wordline) and mock server stubs.
