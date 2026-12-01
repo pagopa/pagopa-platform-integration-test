@@ -1,13 +1,14 @@
 # qa-hub: FEAT_006_FdR3
 # language: it
 @FDR3_006
-Funzionalità: Verifica KO della cancellazione di un FdR
-  Cancellazione del flusso completo
+@integration
+Funzionalità: Cancellazione di FdR creati
+  Flusso: creazione, inserimento pagamenti, cancellazione e verifiche negative
 
   Contesto:
     Dato che i sistemi sono operativi
 
-  @positivo
+  @positive
   @FDR3_006_01
   Scenario: Creazione del FdR
     Dato un nome di flusso di rendicontazione univoco chiamato flow_name
@@ -16,7 +17,7 @@ Funzionalità: Verifica KO della cancellazione di un FdR
     Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
     Allora il PSP riceve il codice di stato HTTP 201
 
-  @positivo
+  @positive
   @FDR3_006_02
   Scenario: Aggiunta di pagamenti
     Dato che il PSP deve inviare 3 pagamenti al flusso
@@ -25,7 +26,7 @@ Funzionalità: Verifica KO della cancellazione di un FdR
     Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
     Allora il PSP riceve il codice di stato HTTP 200
 
-  @positivo
+  @negative
   @FDR3_006_03
   Scenario: Cancellazione del FdR non trovato
     Dato che lo scenario "Aggiunta di pagamenti" è stato eseguito con successo
@@ -33,7 +34,7 @@ Funzionalità: Verifica KO della cancellazione di un FdR
     Quando il PSP invia la richiesta di "Cancellazione flusso" con il payload "None"
     Allora il PSP riceve il codice di stato HTTP 404
 
-  @positivo
+  @negative
   @FDR3_006_04
   Scenario: Cancellazione del FdR bad request
     Dato che lo scenario "Aggiunta di pagamenti" è stato eseguito con successo
@@ -41,7 +42,8 @@ Funzionalità: Verifica KO della cancellazione di un FdR
     Quando il PSP invia la richiesta di "Cancellazione flusso" con il payload "None"
     Allora il PSP riceve il codice di stato HTTP 400
 
-  @runnable @positivo
+  @runnable
+  @negative
   @FDR3_006_05
   Scenario: Cancellazione del FdR con subscription_key non valida
     Dato che lo scenario "Cancellazione del FdR non trovato" è stato eseguito con successo

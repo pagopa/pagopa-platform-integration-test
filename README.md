@@ -125,7 +125,7 @@ pip install -r requirements.txt
 
 ### Privacy delle trace ACE con Presidio
 
-Il progetto include un addon project-owned per anonimizzare le trace ACE prima che vengano usate da contatori, threshold e reflector. La policy e il workflow sono documentati qui:
+Il progetto include un addon project-owned per anonimizzare le trace ACE prima che vengano usate da contatori, threshold e reflector. Non serve installare nulla a mano: al primo `node scripts\ace-addons\privacy\finalize-task.js <task-id>` l'addon crea da solo il proprio ambiente Python locale (richiede Node.js 18+, Python 3.10+ e accesso a Internet; pochi minuti la prima volta). La policy, le opzioni (`--ensure`, `--setup`, `ACE_PRIVACY_NO_AUTOSETUP`) e il workflow sono documentati qui:
 
 - [scripts/ace-addons/privacy/README.md](./scripts/ace-addons/privacy/README.md)
 
@@ -1048,8 +1048,11 @@ le deleghe in Local, non in Copilot.
 
 Per tradurre uno Use Case (UC) in feature, seguire il
 [workflow UC](docs/use-cases/uc-workflow.md): esplicitare il focus funzionale,
-riconciliare i percorsi documentati pertinenti e coprire flussi e criteri con
-evidenze ammesse.
+coprire flussi e criteri dello UC con evidenze ammesse. I dubbi di
+implementazione (API, URL, configurazione, componenti UI, come indurre un errore)
+non si chiedono e non bloccano la feature: finiscono, insieme alle proposte di
+scenari non coperti dallo UC, in `report_traduzione_<slug-uc>.md` nella
+directory della run.
 
 ### Convenzioni Gherkin
 
@@ -1058,12 +1061,51 @@ evidenze ammesse.
 - Mantenere gli step atomici e riusabili.
 - Usare `Background` per precondizioni comuni.
 - Conservare i tag esistenti.
-- Aggiungere tag significativi, ad esempio `@smoke`, `@regression`, `@<suite>`.
+- Aggiungere tag significativi, ad esempio `@runnable`, `@flaky`, `@<suite>`.
 - Scrivere nella lingua gia usata dalla suite.
 - Tenere al massimo 12 scenari per feature file; se serve, dividere per area semantica.
 - Usare la terza persona presente negli step.
 
 Riferimenti: regole operative di progetto, feature file esistenti.
+
+### Linee guida per i tag
+
+Affinchè la suite possa essere eseguita e tracciata correttamente all'interno del framework QA, è necessario che l'intestazione del feature file contenga:
+
+- All'inizio del file, sotto le due righe dedicate alla lingua e all'id della pagina Confluence, un tag riportante il tipo di suite, ad esempio `@integration`;
+- Al di sotto del tag del tipo di suite, un tag identificativo per il feature file, ad esempio `@fdr3_001_Aggiungi_pagamenti`.
+
+I singoli scenari necessitano di tag appositi, di seguito:
+  - Uno tra `@runnable`, `@skip` e `@broken`, con il primo utilizzato per indicare gli scenari da eseguire, e gli ultimi due per indicare quelli da non eseguire;
+  - (Opzionale) Il tag `@flaky` per indicare uno scenario flaky (non influisce sulla sua esecuzione, affinchè non venga eseguito utilizzare `@skip` o `@broken`);
+  - Il tag di scenario, ad esempio `@fdr3_001_01`, contenente il nome della suite, il progressivo del feature file e l'indice dello scenario all'interno del feature file;
+  - Uno tra `@positive` e `@negative` per indicare se il flusso testato nello scenario sia positivo o negativo.
+
+Inoltre, è possibile aggiungere tag opzionali, come:
+- `@regression`: utilizzato per indicare un test di non regressione (non influisce sulla sua esecuzione, affinchè non venga eseguito utilizzare `@skip` o `@broken`);
+- `@smoke`: utilizzato per indicare uno smoke test
+
+
+### Non è strettamente necessario che i tag siano in quest'ordine, ma per coerenza e leggibilità, è consigliato che lo siano. ###
+
+
+Esempio:
+```
+#language: it
+@integration
+@fdr3_001_Aggiungi_pagamenti
+Funzionalità: Aggiunta di pagamenti a un flusso di rendicontazione
+
+  Contesto:
+    Dato che i sistemi sono operativi
+
+  @runnable
+  @regression
+  @flaky
+  @fdr3_001_01
+  @positive
+  Scenario: Creazione del flusso di rendicontazione per il test di aggiunta pagamenti
+```
 
 ### Processo consigliato
 
@@ -1088,6 +1130,14 @@ l'ultima autorizzazione esplicita applicabile, incluse revoche. Cambiamenti
 rilevanti invalidano le evidenze dipendenti e le esecuzioni parallele richiedono
 anche isolamento dei dati/risorse esterne. Esito QA e completamento ACE sono
 distinti: un blocco del bookkeeping non autorizza a ripetere test o azioni Git.
+
+Per le skill UC, la delega usa il `QA-analyst` realmente registrato nell'harness,
+non un worker generico rinominato. Orchestratore e analista usano il tool domande
+quando disponibile; in VS Code classico o altri contesti senza quel tool passano
+a scambi di chat, mediati dall'orchestratore per l'analista delegato. Il
+[protocollo di interazione](docs/workflows/qa-orchestrator/operations.md#human-interaction-and-harness-compatibility)
+mantiene approvazioni, ownership e output persistenti: il fallback non consente
+di presumere risposte umane, sostituire l'analista o dichiarare file non salvati.
 
 Le [istruzioni Gherkin](.github/instructions/gherkin.instructions.md) e il
 [profilo associato](.github/profiles/gherkin.profile.yaml) mantengono stabili gli
@@ -1213,11 +1263,8 @@ registrate nel [catalogo NRT](.github/nrt-suites.json). Il loro aggiornamento e 
   Gli errori sono riportati nel check, senza aggiungere commenti ripetuti alla PR.
 
 Entrambi i workflow leggono le label correnti tramite API, non una copia potenzialmente
-obsoleta nell'evento. Quando la PR viene mergiata, solo una combinazione valida di incremento
-e suite avvia lo script di aggiornamento; il workflow crea quindi un commit del catalogo
-aggiornato su `main`. Con `skip` o una PR dei due bot non viene modificata alcuna versione di
-suite. Gli altri check e il versionamento della release del repository non sono esentati:
-quest'ultimo dipende dai messaggi di commit, non dalle label.
+obsoleta nell'evento. Quando la PR viene mergiata, solo una combinazione valida di incremento e suite avvia lo script di aggiornamento; il workflow apre quindi una PR verso `main` con titolo `Auto bump {suite} version`, contenente solo l'aggiornamento del catalogo. Il branch `auto-bump-suite-version/{numero-PR-sorgente}` permette di aggiornare la stessa PR in caso di riesecuzione prima del merge. La PR automatica usa il template del repository e la label `skip`, cosi il suo merge non genera un altro bump. Con `skip` o una PR dei due bot non viene modificata alcuna versione di suite. Gli altri check e il versionamento della release del repository non sono esentati: quest'ultimo dipende dai messaggi di commit, non dalle label.
+
 
 La policy e implementata in [suite-version-labels.js](.github/scripts/suite-version-labels.js).
 I test locali non richiedono dipendenze npm ne accesso a servizi esterni:
