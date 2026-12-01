@@ -847,10 +847,12 @@ destinato a QA Central Hub (Knowledge Base > Gherkin Feature Files).
   `raw` è l'indirizzo `https://raw.githubusercontent.com/<repository>/main/<path>`
   del file sul branch `main`, con ogni segmento percent-encoded (uno spazio
   diventa `%20`); `<repository>` è `GITHUB_REPOSITORY` in GitHub Actions,
-  altrimenti `pagopa/pagopa-platform-integration-test`. `tags` elenca i tag `@`
-  presenti nel file, senza ripetizioni e nell'ordine della prima comparsa; sono
-  inclusi i tag di feature e di scenario, mentre commenti e docstring sono
-  esclusi. Entrambi si ricalcolano a ogni rigenerazione, come `id`, e i manifest
+  altrimenti `pagopa/pagopa-platform-integration-test`. `tags` elenca i tag
+  presenti nel file senza il simbolo `@` (`@runnable` diventa `runnable`), senza
+  ripetizioni e nell'ordine della prima comparsa. Il tag identificativo di
+  feature (ad esempio `CHECKOUT_001`) è incluso; i tag identificativi di scenario,
+  il cui nome termina con `_` e due cifre (ad esempio `CHECKOUT_001_01`), sono
+  esclusi. Commenti, docstring e parole che seguono i tag non sono tag. Entrambi si ricalcolano a ogni rigenerazione, come `id`, e i manifest
   precedenti senza questi campi vengono completati automaticamente.
 - Metadati delle suite: `test_type` e `nrt` sono sempre presenti e ricalcolati
   a ogni rigenerazione. `test_type` deriva dal percorso `src/<tipo>/<suite>`:

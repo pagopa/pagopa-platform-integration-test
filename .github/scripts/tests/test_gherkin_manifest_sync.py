@@ -337,7 +337,7 @@ def test_renamed_file_keeps_id_and_drops_retired_fields(sync, tmp_path):
         "id": "FEAT_001_Checkout",
         "path": "features/moved/login_renamed.feature",
         "raw": sync._raw_url("src/e2e/checkout/features/moved/login_renamed.feature"),
-        "tags": ["@FEAT_001_Checkout"],
+        "tags": ["FEAT_001_Checkout"],
     }
 
 
@@ -364,7 +364,7 @@ def test_header_id_change_removes_legacy_status_and_estimate(sync, tmp_path):
         "id": "FEAT_007_Checkout",
         "path": "features/login.feature",
         "raw": sync._raw_url("src/e2e/checkout/features/login.feature"),
-        "tags": ["@FEAT_001_Checkout"],
+        "tags": ["FEAT_001_Checkout"],
     }
 
 
@@ -512,7 +512,7 @@ def valid_manifest() -> dict:
                  "id": "F_1",
                  "path": "features/a.feature",
                  "raw": VALID_RAW,
-                 "tags": ["@wisp", "@positive"],
+                 "tags": ["wisp", "positive"],
              }]}
         ],
     }
@@ -556,9 +556,10 @@ VALIDATION_CASES = [
     ("feature raw pointing to another path", lambda d: d["suites"][0]["features"][0].update(
         raw=VALID_RAW.replace("a.feature", "b.feature"))),
     ("feature tags missing", lambda d: d["suites"][0]["features"][0].pop("tags")),
-    ("feature tags not a list", lambda d: d["suites"][0]["features"][0].update(tags="@wisp")),
-    ("feature tag without '@'", lambda d: d["suites"][0]["features"][0].update(tags=["wisp"])),
-    ("feature tags repeat a tag", lambda d: d["suites"][0]["features"][0].update(tags=["@wisp", "@wisp"])),
+    ("feature tags not a list", lambda d: d["suites"][0]["features"][0].update(tags="wisp")),
+    ("feature tag with '@'", lambda d: d["suites"][0]["features"][0].update(tags=["@wisp"])),
+    ("feature tag with a space", lambda d: d["suites"][0]["features"][0].update(tags=["wisp x"])),
+    ("feature tags repeat a tag", lambda d: d["suites"][0]["features"][0].update(tags=["wisp", "wisp"])),
     ("full path repeated in another suite", lambda d: d["suites"].append(
         {"id": "other", "root": "src/integration/wisp", "features": [{"id": "Y", "path": "features/a.feature"}]})),
 ]
@@ -643,11 +644,11 @@ def test_feature_tags_are_distinct_and_in_order_of_appearance(sync, tmp_path):
         '    """\n'
         "    @not_a_tag\n"
         '    """\n'
-        "  @positive @extra\n"
+        "  @positive @extra nota libera\n"
         "  Scenario: due\n"
     )
     path = write(tmp_path / "a.feature", text)
-    assert sync._feature_tags(path) == ["@checkout", "@positive", "@negative", "@extra"]
+    assert sync._feature_tags(path) == ["checkout", "positive", "negative", "extra"]
 
 
 def test_raw_address_encodes_path_and_follows_github_repository(sync, monkeypatch):
@@ -674,7 +675,7 @@ def test_tags_change_with_the_feature_and_are_logged(sync, tmp_path, capsys):
     assert run_sync(sync, tmp_path) == 0
     assert "tags updated" in capsys.readouterr().out
     entry = suite_by_id(read_manifest(tmp_path), "checkout")["features"][0]
-    assert entry["tags"] == ["@FEAT_001_Checkout", "@added"]
+    assert entry["tags"] == ["FEAT_001_Checkout", "added"]
     assert run_sync(sync, tmp_path) == 0
     assert "manifest unchanged" in capsys.readouterr().out
 
@@ -693,5 +694,33 @@ def test_manifest_without_raw_and_tags_is_completed_on_next_run(sync, tmp_path):
     edit_manifest(tmp_path, drop_new_fields)
     assert run_sync(sync, tmp_path) == 0
     entry = suite_by_id(read_manifest(tmp_path), "checkout")["features"][0]
-    assert entry["tags"] == ["@FEAT_001_Checkout"]
+    assert entry["tags"] == ["FEAT_001_Checkout"]
     assert entry["raw"] == sync._raw_url("src/e2e/checkout/features/login.feature")
+
+
+def test_feature_identifier_tag_is_kept_and_scenario_identifier_tags_are_dropped(sync, tmp_path):
+    """@CHECKOUT_001 stays, @CHECKOUT_001_01 goes, and every other tag is kept, even on scenarios."""
+    text = (
+        "@CHECKOUT_001 @runnable\n"
+        "Feature: Esempio\n"
+        "  @CHECKOUT_001_01 @negative\n"
+        "  Scenario: uno\n"
+        "    Given qualcosa\n"
+        "  @CHECKOUT_001_02 @runnable @flaky\n"
+        "  Scenario: due\n"
+    )
+    path = write(tmp_path / "a.feature", text)
+    assert sync._feature_tags(path) == ["CHECKOUT_001", "runnable", "negative", "flaky"]
+
+
+def test_stale_at_prefixed_tags_in_manifest_are_recomputed(sync, tmp_path):
+    """A manifest whose tags were written with '@' is accepted and rewritten without it."""
+    base_repo(tmp_path)
+    run_sync(sync, tmp_path)
+    edit_manifest(
+        tmp_path,
+        lambda data: suite_by_id(data, "checkout")["features"][0].update(tags=["@FEAT_001_Checkout"]),
+    )
+    assert run_sync(sync, tmp_path) == 0
+    entry = suite_by_id(read_manifest(tmp_path), "checkout")["features"][0]
+    assert entry["tags"] == ["FEAT_001_Checkout"]

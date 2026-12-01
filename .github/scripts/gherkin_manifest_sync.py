@@ -44,7 +44,8 @@ QA_HUB_HEADER_MARKER_PATTERN = re.compile(r"^#\s*qa-hub\b", re.IGNORECASE)
 FEATURE_KEYWORD_PATTERN = re.compile(r"^\s*(?:Feature|Funzionalità|Funzionalita)\s*:", re.IGNORECASE)
 FEATURE_TAG_PATTERN = re.compile(r"@([A-Za-z0-9_-]+)")
 LEGACY_FEATURE_ID_TAG_PATTERN = re.compile(r"_[0-9]{3}(?:_|$)")
-TAG_PATTERN = re.compile(r"@[^\s#]+")
+TAG_PATTERN = re.compile(r"[^\s#@]+")
+SCENARIO_TAG_PATTERN = re.compile(r"_[0-9]{2}$")
 RAW_URL_PATTERN = re.compile(r"https://raw\.githubusercontent\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/main/.+")
 
 ALLOWED_ROOT_KEYS = {"version", "suites"}
@@ -190,10 +191,12 @@ def _read_feature_text(feature_file: Path) -> str:
 
 
 def _feature_tags(feature_file: Path) -> list[str]:
-    """Return the distinct tags written in a feature file, in order of first appearance.
+    """Return the distinct tags of a feature file, without '@', in order of first appearance.
 
-    A tag is an '@' token on a line that starts with '@'. Feature and scenario tags both
-    count. Comment lines, trailing '#' comments and lines inside docstrings are ignored.
+    A tag is an '@' token on a line that starts with '@'; the other words on such a line are
+    not tags. Scenario identifier tags, whose name ends with '_NN' such as 'CHECKOUT_001_01',
+    are left out; every other tag is kept, including the feature identifier such as
+    'CHECKOUT_001'. Comment lines, trailing '#' comments and lines inside docstrings are ignored.
     """
     tags: list[str] = []
     in_docstring = False
@@ -207,8 +210,12 @@ def _feature_tags(feature_file: Path) -> list[str]:
         for token in stripped.split():
             if token.startswith("#"):
                 break
-            if token not in tags:
-                tags.append(token)
+            if not token.startswith("@") or len(token) < 2:
+                continue
+            name = token[1:]
+            if SCENARIO_TAG_PATTERN.search(name) or name in tags:
+                continue
+            tags.append(name)
     return tags
 
 
@@ -389,12 +396,19 @@ def _raw_problem(value: Any, full_path: str | None) -> str | None:
     return None
 
 
-def _tags_problem(value: Any) -> str | None:
-    """Return why a tag list is invalid, or None when it is a list of distinct '@' tags."""
-    if not isinstance(value, list) or not all(
-        isinstance(tag, str) and TAG_PATTERN.fullmatch(tag) for tag in value
-    ):
-        return "must be a list of tags such as '@positive'"
+def _tags_problem(value: Any, *, strict: bool) -> str | None:
+    """Return why a tag list is invalid, or None when it is valid.
+
+    Strict checks require distinct tags without '@'. Legacy input only needs to be a list
+    of texts, because a stale tag list (for example one written with '@') is recomputed.
+    """
+    message = "must be a list of tags without '@', such as 'positive'"
+    if not isinstance(value, list) or not all(isinstance(tag, str) for tag in value):
+        return message
+    if not strict:
+        return None
+    if not all(TAG_PATTERN.fullmatch(tag) for tag in value):
+        return message
     if len(set(value)) != len(value):
         return "must not repeat a tag"
     return None
@@ -513,7 +527,7 @@ def validate_manifest(data: Any, *, allow_legacy: bool = False) -> list[str]:
                 if problem:
                     errors.append(f"{here}: raw {problem}")
             if "tags" in feature or not allow_legacy:
-                problem = _tags_problem(feature.get("tags"))
+                problem = _tags_problem(feature.get("tags"), strict=not allow_legacy)
                 if problem:
                     errors.append(f"{here}: tags {problem}")
 
