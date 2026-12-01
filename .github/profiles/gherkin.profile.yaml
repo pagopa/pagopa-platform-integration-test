@@ -26,14 +26,21 @@ indentation:
   comments: 2
 tags:
   fixed_tags:
-    required: false
-    scenario_labels:
+    feature_suite_type:
+      required: true
+      examples: ["@api", "@integration", "@e2e"]
+    scenario_execution:
+      required: true
+      choose_exactly_one: ["@runnable", "@skip", "@broken"]
+    scenario_flow:
+      required: true
+      choose_exactly_one: ["@positive", "@negative"]
+    optional_examples:
       - "@smoke"
       - "@regression"
-      - "@positive"
-      - "@negative"
-    mutually_exclusive_labels:
-      - ["@positive", "@negative"]
+      - "@sanity"
+      - "@flaky"
+    additional_tags_allowed: true
   dynamic_tags:
     required: true
     feature_tag_example: "@fdr3_001_Aggiungi_pagamenti"
@@ -53,6 +60,3 @@ tags:
         description: short and synthetic feature slug, derived from the one in the filename
       scenario_progressive:
         description: 2-digit 0-padded identifier from 01; initially assigned in scenario order, stable on maintenance, unique within the file
-tracking_comment:
-  required: true
-  regex: '^#[0-9]{10}$'

@@ -369,7 +369,7 @@ def test_interpretation_postconditions_cover_positive_flows_independently_of_ef_
     )[1].split('## AC cardinality and grouping', 1)[0]
     assert 'UC postconditions must be verified in every positive FP/AF scenario' in references
     assert 'independently of a similar check required by an EF\'s AC' in references
-    assert 'Positive coverage does not depend on the optional positive tag.' in references
+    assert 'Positive coverage does not depend on tag assignment.' in references
     assert 'Verify UC postconditions in every positive FP/AF scenario' in translation
     assert '?' not in verification_scope
 
@@ -1460,8 +1460,6 @@ def test_gherkin_identity_survives_reordering_with_bounded_source_access() -> No
         'do not bypass those rules',
         'Report exhausted numeric ranges',
         'an old-to-new identity mapping',
-        'Reuse an existing valid tracking comment',
-        'Do not derive it from Jira',
     ):
         assert clause in text
 
@@ -1490,9 +1488,20 @@ def test_gherkin_profile_regexes_compile_with_consistent_examples() -> None:
     assert len(feature_match['short_feature'].split('_')) <= tags['regex_groups']['short_feature']['word_limit']
     assert scenario_match['scenario_progressive'] == '01'
     assert 'stable on maintenance' in tags['regex_groups']['scenario_progressive']['description']
-    tracking = re.compile(profile['tracking_comment']['regex'])
-    assert tracking.fullmatch('#1234567890')
-    assert not tracking.fullmatch('#123456789')
+    assert 'tracking_comment' not in profile
+
+
+def test_gherkin_profile_separates_required_and_open_tags() -> None:
+    """Keep tag levels and exclusive choices distinct from optional labels."""
+    profile = YAML(typ='safe').load(_read(ROOT / '.github' / 'profiles' / 'gherkin.profile.yaml'))
+    fixed = profile['tags']['fixed_tags']
+    assert fixed['feature_suite_type']['required'] is True
+    assert fixed['scenario_execution']['required'] is True
+    assert set(fixed['scenario_execution']['choose_exactly_one']) == {'@runnable', '@skip', '@broken'}
+    assert fixed['scenario_flow']['required'] is True
+    assert set(fixed['scenario_flow']['choose_exactly_one']) == {'@positive', '@negative'}
+    assert '@flaky' in fixed['optional_examples']
+    assert fixed['additional_tags_allowed'] is True
 
 
 @pytest.mark.parametrize('number', ['000', '00', '1', '1000'])

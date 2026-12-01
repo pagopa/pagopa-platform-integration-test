@@ -13,5 +13,3 @@ only through sources admitted by the active workflow.
 
 UC source exclusions remain intact; ask for authoritative allocation when needed.
 Renumbering/splits/moves require scope approval, mapping and reconciliation.
-Reuse valid tracking values or ask for their authoritative ten digits; never
-derive them from Jira/time/other technical identifiers.

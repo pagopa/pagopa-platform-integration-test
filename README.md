@@ -1061,8 +1061,8 @@ directory della run.
 - Mantenere gli step atomici e riusabili.
 - Usare `Background` per precondizioni comuni.
 - Conservare i tag esistenti.
-- Aggiungere tag significativi, ad esempio `@runnable`, `@flaky`, `@<suite>`.
-- Scrivere nella lingua gia usata dalla suite.
+- Applicare i tag richiesti e aggiungere altri tag significativi quando utili.
+- Scrivere nella lingua indicata dal profilo Gherkin.
 - Tenere al massimo 12 scenari per feature file; se serve, dividere per area semantica.
 - Usare la terza persona presente negli step.
 
@@ -1070,28 +1070,25 @@ Riferimenti: regole operative di progetto, feature file esistenti.
 
 ### Linee guida per i tag
 
-Affinchè la suite possa essere eseguita e tracciata correttamente all'interno del framework QA, è necessario che l'intestazione del feature file contenga:
+In base alle [linee guida di dipartimento](https://pagopa.atlassian.net/wiki/spaces/QDP/pages/2907832328/Linee+Guida+per+la+Scrittura+di+Feature+File+Gherkin),
+indicare a livello di feature il tipo di suite, per esempio `@integration`, e
+l'identificativo della feature.
 
-- All'inizio del file, sotto le due righe dedicate alla lingua e all'id della pagina Confluence, un tag riportante il tipo di suite, ad esempio `@integration`;
-- Al di sotto del tag del tipo di suite, un tag identificativo per il feature file, ad esempio `@fdr3_001_Aggiungi_pagamenti`.
+Per ogni scenario indicare un tag di esecuzione tra `@runnable`, `@skip` e
+`@broken`, l'identificativo dello scenario e un tag di flusso tra `@positive` e
+`@negative`. `@flaky` è facoltativo e da solo non esclude l'esecuzione:
+contano anche i selettori e gli hook della suite. Sono ammessi altri tag, per
+esempio `@regression`, `@smoke`, `@sanity`, tag di dominio e di tracciabilità.
 
-I singoli scenari necessitano di tag appositi, di seguito:
-  - Uno tra `@runnable`, `@skip` e `@broken`, con il primo utilizzato per indicare gli scenari da eseguire, e gli ultimi due per indicare quelli da non eseguire;
-  - (Opzionale) Il tag `@flaky` per indicare uno scenario flaky (non influisce sulla sua esecuzione, affinchè non venga eseguito utilizzare `@skip` o `@broken`);
-  - Il tag di scenario, ad esempio `@fdr3_001_01`, contenente il nome della suite, il progressivo del feature file e l'indice dello scenario all'interno del feature file;
-  - Uno tra `@positive` e `@negative` per indicare se il flusso testato nello scenario sia positivo o negativo.
-
-Inoltre, è possibile aggiungere tag opzionali, come:
-- `@regression`: utilizzato per indicare un test di non regressione (non influisce sulla sua esecuzione, affinchè non venga eseguito utilizzare `@skip` o `@broken`);
-- `@smoke`: utilizzato per indicare uno smoke test
-
-
-### Non è strettamente necessario che i tag siano in quest'ordine, ma per coerenza e leggibilità, è consigliato che lo siano. ###
-
+L'ordine dei tag è consigliato, non obbligatorio. Per i nuovi tag descrittivi
+preferire il kebab-case minuscolo; gli identificativi mantengono il formato del
+profilo. Non rinominare automaticamente i tag o gli identificativi esistenti.
+Per i dettagli consultare le [istruzioni Gherkin](.github/instructions/gherkin.instructions.md)
+e il [profilo](.github/profiles/gherkin.profile.yaml).
 
 Esempio:
-```
-#language: it
+```gherkin
+# language: it
 @integration
 @fdr3_001_Aggiungi_pagamenti
 Funzionalità: Aggiunta di pagamenti a un flusso di rendicontazione
