@@ -1,16 +1,17 @@
-#language: it
+# qa-hub: FEAT_005_GEC
+# language: it
+@GEC_005
 @integration
-@gec_005_Ordinamento_commissioni
-
 Funzionalità: Ordinamento delle opzioni bundle nel recupero delle commissioni
 
   Contesto:
     Dato che i sistemi sono operativi
     E la configurazione dei dati di test è caricata
 
-  @runnable
   @happy_path
-  @gec_005_01
+  @runnable
+  @positive
+  @GEC_005_01
   Schema dello scenario: Ordinamento delle opzioni bundle per criterio e priorità onUsFirst
     Dato una richiesta di recupero commissioni "commissioni_v2_ordinamento"
     E il parametro di richiesta "orderBy" è "<criterio>"
@@ -19,10 +20,10 @@ Funzionalità: Ordinamento delle opzioni bundle nel recupero delle commissioni
     Allora il sistema risponde con codice di stato 200
     E il sistema risponde con un solo bundle per ciascun PSP
     E i valori del campo "idBundle" delle prime opzioni bundle, nell'ordine restituito, corrispondono a:
-      | id         |
-      | <bundle_1> |
-      | <bundle_2> |
-      | <bundle_3> |
+    | id |
+    | <bundle_1> |
+    | <bundle_2> |
+    | <bundle_3> |
 
     Esempi:
       | criterio | on_us_first | bundle_1              | bundle_2              | bundle_3              |
