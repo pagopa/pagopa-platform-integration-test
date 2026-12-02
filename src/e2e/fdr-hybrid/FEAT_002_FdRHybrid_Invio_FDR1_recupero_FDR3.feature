@@ -1,6 +1,7 @@
-#0123456789
+# qa-hub: FEAT_002_FDR3e2e
 # language: it
-@fdrhybrid_002_Invio_FDR1_Recupero_FDR3
+@FDR3E2E_002
+@e2e
 Funzionalità: Invio di un flusso con la modalità legacy e recupero con la modalità nuova
 
   Contesto:
@@ -11,31 +12,26 @@ Funzionalità: Invio di un flusso con la modalità legacy e recupero con la moda
     E che il PSP e l'EC sono noti anche alla modalità nuova
     E che l'identificativo del flusso non è mai stato usato dal PSP ed è valido per entrambe le modalità
 
-  @fdrhybrid_002_01 @positive
+  @positive
+  @FDR3E2E_002_01
   Schema dello scenario: Il PSP invia un flusso con la modalità legacy e l'EC lo recupera con la modalità nuova
     Dato che il flusso contiene <numero_pagamenti> pagamenti con importi <importi>, esiti <esiti> e indici di trasferimento <indici_trasferimento>
-
-    # Phase 1: submission with the legacy mode
     Quando il PSP invia il flusso con la modalità legacy
     Allora la piattaforma convalida l'invio e conserva il flusso con i seguenti valori:
-      | attributo        | valore atteso                 |
-      | esito invio      | positivo                      |
-      | conservazione    | flusso conservato             |
-      | numero pagamenti | <numero_pagamenti>            |
-
-    # Phase 2: retrieval with the new mode
+    | attributo | valore atteso |
+    | esito invio | positivo |
+    | conservazione | flusso conservato |
+    | numero pagamenti | <numero_pagamenti> |
     Quando l'EC consulta con la modalità nuova l'elenco dei flussi pubblicati del PSP e richiede il dettaglio del flusso individuato
     Allora l'EC riceve il dettaglio del flusso entro il tempo massimo previsto dalla conferma dell'invio con i seguenti valori:
-      | attributo             | valore atteso                                                      |
-      | presenza in elenco    | entro il tempo massimo previsto dalla conferma dell'invio          |
-      | revisione             | prevista                                                           |
-      | identificativo        | uguale a quello inviato                                            |
-      | data e ora            | uguale a quelle inviate                                            |
-      | giorno di regolamento | uguale a quello inviato, senza spostamento di giorno               |
-      | numero pagamenti      | <numero_pagamenti>                                                 |
-      | importo totale        | uguale a quello inviato e a quello ricostruito dai pagamenti recuperati |
-
-    # Phase 3: payment retrieval
+    | attributo | valore atteso |
+    | presenza in elenco | entro il tempo massimo previsto dalla conferma dell'invio |
+    | revisione | prevista |
+    | identificativo | uguale a quello inviato |
+    | data e ora | uguale a quelle inviate |
+    | giorno di regolamento | uguale a quello inviato, senza spostamento di giorno |
+    | numero pagamenti | <numero_pagamenti> |
+    | importo totale | uguale a quello inviato e a quello ricostruito dai pagamenti recuperati |
     Quando l'EC richiede i pagamenti del flusso
     Allora l'EC ottiene tutti i pagamenti del flusso, senza mancanti, duplicati o aggiunti, e per ogni pagamento importo, esito, indice di trasferimento e giorno dell'esito sono uguali a quelli inviati
 
