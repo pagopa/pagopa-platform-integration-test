@@ -35,5 +35,6 @@ In `global_configuration`:
 
 - Caricamento `data.json`: un POST `/configuration/bundles/add` con `ciBundleList` annidata, poi `/configuration/touchpoint/add` e `/configuration/paymenttypes/add`.
 - Caricamento metodi test: POST marketplace `/payment-methods`; vengono tracciati gli ID restituiti dal payload caricato.
-- Setup issuer: snapshot delle righe esistenti nelle sole partizioni `300000`, `309500` e `340000`, prima della cancellazione e del setup dei range.
-- Teardown: POST `/configuration/bundles/delete` con bundle tracciati, DELETE marketplace solo per gli ID dei metodi caricati con successo e ripristino best-effort dello snapshot issuer dopo la rimozione delle sole righe fixture `ISSUER_ENTITIES`.
+- Setup issuer: snapshot delle righe esistenti nelle sole partizioni `300000`, `309500` e `340000`, salvato prima della prima mutazione; se client o snapshot falliscono il setup termina in fail-fast.
+- Setup issuer con mutazioni già iniziate: in caso di errore viene tentato subito un restore best-effort (rimozione fixture `ISSUER_ENTITIES` e ricreazione snapshot) e `before_all` fallisce riportando esito del restore.
+- Teardown: POST `/configuration/bundles/delete` con bundle tracciati, DELETE marketplace solo per gli ID dei metodi caricati con successo e restore issuer quando una mutazione Azure è stata avviata e non ancora ripristinata.

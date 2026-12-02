@@ -2,6 +2,7 @@
 
 import json
 import logging
+import unicodedata
 
 from behave import given, then, when
 
@@ -54,16 +55,50 @@ def _string_values(value) -> list:
     return [("true" if item else "false") if isinstance(item, bool) else str(item) for item in items]
 
 
+def _payment_method_identifier(method: dict) -> str:
+    """Return payment-method identifier using known key fallback order."""
+    for key in ("paymentMethodId", "payment_method_id", "id"):
+        value = method.get(key)
+        if value is not None and str(value) != "":
+            return str(value)
+    return ""
+
+
+def _localized_name(name_by_locale: dict, preferred_locale: str = "it") -> str:
+    """Resolve localized name with case-insensitive locale lookup and stable fallback."""
+    normalized_values = {
+        str(key).strip().lower(): value
+        for key, value in name_by_locale.items()
+        if key is not None
+    }
+    preferred_value = normalized_values.get(preferred_locale.lower())
+    if preferred_value is not None:
+        return str(preferred_value)
+
+    for locale_key in sorted(normalized_values):
+        value = normalized_values[locale_key]
+        if value is not None:
+            return str(value)
+    return ""
+
+
 def _payment_method_name(method: dict) -> str:
-    """Return method.name with JavaScript String(...) parity used by AFM order assertion."""
+    """Return payment-method display name with localized dictionary support."""
     name = method.get("name")
     if name is None:
         return ""
     if isinstance(name, dict):
-        return "[object Object]"
-    if isinstance(name, bool):
-        return "true" if name else "false"
+        return _localized_name(name)
+    if isinstance(name, str):
+        return name
     return str(name)
+
+
+def _payment_method_sort_key(name: str) -> tuple:
+    """Build a JS localeCompare-like key with accent-insensitive and casefold sorting."""
+    normalized = unicodedata.normalize("NFKD", name)
+    accent_free = "".join(character for character in normalized if not unicodedata.combining(character))
+    return accent_free.casefold(), name
 
 
 def _poste_rule(context):
@@ -339,25 +374,42 @@ def step_assert_payment_methods_absent(context):
 
 @then('il metodo "{method_name}" è il primo della risposta')
 def step_assert_first_payment_method(context, method_name: str):
-    """Assert first payment method group is CP as in AFM oracle."""
+    """Assert first payment method group is CP and alias-mapped ID exists in the response."""
     methods = _response_json(context).get("paymentMethods", [])
     if not methods:
         raise AssertionError("No payment methods found in response")
+
     first_group = methods[0].get("group")
     assert first_group == "CP", f"Expected first payment method group 'CP', got '{first_group}'"
-    LOGGER.debug("Expected first method label placeholder: %s", method_name)
+
+    alias = method_name.strip().lower()
+    if alias == "cart":
+        global_conf = getattr(context.config, "global_configuration", {})
+        expected_method_id = str(_config_value(global_conf, "payment_method_cards") or "CARDS-test")
+    else:
+        raise AssertionError(f"Unknown payment method alias '{method_name}'. Supported aliases: cart")
+
+    ids = {_payment_method_identifier(method) for method in methods}
+    ids.discard("")
+    if expected_method_id not in ids:
+        raise AssertionError(
+            f"Payment method alias '{method_name}' maps to '{expected_method_id}', but response IDs are {sorted(ids)}"
+        )
 
 
 @then('i metodi diversi da "{method_name}" sono in ordine alfabetico')
 def step_assert_alphabetic_order(context, method_name: str):
-    """Assert payment methods after the first follow AFM JS localeCompare ordering semantics."""
+    """Assert payment methods after the first are already sorted by localized display name."""
     methods = _response_json(context).get("paymentMethods", [])
     if len(methods) <= 1:
         return
+
     names = [_payment_method_name(item) for item in methods[1:]]
-    expected_order = sorted(names)
-    assert names == expected_order, f"Expected {expected_order}, got {names}"
-    LOGGER.debug("Reference first method placeholder: %s", method_name)
+    expected_order = sorted(names, key=_payment_method_sort_key)
+    assert names == expected_order, (
+        "Payment methods after the first are not in alphabetical order: "
+        f"expected {expected_order}, got {names}"
+    )
 
 
 @then("per ogni opzione la commissione massima meno quella effettiva del cittadino è la somma di quelle effettive degli EC")

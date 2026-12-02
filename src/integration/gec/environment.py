@@ -84,23 +84,48 @@ def _setup_azure_storage(context):
         LOGGER.info("Azure issuer setup skipped: no connection string configured")
         return
 
-    try:
-        from src.integration.gec.azure_table_client import ISSUER_ENTITIES
-        from src.utility.blob import build_issuer_table_client
+    from src.integration.gec.azure_table_client import ISSUER_ENTITIES
+    from src.utility.blob import build_issuer_table_client
 
-        table_name = _config_value(global_conf, "issuer_range_table") or "issuerrangetable"
-        table_client = build_issuer_table_client(connection_string, table_name=table_name)
-        if table_client:
-            fixture_partitions = sorted({str(entity["partition_key"]) for entity in ISSUER_ENTITIES})
-            issuer_snapshot = _snapshot_issuer_entities(table_client, fixture_partitions)
-            _delete_issuer_entities_by_partition(table_client, ISSUER_ENTITIES)
-            table_client.setup_issuer_ranges(ISSUER_ENTITIES)
-            context.gec.azure_table_client = table_client
-            context.gec.azure_issuer_snapshot = issuer_snapshot
-            context.gec.azure_setup_succeeded = True
-            LOGGER.info("Azure issuer setup completed on table '%s'", table_name)
+    table_name = _config_value(global_conf, "issuer_range_table") or "issuerrangetable"
+    table_client = build_issuer_table_client(connection_string, table_name=table_name)
+    if table_client is None:
+        raise AssertionError(
+            f"Azure issuer setup failed: issuer table client is unavailable for table '{table_name}'"
+        )
+
+    try:
+        fixture_partitions = sorted({str(entity["partition_key"]) for entity in ISSUER_ENTITIES})
+        issuer_snapshot = _snapshot_issuer_entities(table_client, fixture_partitions)
     except Exception as error:
-        LOGGER.warning("Azure issuer setup failed (continuing): %s", error)
+        raise AssertionError(
+            f"Azure issuer setup failed before mutation ({error.__class__.__name__}: {error})"
+        ) from error
+
+    context.gec.azure_table_client = table_client
+    context.gec.azure_issuer_snapshot = issuer_snapshot
+    context.gec.azure_snapshot_restored = False
+
+    try:
+        context.gec.azure_mutation_started = True
+        _delete_issuer_entities_by_partition(table_client, ISSUER_ENTITIES)
+        table_client.setup_issuer_ranges(ISSUER_ENTITIES)
+    except Exception as error:
+        restore_attempted = False
+        restore_succeeded = False
+        if getattr(context.gec, "azure_mutation_started", False):
+            restore_attempted = True
+            restore_succeeded = _restore_issuer_snapshot(context)
+            if restore_succeeded:
+                context.gec.azure_mutation_started = False
+        raise AssertionError(
+            "Azure issuer setup failed after mutation "
+            f"({error.__class__.__name__}: {error}); "
+            f"restore attempted={restore_attempted}, succeeded={restore_succeeded}"
+        ) from error
+
+    context.gec.azure_setup_succeeded = True
+    LOGGER.info("Azure issuer setup completed on table '%s'", table_name)
 
 
 def _snapshot_issuer_entities(table_client, partition_keys) -> list:
@@ -164,6 +189,10 @@ def before_all(context):
     context.gec.uploaded_bundles = []
     context.gec.uploaded_payment_methods = []
     context.gec.azure_setup_succeeded = False
+    context.gec.azure_mutation_started = False
+    context.gec.azure_snapshot_restored = False
+    context.gec.azure_table_client = None
+    context.gec.azure_issuer_snapshot = []
     _setup_azure_storage(context)
     _populate_placeholder_vars(context)
 
@@ -223,13 +252,20 @@ def _delete_payment_methods(context):
             )
 
 
-def _restore_issuer_snapshot(context):
-    """Remove run fixtures and best-effort restore the issuer rows captured at setup."""
+def _restore_issuer_snapshot(context) -> bool:
+    """Remove fixtures and restore captured issuer rows, returning restore success."""
+    gec_context = getattr(context, "gec", None)
+    if gec_context is None:
+        LOGGER.warning("Issuer teardown skipped: no GEC context")
+        return False
+
+    table_client = getattr(gec_context, "azure_table_client", None)
+    if table_client is None:
+        LOGGER.warning("Issuer teardown skipped: no Azure table client")
+        return False
+
+    restore_succeeded = True
     try:
-        table_client = getattr(context.gec, "azure_table_client", None)
-        if table_client is None:
-            LOGGER.warning("Issuer teardown skipped: no Azure table client")
-            return
         from src.integration.gec.azure_table_client import ISSUER_ENTITIES
 
         for fixture in ISSUER_ENTITIES:
@@ -240,14 +276,16 @@ def _restore_issuer_snapshot(context):
             try:
                 table_client.delete_entity(str(partition_key), str(row_key))
             except Exception as error:
+                restore_succeeded = False
                 LOGGER.warning("Issuer fixture deletion failed for %s/%s: %s", partition_key, row_key, error)
 
-        for entity in getattr(context.gec, "azure_issuer_snapshot", []) or []:
+        for entity in getattr(gec_context, "azure_issuer_snapshot", []) or []:
             try:
                 table_client.create_entity(
                     entity["partition_key"], entity["row_key"], entity["entity_data"]
                 )
             except Exception as error:
+                restore_succeeded = False
                 LOGGER.warning(
                     "Issuer snapshot restore failed for %s/%s: %s",
                     entity.get("partition_key"),
@@ -256,13 +294,21 @@ def _restore_issuer_snapshot(context):
                 )
     except Exception as error:
         LOGGER.warning("Issuer teardown failed: %s", error)
+        return False
+
+    if restore_succeeded:
+        gec_context.azure_snapshot_restored = True
+        gec_context.azure_mutation_started = False
+    return restore_succeeded
 
 
 def after_all(context):
     """Clean up run-owned bundles, payment methods, and issuer fixtures safely."""
-    if not hasattr(context, "gec") or not getattr(context.gec, "rest", None):
+    gec_context = getattr(context, "gec", None)
+    if gec_context is None:
         LOGGER.warning("Skipping after_all teardown: no GEC client context")
         return
+
     try:
         _delete_uploaded_bundles(context)
     except Exception as error:
@@ -271,5 +317,8 @@ def after_all(context):
         _delete_payment_methods(context)
     except Exception as error:
         LOGGER.warning("Payment method teardown failed: %s", error)
-    if getattr(context.gec, "azure_setup_succeeded", False):
+
+    if getattr(gec_context, "azure_mutation_started", False) and not getattr(
+        gec_context, "azure_snapshot_restored", False
+    ):
         _restore_issuer_snapshot(context)
