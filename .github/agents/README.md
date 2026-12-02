@@ -15,7 +15,7 @@ dall'orchestratore.
 | [QA-engineer](QA-engineer.agent.md) | Diretto | Review e implementazione di binding Python e wiring autorizzato. Delega le utility; restituisce `implemented-not-run`, non esegue test. | «Implementa gli step della feature allegata nella suite WISP, senza cambiare la feature o eseguire test.» |
 | [Python-utility-engineer](Python-utility-engineer.agent.md) | Diretto | Utility condivise/locali, export, test unitari e documentazione correlata. Non modifica step/hook e non esegue comandi. | «Rivedi l'utility allegata: verifica contratto e compatibilità dei chiamanti, senza modifiche.» |
 | [QA-runner](QA-runner.agent.md) | Delega | Esegue/diagnostica su piano approvato; non modifica codice/configurazione. Dopo il fallimento iniziale consente fino a cinque fix bonus autorizzati, oppure report diretto. | All'orchestratore: «Fai eseguire WISP in UAT: prima mostrami il piano; nessun fix automatico.» |
-| [Qa-closer](Qa-closer.agent.md) | Delega | Documentazione e pubblicazione con evidenze correnti e permessi separati per commit/push/PR; report-only per errori residui. Non esegue test. | All'orchestratore: «Con le evidenze runner correnti, delega la sola chiusura documentale; niente commit, push o PR.» |
+| [QA-closer](Qa-closer.agent.md) | Delega | Documentazione e pubblicazione con evidenze correnti e permessi separati per commit/push/PR; report-only per errori residui. Non esegue test. | All'orchestratore: «Con le evidenze runner correnti, delega la sola chiusura documentale; niente commit, push o PR.» |
 | [gh/ace/reflector](ACE-reflector.agent.md) | Diretto / ciclo ACE | Analizza batch di tracce e produce proposte supportate da evidenze; non modifica playbook. | «Analizza il batch di tracce sanitizzate indicato e produci le proposte previste dal contratto.» |
 | [gh/ace/curator](ACE-curator.agent.md) | Diretto / ciclo ACE | Converte proposte in decisioni tipizzate per il warden; non le applica. | «Valuta le proposte allegate con le relative evidenze; prepara le decisioni, senza applicarle.» |
 | [gh/ace/warden](ACE-warden.agent.md) | Diretto / ciclo ACE | Esegue il gate e applica decisioni solo con le conferme umane richieste. Unico writer dei playbook. | «Esegui il gate sulle decisioni indicate; presenta l'esito e chiedi conferma prima di ogni applicazione.» |
@@ -59,35 +59,40 @@ Per la verifica operativa, aprire una nuova sessione in ciascun harness e
 controllare i tool effettivamente disponibili; il solo frontmatter non dimostra
 che una capacità sia utilizzabile.
 
-### Allowlist delle deleghe in Copilot
+### Deleghe procedurali
 
-Copilot non legge `agents`. Per questo tutti gli agenti che delegano
-(QA-orchestrator, QA-engineer, QA-runner, gh/ace/reflector e gh/ace/curator)
-dichiarano anche un hook `preToolUse` a livello di agente che esegue
-[`delegation-allowlist.js`](../hooks/scripts/delegation-allowlist.js) con gli
-stessi nomi dell'allowlist Local. Lo script nega le chiamate a `task` (o `Agent`)
-verso agenti non elencati, inclusi gli agenti built-in e gli id generati
-`vscode-agent-*`. Il confronto dei nomi non distingue maiuscole e minuscole.
-Se si cambia una delega, aggiornare insieme `agents` e gli argomenti dell'hook.
+Le descrizioni indicano attività, destinatari e limiti per la selezione del
+ruolo. I guardrail e i workflow collegati regolano ogni passaggio; non sono
+un meccanismo deterministico di autorizzazione. Copilot non legge `agents`:
+non presumere quindi che quel campo impedisca una chiamata fuori scope.
 
-Limiti:
+| Chiamante | Destinatari | Condizione e confine |
+| --- | --- | --- |
+| QA-orchestrator | QA-analyst, QA-engineer, QA-runner, QA-closer | Attività assegnata al relativo owner, input/evidenze correnti e autorizzazioni pertinenti; nessuna fase successiva implicita |
+| QA-orchestrator | gh/ace/reflector | Trigger ACE previsto, tracce sanitizzate e ciclo separato dal risultato QA |
+| QA-engineer | Python-utility-engineer | Modifica concreta di utility non soddisfatta dalle API esistenti; contratto, chiamanti e ownership espliciti |
+| QA-runner | QA-engineer | Difetto nel codice di test dopo un fallimento reale, fix autorizzata e budget residuo; niente modifiche all'oracolo per ottenere verde |
+| gh/ace/reflector | gh/ace/curator | Proposte salvate e rilette; soglia raggiunta o invocazione on-demand esplicita secondo il contratto ACE |
+| gh/ace/curator | gh/ace/warden | Decisioni salvate e rilette; trigger previsto; sign-off e applicazione richiedono comunque conferme umane separate |
+| QA-analyst, Python-utility-engineer, QA-closer, gh/ace/warden | Nessuno | Restituire risultati e blocchi al chiamante, senza avviare altri ruoli |
 
-- GitHub documenta gli hook a livello di agente solo per Copilot CLI, quindi
-  l'applicazione nel runtime Copilot di VS Code va verificata in una sessione reale.
-- Un timeout dell'hook lascia proseguire la chiamata (fail-open); un errore la nega.
-- Serve Node.js 18+ nel `PATH`. L'hook passa da un lanciatore,
-  [`delegation-allowlist.ps1`](../hooks/scripts/delegation-allowlist.ps1) su Windows e
-  [`delegation-allowlist.sh`](../hooks/scripts/delegation-allowlist.sh) altrove, che
-  verifica Node prima di avviare lo script. Senza Node nega solo le deleghe, con un
-  motivo esplicito, e lascia utilizzabili gli altri tool.
-- Nei wrapper ACE l'hook è scritto da
-  [`generate_ace_agents.js`](../../ace/scripts/generate_ace_agents.js) per la piattaforma
-  Copilot, a partire dalle deleghe dei ruoli: non va modificato a mano. Il generatore
-  è kit-owned; questa modifica locale ha aggiornato il suo hash in
-  [`runtime-version.json`](../../ace/runtime-version.json) e va riapplicata se il kit
-  ACE viene aggiornato.
+Prima di delegare, verificare l'identità nell'inventario corrente. Usare un
+alias generato solo quando l'inventario lo associa allo stesso agente
+configurato. Un destinatario assente o ambiguo blocca il passaggio: non usare
+un worker generico rinominato e non assumerne il ruolo.
 
-Riferimento: [hook a livello di agente](https://docs.github.com/en/copilot/reference/hooks-reference#agent-scoped-hooks).
+Trasmettere obiettivo, modalità, artefatti/evidenze, percorsi di lettura e
+scrittura, owner, consensi o rifiuti correnti, budget e punto di arresto.
+Verificare identità, artefatti ed esito effettivo al ritorno; una chiamata
+riuscita non dimostra test superati, pubblicazione o consenso umano.
+Riconciliare lavoro parziale e writer attivi prima di riprendere una delega.
+
+Per i wrapper ACE, modificare i workflow nei prompt sorgente e descrizioni/
+guardrail del wrapper nel
+[`generatore`](../../ace/scripts/generate_ace_agents.js), poi rigenerare.
+Il generatore è kit-owned: aggiornare il relativo hash normalizzato in
+[`runtime-version.json`](../../ace/runtime-version.json) e preservare queste
+personalizzazioni quando si aggiorna il kit.
 
 ## Regole comuni
 

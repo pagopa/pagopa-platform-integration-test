@@ -94,9 +94,6 @@ Report exhausted numeric ranges rather than widening the profile silently.
 Renumbering, file splitting/moving or identifier changes need explicit scope
 approval, an old-to-new identity mapping and impact on selectors/reports/UC
 registries. Follow the owning workflow's reconciliation rules.
-Reuse an existing valid tracking comment; if a required value is absent/invalid,
-ask for the authoritative ten-digit value. Do not derive it from Jira, a timestamp
-or another technical ID. Tracking is distinct from dynamic feature/scenario tags.
 
 ## Profile interpretation and validation (ADR-47)
 
@@ -225,27 +222,50 @@ weaken an external-domain check into a generic change of page.
 - Scenario titles and steps do not end with periods
 - Numeric values are written as digits (for example `1`, `3`, `48`).
 - No more than a single blank line between steps, scenarios, and sections.
-- Before the language declaration line, apply the profile tracking-comment policy; if it requires a value and it is missing, **ask the user to provide it**. The tracking comment and language declaration are unindented; the profile comment indentation applies to internal comments.
-- Keep data provenance, approval, fitness and availability warnings in the active workflow's reports, not in feature comments. Data-warning comments are only for unresolved placeholders: identify the affected requirements and outline rows. Remove the corresponding comment when its last placeholder is resolved, without treating remaining report uncertainties as resolved. Preserve the mandatory tracking and language declarations and any separately required traceability.
+- The language declaration is unindented; the profile comment indentation applies to internal comments.
+- Keep data provenance, approval, fitness and availability warnings in the active workflow's reports, not in feature comments. Data-warning comments are only for unresolved placeholders: identify the affected requirements and outline rows. Remove the corresponding comment when its last placeholder is resolved, without treating remaining report uncertainties as resolved. Preserve the language declaration and any separately required traceability.
 
 ## Tags
-- Feature and scenario identifier tags are mandatory; use the profile formats.
-  Each feature progressive is unique within its suite and matches its filename
-  and tags. Initially number scenarios from `01` in each file; on maintenance,
-  preserve stable identifiers under ADR-46 rather than renumbering by position.
-- Other profile labels are optional. `@positive` and `@negative` are mutually exclusive; neither is mandatory.
-- Preserve existing tags unless they conflict with these rules; ask for clarification before changing conflicting tags.
-- Place the feature identifier immediately above the feature and scenario tags immediately above their scenario, one per line, at the corresponding feature or scenario indentation.
+
+Apply the department's [Gherkin guidelines](https://pagopa.atlassian.net/wiki/spaces/QDP/pages/2907832328/Linee+Guida+per+la+Scrittura+di+Feature+File+Gherkin)
+and the profile's tag conventions:
+
+- At feature level, add a suite-type tag such as `@api`, `@integration` or
+  `@e2e`, and the feature identifier. The type must match the target suite;
+  the examples are not an exhaustive list.
+- At each scenario or outline, add exactly one execution tag (`@runnable`,
+  `@skip` or `@broken`), its scenario identifier and exactly one flow tag
+  (`@positive` or `@negative`). Ask when execution status or flow
+  classification cannot be established; do not assume an executable status.
+- `@flaky` marks flakiness and does not by itself exclude execution. Optional
+  labels include `@smoke`, `@regression` and `@sanity`; other meaningful tags
+  are also allowed, including domain and traceability tags. Actual execution
+  depends on the suite's selectors and hooks, not on tag names alone.
+- Feature and scenario identifiers use the profile formats. Each feature
+  progressive is unique within its suite and matches its filename and tags.
+  Initially number scenarios from `01`; on maintenance preserve stable
+  identifiers under ADR-46 rather than renumbering by position.
+- Place feature tags above the feature and scenario tags above their scenario,
+  one per line at the corresponding indentation. The order in the example is
+  recommended, not mandatory. Inherited feature tags do not replace the required
+  scenario-level tags.
+- Prefer lowercase kebab-case for new descriptive tags. The prescribed dynamic
+  identifiers retain their underscore and casing conventions; preserve existing
+  selectors and traceability tags rather than silently renaming them.
+- Preserve existing tags and do not migrate legacy features automatically.
+  Report missing or conflicting required tags in reviews; ask for clarification
+  before changing conflicting tags or making an uncertain classification.
 
 Minimal illustrative example only, not an approved functional requirement:
 
 ```gherkin
-#1234567890
 # language: it
 
+@integration
 @fdr3_002_Crea_revisione
 Funzionalità: Creazione revisione
 
+  @runnable
   @fdr3_002_01
   @positive
   Scenario: Creazione consentita
