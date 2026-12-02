@@ -11,6 +11,7 @@ Funzionalità: Pubblicazione di un flusso con la modalità nuova e recupero con 
     E che i servizi di rendicontazione e di conversione sono operativi
     E che l'identificativo del flusso non è mai stato usato ed è valido per entrambe le modalità
 
+  @runnable
   @positive
   @FDR3E2E_001_01
   Schema dello scenario: Il PSP pubblica un flusso con la modalità nuova e l'EC lo recupera con la modalità legacy
