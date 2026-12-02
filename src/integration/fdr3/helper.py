@@ -98,10 +98,7 @@ def _ensure_vars_container(context):
 
 
 def _substitute_placeholders(text: str, context) -> str:
-    """Replace $varname$ placeholders in the provided text using context.vars and common names.
-
-    Supports keys directly on context (context.flow_name) and entries stored in context.vars.
-    """
+    """Replace placeholders from context and default numeric ones to 0 when missing or None."""
     result = text
     keys = set()
     # find simple $...$ occurrences
@@ -116,23 +113,36 @@ def _substitute_placeholders(text: str, context) -> str:
         key = result[start + 1 : end]
         keys.add(key)
         idx = end + 1
+
+    numeric_placeholders = (
+        "tot_payments",
+        "sum_payments",
+        "number_of_payments",
+        "payments_amount",
+        "totPayments",
+        "sumPayments",
+    )
+
     for key in keys:
         val = None
+
         # first look into context.vars
-        if hasattr(context, "vars") and key in context.vars:
+        if hasattr(context, "vars") and key in context.vars and context.vars[key] is not None:
             val = context.vars[key]
         # then look for direct context attributes
-        elif hasattr(context, key):
+        elif hasattr(context, key) and getattr(context, key) is not None:
             val = getattr(context, key)
         # basic fallback for names commonly used
         elif key == "flow_date":
             val = datetime.utcnow().strftime("%Y-%m-%d")
         # default numeric placeholders to 0 when not provided in context
-        elif key in ("tot_payments", "sum_payments", "number_of_payments", "payments_amount", "totPayments", "sumPayments"):
+        elif key in numeric_placeholders:
             val = 0
+
         if val is None:
             # keep original token if not resolvable
             continue
+
         result = result.replace(f"${key}$", str(val))
         # Also support '#' style placeholders (#name#) used in some payload templates
         result = result.replace(f"#{key}#", str(val))
@@ -158,6 +168,7 @@ def step_unique_flow_date(context, varname: str):
 
 
 def _store_create_payload(context, payload_name: str):
+    """Store create payload and apply create-time numeric defaults when values are missing or None."""
     _ensure_vars_container(context)
     raw = getattr(context, "text", None)
     if not raw:
@@ -172,10 +183,9 @@ def _store_create_payload(context, payload_name: str):
                 f"Il template '{payload_name}' in payloads.yaml deve essere una stringa non vuota"
             )
     for key in ("tot_payments", "sum_payments", "totPayments", "sumPayments"):
-        if (
-            key not in context.vars
-            and not hasattr(context, key)
-        ):
+        var_value = context.vars.get(key)
+        attr_value = getattr(context, key) if hasattr(context, key) else None
+        if var_value is None and attr_value is None:
             raw = raw.replace(f"${key}$", "1")
     processed = _substitute_placeholders(raw, context)
     try:
