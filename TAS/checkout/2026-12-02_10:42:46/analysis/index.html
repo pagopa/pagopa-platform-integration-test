@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Analysis · TAS - CHECKOUT E2E · 2026-12-02_10:42:46</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { background-color: #f5f8fa; padding: 2rem; }
+    .hero {
+      background-color: #6f42c1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+    .content-card {
+      background: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .content-card h2 { margin-top: 1.5rem; color: #6f42c1; }
+    .content-card h3 { color: #495057; }
+    .content-card pre {
+      background: #f1f3f5;
+      padding: 0.75rem;
+      border-radius: 0.35rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .hero code {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .content-card code {
+      color: #ff61b0;
+      background: #fff0f7;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    footer code {
+      color: #6f42c1;
+      background: #f3ebff;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    .btn-secondary { background-color: #6c757d; border: none; }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="display-6">🤖 AI Analysis · TAS - CHECKOUT E2E</h1>
+  <p class="lead mb-1">Run: <code>2026-12-02_10:42:46</code></p>
+  
+</header>
+
+<div class="container">
+  <div class="content-card">
+    <div id="analysis-content">
+      <div class="text-center text-muted">Rendering in corso...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Powered by GitHub Models · Model: <code>gemini-3.6-flash</code></p>
+</footer>
+
+<script>
+  const markdown = "# 1. Flusso lista PSP - indietro da /inserisci-carta (flusso carta con enablePspPage=true)\n- **status**: broken\n- **fullName**: `Navigazione Lineare per il flusso di Pagamento: Flusso lista PSP - indietro da /inserisci-carta (flusso carta con enablePspPage=true)`\n- **message**: RuntimeError: Timeout on locator \u0027button:has-text(\u0027Indietro\u0027)\u0027 after 5000 ms (url: https://dev.checkout.pagopa.it/)\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/e2e/checkout/steps/back_navigation.py\", line 88, in step_click_button\n    locate_and_click(page, BUTTON_SELECTORS[button_text])\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/helper.py\", line 129, in locate_and_click\n```\n### Root cause\nElement locator timeout: The \u0027Indietro\u0027 button could not be located on the page within 5000 ms, possibly due to slow page rendering or DOM changes.\n\n### Category\nflaky\n\n### Recommended action\nIncrease locator timeout threshold or add explicit wait for the \u0027Indietro\u0027 button element before attempting the click action.\n\n---\n\n# 2. Viene mostrato l\u0027errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell\u0027intervallo 302400000000000000-302409999999999999 -- @1.1\n- **status**: failed\n- **fullName**: `Attivazione pagamento: Viene mostrato l\u0027errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell\u0027intervallo 302400000000000000-302409999999999999`\n- **message**: AssertionError: Expected modal header to contain \u0027Non riusciamo a trovare l\u2019avviso\u0027, but got: \u0027L\u2019Ente Creditore sta avendo problemi nella risposta\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 245, in step_error_modal_header\n    assert expected_header in header_text, (\n```\n### Root cause\nModal header text mismatch: Expected \u0027Non riusciamo a trovare l\u2019avviso\u0027 (unknown payment), but received an error message indicating Creditor Entity response issues (\u0027L\u2019Ente Creditore sta avendo problemi nella risposta\u0027).\n\n### Category\napplication bug\n\n### Recommended action\nVerify backend service handling for invalid notice codes in the specified range and ensure correct downstream error mapping.\n\n---\n\n# 3. Flusso lista PSP - indietro da /scegli-metodo (wallet salvato con enablePspPage=true)\n- **status**: broken\n- **fullName**: `Navigazione Lineare per il flusso di Pagamento: Flusso lista PSP - indietro da /scegli-metodo (wallet salvato con enablePspPage=true)`\n- **message**: RuntimeError: Timeout on locator \u0027button:has-text(\u0027Indietro\u0027)\u0027 after 5000 ms (url: https://dev.checkout.pagopa.it/)\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/e2e/checkout/steps/back_navigation.py\", line 88, in step_click_button\n    locate_and_click(page, BUTTON_SELECTORS[button_text])\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/helper.py\", line 129, in locate_and_click\n```\n### Root cause\nElement locator timeout: The \u0027Indietro\u0027 button was not available/visible within the 5-second timeout window.\n\n### Category\nflaky\n\n### Recommended action\nVerify navigation state transition timings and consider increasing element wait times on navigation steps.\n\n---\n\n# 4. Un pagamento con configurazione carta \"Wordline\" viene completato con successo -- @1.2\n- **status**: failed\n- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta \"Wordline\" viene completato con successo`\n- **message**: AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Autorizzazione negata\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 309, in step_check_payment_success\n    assert \"Hai pagato\" in message_text, (\n```\n### Root cause\nPayment authorization failure: The gateway returned \u0027Autorizzazione negata\u0027 instead of completing successfully for the authenticated Wordline card flow.\n\n### Category\nenvironment\n\n### Recommended action\nCheck mock/sandbox payment gateway configuration and account balances for the Wordline test integration.\n\n---\n\n# 5. Un pagamento con configurazione carta \"Wordline\" viene completato con successo -- @1.2\n- **status**: failed\n- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta \"Wordline\" viene completato con successo`\n- **message**: AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Autorizzazione negata\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 309, in step_check_payment_success\n    assert \"Hai pagato\" in message_text, (\n```\n### Root cause\nPayment authorization failure: Unauthenticated Wordline card payment returned \u0027Autorizzazione negata\u0027 instead of successful payment confirmation.\n\n### Category\nenvironment\n\n### Recommended action\nVerify Wordline PSP payment gateway simulator settings and standard test card credentials.\n\n---\n\n# 6. Un pagamento con configurazione carta \"Poste\" viene completato con successo -- @1.1\n- **status**: failed\n- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta \"Poste\" viene completato con successo`\n- **message**: AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Autorizzazione negata\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 309, in step_check_payment_success\n    assert \"Hai pagato\" in message_text, (\n```\n### Root cause\nPayment authorization failure: Authenticated Poste card payment was rejected with \u0027Autorizzazione negata\u0027 by the payment gateway.\n\n### Category\nenvironment\n\n### Recommended action\nEnsure the test environment backend properly authorizes mock Poste provider transactions.\n\n---\n\n# 7. Un pagamento con configurazione carta \"Poste\" viene completato con successo -- @1.1\n- **status**: failed\n- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta \"Poste\" viene completato con successo`\n- **message**: AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Autorizzazione negata\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 309, in step_check_payment_success\n    assert \"Hai pagato\" in message_text, (\n```\n### Root cause\nPayment authorization failure: Standard Poste card transaction failed authorization resulting in \u0027Autorizzazione negata\u0027.\n\n### Category\nenvironment\n\n### Recommended action\nVerify mock payment provider service stability and credentials for Poste card configurations in the test environment.\n\n---\n\n## Common patterns\n\n1. **Payment Authorization Failures (4/7 failures)**: Failures #4, #5, #6, and #7 all failed with `AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Autorizzazione negata\u0027` across multiple payment provider configurations (\"Wordline\" and \"Poste\") in both authenticated and unauthenticated scenarios. This strongly points to downstream mock backend or gateway authorization issues in the test environment.\n2. **Back Navigation Locator Timeouts (2/7 failures)**: Failures #1 and #3 failed with `RuntimeError: Timeout on locator \u0027button:has-text(\u0027Indietro\u0027)\u0027 after 5000 ms`. This recurring issue indicates potential UI rendering delays or timing flakiness during page transitions when `enablePspPage=true`.";
+  const target = document.getElementById('analysis-content');
+  if (markdown && markdown.trim().length > 0) {
+    target.innerHTML = marked.parse(markdown);
+  } else {
+    target.innerHTML = '<div class="alert alert-warning">Nessuna analisi disponibile per questa run.</div>';
+  }
+</script>
+
+</body>
+</html>
