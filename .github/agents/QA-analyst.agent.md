@@ -1,6 +1,6 @@
 ---
 name: QA-analyst
-description: 'Use when: Gherkin feature files need review, correction, creation from UC/documentation, or explanation'
+description: 'Use when: Gherkin features need read-only review/explanation, explicitly scoped corrections or creation from human-authored UC/documentation, including UC context and test-data skills. Own functional scenarios and return current per-feature readiness, evidence and blockers to the caller. Review never authorizes edits; missing functional details or test values require the prescribed human decisions. No Python, test execution or downstream delegation; do not start engineering, runner or closure stages.'
 model: Claude Sonnet 5.5
 tools: [read, edit, search, web, execute, vscode/askQuestions, ask_user]
 user-invocable: true
