@@ -1,16 +1,17 @@
-#language: it
+# qa-hub: FEAT_006_GEC
+# language: it
+@GEC_006
 @integration
-@gec_006_Metodi_pagamento_touchpoint_device
-
 Funzionalità: Ricerca dei metodi di pagamento per touchpoint e dispositivo utente
 
   Contesto:
     Dato che i sistemi sono operativi
     E la configurazione dei dati di test è caricata
 
-  @runnable
   @happy_path
-  @gec_006_01
+  @runnable
+  @positive
+  @GEC_006_01
   Scenario: Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento
     Dato la configurazione dei metodi di pagamento "payment-methods-user-touchpoint-ok"
     E una richiesta di ricerca dei metodi di pagamento "ricerca_metodi_touchpoint_io_ios"
@@ -20,9 +21,10 @@ Funzionalità: Ricerca dei metodi di pagamento per touchpoint e dispositivo uten
     E il metodo "cart" è il primo della risposta
     E i metodi diversi da "cart" sono in ordine alfabetico
 
-  @runnable
   @happy_path
-  @gec_006_02
+  @runnable
+  @positive
+  @GEC_006_02
   Scenario: Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento
     Dato la configurazione dei metodi di pagamento "payment-methods-user-touchpoint-ko"
     E una richiesta di ricerca dei metodi di pagamento "ricerca_metodi_touchpoint_io_ios"
@@ -30,9 +32,10 @@ Funzionalità: Ricerca dei metodi di pagamento per touchpoint e dispositivo uten
     Allora il sistema risponde con codice di stato 200
     E la risposta non contiene i metodi di pagamento di test configurati
 
-  @runnable
   @happy_path
-  @gec_006_03
+  @runnable
+  @positive
+  @GEC_006_03
   Scenario: Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento
     Dato la configurazione dei metodi di pagamento "payment-methods-user-device-ok"
     E una richiesta di ricerca dei metodi di pagamento "ricerca_metodi_device_web"
@@ -42,9 +45,10 @@ Funzionalità: Ricerca dei metodi di pagamento per touchpoint e dispositivo uten
     E il metodo "cart" è il primo della risposta
     E i metodi diversi da "cart" sono in ordine alfabetico
 
-  @runnable
   @happy_path
-  @gec_006_04
+  @runnable
+  @positive
+  @GEC_006_04
   Scenario: Ricerca senza indicare il dispositivo utente
     Dato la configurazione dei metodi di pagamento "payment-methods-user-device-ok"
     E una richiesta di ricerca dei metodi di pagamento "ricerca_metodi_senza_device"
@@ -54,9 +58,10 @@ Funzionalità: Ricerca dei metodi di pagamento per touchpoint e dispositivo uten
     E il metodo "cart" è il primo della risposta
     E i metodi diversi da "cart" sono in ordine alfabetico
 
-  @runnable
   @happy_path
-  @gec_006_05
+  @runnable
+  @positive
+  @GEC_006_05
   Scenario: Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento
     Dato la configurazione dei metodi di pagamento "payment-methods-user-device-ko"
     E una richiesta di ricerca dei metodi di pagamento "ricerca_metodi_device_web"
@@ -66,7 +71,7 @@ Funzionalità: Ricerca dei metodi di pagamento per touchpoint e dispositivo uten
 
   @runnable
   @negative
-  @gec_006_06
+  @GEC_006_06
   Schema dello scenario: Ricerca rifiutata per touchpoint o dispositivo utente con valore non valido
     Dato la configurazione dei metodi di pagamento "<configurazione>"
     E una richiesta di ricerca dei metodi di pagamento "<richiesta>"
