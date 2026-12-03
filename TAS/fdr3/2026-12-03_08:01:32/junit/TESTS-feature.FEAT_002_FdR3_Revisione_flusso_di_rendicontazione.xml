@@ -1,0 +1,1489 @@
+<testsuite name="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" tests="12" errors="0" failures="12" skipped="0" time="4.559807" timestamp="2026-12-03T08:01:39.929471" hostname="runnervm5g69j"><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione del flusso iniziale utilizzato per i test di revisione" status="failed" time="0.227837"><failure type="AssertionError" message="Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora il PSP riceve il codice di stato HTTP 201 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:20
+Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080135329519 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_01
+  Scenario: Creazione del flusso iniziale utilizzato per i test di revisione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato un nome di flusso di rendicontazione univoco chiamato flow_name ... passed in 0.000s
+    E una data di flusso di rendicontazione univoco chiamato flow_date ... passed in 0.000s
+    E che il PSP deve inviare 3 pagamenti al flusso ... passed in 0.000s
+    E che la somma totale dei pagamenti da inviare è 300 ... passed in 0.000s
+    E un payload di creazione FdR create_1_payload ... passed in 0.000s
+    Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload" ... passed in 0.227s
+    Allora il PSP riceve il codice di stato HTTP 201 ... failed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Aggiunta di 3 pagamenti alla revisione iniziale" status="failed" time="0.231886"><failure type="AssertionError" message="FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;">
+<![CDATA[
+Failing step: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo ... failed in 0.232s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:28
+Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080135561451 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_02
+  Scenario: Aggiunta di 3 pagamenti alla revisione iniziale
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che il PSP deve inviare 3 pagamenti al flusso ... passed in 0.000s
+    E che la somma totale dei pagamenti da inviare è 300 ... passed in 0.000s
+    E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo ... failed in 0.232s
+    Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload ... skipped in 0.000s
+    Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Pubblicazione della prima revisione" status="failed" time="0.264841"><failure type="AssertionError" message="FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo ... failed in 0.265s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:37
+Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080135796809 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_03
+  Scenario: Pubblicazione della prima revisione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo ... failed in 0.265s
+    Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Verifica revisione dopo prima pubblicazione" status="failed" time="1.146213"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo ... failed in 1.146s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:45
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080136064950 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_04
+  Scenario: Verifica revisione dopo prima pubblicazione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo ... failed in 1.146s
+    Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+    E la risposta contiene revision = 1 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione di una nuova versione (revisione 2) dello stesso FdR" status="failed" time="0.219955"><failure type="AssertionError" message="Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora il PSP riceve il codice di stato HTTP 201 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:57
+Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080136064950 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_05
+  Scenario: Creazione di una nuova versione (revisione 2) dello stesso FdR
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato una data di flusso di rendicontazione univoco chiamato flow_date ... passed in 0.000s
+    E un payload di creazione FdR create_2_payload ... passed in 0.000s
+    Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_2_payload" ... passed in 0.220s
+    Allora il PSP riceve il codice di stato HTTP 201 ... failed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione della revisione 2 confermata" status="failed" time="0.225513"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della prima revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo ... failed in 0.225s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:63
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo prima pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 1
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080137437448 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_06
+  Scenario: Creazione della revisione 2 confermata
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo ... failed in 0.225s
+    E che il PSP deve inviare 2 pagamenti al flusso ... skipped in 0.000s
+    E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo ... skipped in 0.000s
+    Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+    E la risposta contiene revision = 2 ... skipped in 0.000s
+    E lo stato del flusso è "CREATED" ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Aggiunta di 2 pagamenti alla revisione 2" status="failed" time="1.112155"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Verifica revisione dopo prima pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della prima revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo ... failed in 1.112s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:75
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 2 confermata' with steps:
+Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 2 pagamenti al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo prima pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 1
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080137666468 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_07
+  Scenario: Aggiunta di 2 pagamenti alla revisione 2
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo ... failed in 1.112s
+    Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload ... skipped in 0.000s
+    E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Pubblicazione della revisione 2" status="failed" time="0.246426"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Creazione della revisione 2 confermata&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Verifica revisione dopo prima pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della prima revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo ... failed in 0.246s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:84
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 2 pagamenti alla revisione 2' with steps:
+Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 2 confermata' with steps:
+Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 2 pagamenti al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo prima pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 1
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080138782065 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_08
+  Scenario: Pubblicazione della revisione 2
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo ... failed in 0.246s
+    Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Verifica revisione dopo seconda pubblicazione" status="failed" time="0.23674"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 2 pagamenti alla revisione 2&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Creazione della revisione 2 confermata&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Verifica revisione dopo prima pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della prima revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo ... failed in 0.237s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:92
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della revisione 2' with steps:
+Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 2 pagamenti alla revisione 2' with steps:
+Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 2 confermata' with steps:
+Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 2 pagamenti al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo prima pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 1
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080139032259 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_09
+  Scenario: Verifica revisione dopo seconda pubblicazione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo ... failed in 0.237s
+    Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+    E la risposta contiene revision = 2 ... skipped in 0.000s
+    E la risposta contiene totPayments = 2 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione della revisione 3" status="failed" time="0.205416"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della revisione 2&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 2 pagamenti alla revisione 2&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Creazione della revisione 2 confermata&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Verifica revisione dopo prima pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della prima revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: E che lo scenario "Verifica revisione dopo seconda pubblicazione" è stato eseguito con successo ... failed in 0.205s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:103
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo seconda pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E la risposta contiene totPayments = 2
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della revisione 2' with steps:
+Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 2 pagamenti alla revisione 2' with steps:
+Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 2 confermata' with steps:
+Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 2 pagamenti al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo prima pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 1
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080139272733 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_10
+  Scenario: Creazione della revisione 3
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato una data di flusso di rendicontazione univoco chiamato flow_date ... passed in 0.000s
+    E che lo scenario "Verifica revisione dopo seconda pubblicazione" è stato eseguito con successo ... failed in 0.205s
+    E che il PSP deve inviare 1 pagamento al flusso ... skipped in 0.000s
+    E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo ... skipped in 0.000s
+    Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+    E la risposta contiene revision = 3 ... skipped in 0.000s
+    E lo stato del flusso è "CREATED" ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Aggiunta di 2 pagamenti invece di 1 nella revisione 3" status="failed" time="0.240573"><failure type="AssertionError" message="FAILED SUB-STEP: E che lo scenario &quot;Verifica revisione dopo seconda pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della revisione 2&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 2 pagamenti alla revisione 2&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Creazione della revisione 2 confermata&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Verifica revisione dopo prima pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della prima revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Creazione della revisione 3" è stato eseguito con successo ... failed in 0.240s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:115
+Assertion Failed: FAILED SUB-STEP: E che lo scenario "Verifica revisione dopo seconda pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 3' with steps:
+Dato una data di flusso di rendicontazione univoco chiamato flow_date
+E che lo scenario "Verifica revisione dopo seconda pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 1 pagamento al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 3
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo seconda pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E la risposta contiene totPayments = 2
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della revisione 2' with steps:
+Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 2 pagamenti alla revisione 2' with steps:
+Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 2 confermata' with steps:
+Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 2 pagamenti al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo prima pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 1
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080139482055 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_11
+  Scenario: Aggiunta di 2 pagamenti invece di 1 nella revisione 3
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Creazione della revisione 3" è stato eseguito con successo ... failed in 0.240s
+    Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload ... skipped in 0.000s
+    E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Tentativo di pubblicazione della revisione 3 non valido" status="failed" time="0.202251"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Creazione della revisione 3&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Verifica revisione dopo seconda pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della revisione 2&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 2 pagamenti alla revisione 2&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Creazione della revisione 2 confermata&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Verifica revisione dopo prima pubblicazione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Pubblicazione della prima revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario &quot;Aggiunta di 3 pagamenti alla revisione iniziale&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso iniziale utilizzato per i test di revisione&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Aggiunta di 2 pagamenti invece di 1 nella revisione 3" è stato eseguito con successo ... failed in 0.202s
+Location: src/integration/fdr3/feature/FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.feature:124
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Creazione della revisione 3" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Verifica revisione dopo seconda pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 2 pagamenti invece di 1 nella revisione 3' with steps:
+Dato che lo scenario "Creazione della revisione 3" è stato eseguito con successo
+Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 3' with steps:
+Dato una data di flusso di rendicontazione univoco chiamato flow_date
+E che lo scenario "Verifica revisione dopo seconda pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 1 pagamento al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 3
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo seconda pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E la risposta contiene totPayments = 2
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della revisione 2' with steps:
+Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 2 pagamenti alla revisione 2' with steps:
+Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo
+Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione della revisione 2 confermata' with steps:
+Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo
+E che il PSP deve inviare 2 pagamenti al flusso
+E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 2
+E lo stato del flusso è "CREATED"
+
+INFO:fdr3:Executing referenced scenario 'Verifica revisione dopo prima pubblicazione' with steps:
+Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+E la risposta contiene revision = 1
+
+INFO:fdr3:Executing referenced scenario 'Pubblicazione della prima revisione' with steps:
+Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Aggiunta di 3 pagamenti alla revisione iniziale' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso iniziale utilizzato per i test di revisione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E un payload di creazione FdR create_1_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080139726081 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @negative @FDR3_002_12
+  Scenario: Tentativo di pubblicazione della revisione 3 non valido
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Aggiunta di 2 pagamenti invece di 1 nella revisione 3" è stato eseguito con successo ... failed in 0.202s
+    Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 400 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

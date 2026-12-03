@@ -1,0 +1,222 @@
+<testsuite name="feature.FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.Cancellazione di un flusso di rendicontazione" tests="4" errors="0" failures="4" skipped="0" time="0.878688" timestamp="2026-12-03T08:01:40.823825" hostname="runnervm5g69j"><testcase classname="feature.FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.Cancellazione di un flusso di rendicontazione" name="Creazione del flusso e inserimento pagamenti preliminari" status="failed" time="0.224709"><failure type="AssertionError" message="Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora il PSP riceve il codice di stato HTTP 201 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.feature:19
+Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080139932809 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_003_01
+  Scenario: Creazione del flusso e inserimento pagamenti preliminari
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato un nome di flusso di rendicontazione univoco chiamato flow_name ... passed in 0.000s
+    E una data di flusso di rendicontazione univoco chiamato flow_date ... passed in 0.000s
+    E un payload di creazione FdR create_payload ... passed in 0.000s
+    Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload" ... passed in 0.224s
+    Allora il PSP riceve il codice di stato HTTP 201 ... failed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.Cancellazione di un flusso di rendicontazione" name="Inserimento di 3 pagamenti" status="failed" time="0.214092"><failure type="AssertionError" message="FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;">
+<![CDATA[
+Failing step: E che lo scenario "Creazione del flusso e inserimento pagamenti preliminari" è stato eseguito con successo ... failed in 0.214s
+Location: src/integration/fdr3/feature/FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.feature:27
+Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso e inserimento pagamenti preliminari' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E un payload di creazione FdR create_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080140161585 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_003_02
+  Scenario: Inserimento di 3 pagamenti
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che il PSP deve inviare 3 pagamenti al flusso ... passed in 0.000s
+    E che la somma totale dei pagamenti da inviare è 300 ... passed in 0.000s
+    E che lo scenario "Creazione del flusso e inserimento pagamenti preliminari" è stato eseguito con successo ... failed in 0.214s
+    Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload ... skipped in 0.000s
+    E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.Cancellazione di un flusso di rendicontazione" name="Cancellazione del flusso" status="failed" time="0.231006"><failure type="AssertionError" message="FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso e inserimento pagamenti preliminari&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Inserimento di 3 pagamenti" è stato eseguito con successo ... failed in 0.231s
+Location: src/integration/fdr3/feature/FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.feature:36
+Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso e inserimento pagamenti preliminari" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Inserimento di 3 pagamenti' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso e inserimento pagamenti preliminari" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso e inserimento pagamenti preliminari' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E un payload di creazione FdR create_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080140379104 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_003_03
+  Scenario: Cancellazione del flusso
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Inserimento di 3 pagamenti" è stato eseguito con successo ... failed in 0.231s
+    Quando il PSP invia la richiesta di "Cancellazione flusso" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.Cancellazione di un flusso di rendicontazione" name="Verifica cancellazione del flusso" status="failed" time="0.208882"><failure type="AssertionError" message="FAILED SUB-STEP: Dato che lo scenario &quot;Inserimento di 3 pagamenti&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario &quot;Creazione del flusso e inserimento pagamenti preliminari&quot; è stato eseguito con successo&#10;Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201&#10;Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 191, in step_assert_status&#10;    assert context.response.status_code == status, f&quot;Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}&quot;&#10;           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;&#10;Traceback (of failed substep):&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py&quot;, line 1329, in run&#10;    match.run(runner.context)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py&quot;, line 98, in run&#10;    self.func(context, *args, **kwargs)&#10;    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;  File &quot;src/integration/fdr3/steps/feat_001_common_steps.py&quot;, line 100, in step_prior_scenario_executed&#10;    context.execute_steps(steps_text)&#10;    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^&#10;  File &quot;/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py&quot;, line 404, in execute_steps&#10;    assert False, message&#10;           ^^^^^&#10;">
+<![CDATA[
+Failing step: Dato che lo scenario "Cancellazione del flusso" è stato eseguito con successo ... failed in 0.209s
+Location: src/integration/fdr3/feature/FEAT_003_FdR3_Cancellazione_di_un_flusso_di_rendicontazione.feature:44
+Assertion Failed: FAILED SUB-STEP: Dato che lo scenario "Inserimento di 3 pagamenti" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: E che lo scenario "Creazione del flusso e inserimento pagamenti preliminari" è stato eseguito con successo
+Substep info: Assertion Failed: FAILED SUB-STEP: Allora il PSP riceve il codice di stato HTTP 201
+Substep info: Assertion Failed: Codice di stato atteso 201 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 191, in step_assert_status
+    assert context.response.status_code == status, f"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Traceback (of failed substep):
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/fdr3/steps/feat_001_common_steps.py", line 100, in step_prior_scenario_executed
+    context.execute_steps(steps_text)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/runner.py", line 404, in execute_steps
+    assert False, message
+           ^^^^^
+
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Cancellazione del flusso' with steps:
+Dato che lo scenario "Inserimento di 3 pagamenti" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Cancellazione flusso" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Inserimento di 3 pagamenti' with steps:
+Dato che il PSP deve inviare 3 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 300
+E che lo scenario "Creazione del flusso e inserimento pagamenti preliminari" è stato eseguito con successo
+Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso e inserimento pagamenti preliminari' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E un payload di creazione FdR create_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0388888888888-080140613318 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_003_04
+  Scenario: Verifica cancellazione del flusso
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Cancellazione del flusso" è stato eseguito con successo ... failed in 0.209s
+    Quando il PSP invia la richiesta di "Recupero di tutti i FdR pubblicati dal PSP" con il payload "None" ... skipped in 0.000s
+    Allora il PSP riceve il codice di stato HTTP 200 ... skipped in 0.000s
+    E la lista dei flussi restituita non contiene il flusso con fdr = "flow_name" ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
