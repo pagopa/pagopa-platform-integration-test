@@ -1,5 +1,6 @@
 """Unit tests for the run-URL helper of populate_tables.py."""
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
@@ -228,3 +229,32 @@ def test_unknown_version_without_saved_suite_creates_an_unknown_one(populate_tab
     )
     populate_tables.ensure_suite_version(_suite(populate_tables), None, CONFIG)
     assert [s.test_object_version for s in created] == [populate_tables.UNKNOWN_SUITE_VERSION]
+
+
+@pytest.mark.parametrize(
+    "extra_args, expected_hub",
+    [
+        (["--env", "dev"], "uat"),
+        (["--env", "uat"], "uat"),
+        (["--env", "dev", "--hub-env", "DEV"], "dev"),
+    ],
+)
+def test_hub_config_follows_the_hub_env_not_the_tested_env(
+    populate_tables, monkeypatch, tmp_path, extra_args, expected_hub
+):
+    """The QA HUB config file is selected by --hub-env (UAT by default), whatever the tested --env."""
+    (tmp_path / "artifacts" / "suite-integration").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("TARGET_ENV", "unchanged")
+    monkeypatch.setattr(sys, "argv", ["populate_tables.py", "--origin", "TAS", *extra_args])
+
+    seen = {}
+
+    def stop_after_config_selection(_root):
+        seen["target_env"] = os.environ["TARGET_ENV"]
+        raise RuntimeError("stop")
+
+    monkeypatch.setattr(populate_tables, "load_configurations", stop_after_config_selection)
+    with pytest.raises(RuntimeError, match="stop"):
+        populate_tables.main()
+    assert seen["target_env"] == expected_hub
