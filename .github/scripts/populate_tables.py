@@ -356,10 +356,15 @@ def ensure_suite_version(test_suite: Test_suites, current_version: str | None, c
 
 
 def main():
-    """Persist suite artifacts with report links matching their publication origin."""
+    """Persist suite artifacts with report links matching their publication origin.
+
+    The tested environment (--env) is only recorded on the run: the QA HUB that receives the data is
+    chosen by --hub-env (UAT by default), so dev and uat runs end up on the same HUB.
+    """
     parser = argparse.ArgumentParser(description='Populate tables with test run data.')
     parser.add_argument('--run-type', '-t', default='CRON', help='Type of run (CRON, MANUAL, CI_PIPELINE)')
     parser.add_argument('--env', '-e', default='DEV', help='ENV of the test run (DEV, UAT, PROD)')
+    parser.add_argument('--hub-env', default='UAT', help='ENV of the QA HUB receiving the data, regardless of the tested --env (default: UAT)')
     parser.add_argument('--suite', '-s',  help='Suite being tested')
     parser.add_argument('--test_type', '-tt',  help='Type of the suite being tested (integration, e2e, ecc...)')
     parser.add_argument('--origin', '-o', default='NRT', help='Origin of the test run (NRT, TAS, etc.)')
@@ -374,7 +379,8 @@ def main():
       
     print(f"[INFO][main] Found processed reports in {processed_dir}.")
 
-    os.environ['TARGET_ENV'] = args.env.lower()
+    # TARGET_ENV selects the config file holding the QA HUB endpoints: it must follow the HUB, not the tested env.
+    os.environ['TARGET_ENV'] = args.hub_env.lower()
 
     full_config = load_configurations(GITHUB_ROOT)
     with open(NRT_SUITES_FILE, 'r') as f:
