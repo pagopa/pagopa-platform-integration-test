@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Analysis · TAS - FDR3 INTEGRATION · 2026-12-03_13:30:53</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { background-color: #f5f8fa; padding: 2rem; }
+    .hero {
+      background-color: #6f42c1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+    .content-card {
+      background: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .content-card h2 { margin-top: 1.5rem; color: #6f42c1; }
+    .content-card h3 { color: #495057; }
+    .content-card pre {
+      background: #f1f3f5;
+      padding: 0.75rem;
+      border-radius: 0.35rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .hero code {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .content-card code {
+      color: #ff61b0;
+      background: #fff0f7;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    footer code {
+      color: #6f42c1;
+      background: #f3ebff;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    .btn-secondary { background-color: #6c757d; border: none; }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="display-6">🤖 AI Analysis · TAS - FDR3 INTEGRATION</h1>
+  <p class="lead mb-1">Run: <code>2026-12-03_13:30:53</code></p>
+  
+</header>
+
+<div class="container">
+  <div class="content-card">
+    <div id="analysis-content">
+      <div class="text-center text-muted">Rendering in corso...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Powered by GitHub Models · Model: <code>gemini-3.5-flash-lite</code></p>
+</footer>
+
+<script>
+  const markdown = "# 1. Verifica paginazione pagamenti pubblicati pagina 2\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione pagamenti pubblicati pagina 2`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status, f\"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}\"\n```\n### Root cause\nThe test user/API key lacks the necessary permissions or roles to access the organization published payments endpoint, resulting in an authorization failure (403 Forbidden).\n\n### Category\ntest data\n\n### Recommended action\nVerify that the test credentials or API keys used for organization endpoints have proper authorization roles assigned in the test environment.\n\n---\n\n# 2. Recupero di tutti i FdR pubblicati filtrati per PSP\n- **status**: failed\n- **fullName**: `Recupero FdR pubblicati per organizzazione: Recupero di tutti i FdR pubblicati filtrati per PSP`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status, f\"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}\"\n```\n### Root cause\nAuthorization failure (403 Forbidden) encountered when attempting to retrieve published FdR filtered by PSP due to insufficient permissions.\n\n### Category\ntest data\n\n### Recommended action\nCheck the authorization configuration and ensure the test principal is granted access rights for organization-level FdR queries.\n\n---\n\n# 3. Verifica paginazione FdR pubblicati pagina 2\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione FdR pubblicati pagina 2`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status, f\"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}\"\n```\n### Root cause\nThe API returned a 403 Forbidden response while testing pagination on published FdR endpoints, indicating a lack of resource access permissions.\n\n### Category\ntest data\n\n### Recommended action\nEnsure correct authentication tokens with appropriate scope and organization roles are injected during the test execution.\n\n---\n\n# 4. Recupero di tutti i FdR pubblicati\n- **status**: failed\n- **fullName**: `Recupero FdR pubblicati per organizzazione: Recupero di tutti i FdR pubblicati`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status, f\"Codice di stato atteso {status} ma ottenuto {context.response.text}\"\n```\n### Root cause\nRequest to retrieve all published FdR was denied with a 403 Forbidden status because the current credentials lack permissions.\n\n### Category\ntest data\n\n### Recommended action\nUpdate the test setup data to use an authorized user profile or fix the environment\u0027s role-based access control mappings.\n\n---\n\n# 5. Recupero di tutti i FdR pubblicati da ieri\n- **status**: failed\n- **fullName**: `Recupero FdR pubblicati per organizzazione: Recupero di tutti i FdR pubblicati da ieri`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status, f\"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}\"\n```\n### Root cause\nAccess was denied (403 Forbidden) when querying published FdR starting from yesterday due to insufficient role permissions.\n\n### Category\ntest data\n\n### Recommended action\nVerify test user configuration and ensure proper authorization headers are passed for organization-scoped requests.\n\n---\n\n# 6. Verifica paginazione pagamenti pubblicati pagina 1\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione pagamenti pubblicati pagina 1`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status, f\"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}\"\n```\n### Root cause\nPagination test for page 1 of published payments failed with a 403 Forbidden error caused by missing access permissions.\n\n### Category\ntest data\n\n### Recommended action\nReview the API credentials and ensure the test context supplies an authenticated user with rights to access organization payment resources.\n\n---\n\n# 7. Verifica paginazione FdR pubblicati pagina 1\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione FdR pubblicati pagina 1`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/fdr3/steps/feat_001_common_steps.py\", line 191, in step_assert_status\n    assert context.response.status_code == status, f\"Codice di stato atteso {status} ma ottenuto {context.response.status_code}: {context.response.text}\"\n```\n### Root cause\nA 403 Forbidden error occurred during page 1 pagination verification for published FdR because of insufficient authorization.\n\n### Category\ntest data\n\n### Recommended action\nCheck user role mappings and authorization tokens associated with the organization API test suite.\n\n---\n\n## Common patterns\nAll 7 failures across the suite stem from a uniform authorization issue (HTTP 403: \"You are not allowed to access this resource.\") specifically affecting the organization-level APIs (`Verifica paginazione per le API organizzazione` and `Recupero FdR pubblicati per organizzazione`). This indicates a systematic problem with the test credentials, missing RBAC roles, or expired tokens used for these specific API tests.";
+  const target = document.getElementById('analysis-content');
+  if (markdown && markdown.trim().length > 0) {
+    target.innerHTML = marked.parse(markdown);
+  } else {
+    target.innerHTML = '<div class="alert alert-warning">Nessuna analisi disponibile per questa run.</div>';
+  }
+</script>
+
+</body>
+</html>
