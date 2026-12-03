@@ -17,7 +17,7 @@ Nei file [dev.yaml](./dev.yaml) e [uat.yaml](./uat.yaml):
 
 In `config/.secrets.yaml`, sia `dev` sia `uat` richiedono i segreti reali:
 `tas-gec-calculator-subscription-key`, `tas-gec-marketplace-subscription-key` e
-`azure-storage-connection-string`.
+`tas-gec-azure-storage-connection-string`.
 
 In `global_configuration`:
 
