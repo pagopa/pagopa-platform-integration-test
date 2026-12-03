@@ -40,7 +40,7 @@ def check_secrets_yaml():
     required_keys = (
         "tas-gec-calculator-subscription-key",
         "tas-gec-marketplace-subscription-key",
-        "azure-storage-connection-string",
+        "tas-gec-azure-storage-connection-string",
     )
 
     if not os.path.exists(secrets_path):
