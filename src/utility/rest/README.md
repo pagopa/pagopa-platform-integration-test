@@ -50,3 +50,10 @@ assert response.status_code == 200
 - `service.timeout`, `service.verify_ssl`, `service.default_headers` sono opzionali.
 - Per OAuth2 il token viene richiesto al primo uso e rinnovato quando in scadenza.
 
+## Allegati Allure delle chiamate HTTP
+
+- Ogni chiamata eseguita con `RestClient.request` (e quindi `get`/`post`/...) allega al report Allure, sotto lo step in corso, una richiesta (`<METODO> <url> - Request`) e una risposta (`... - Response (HTTP <status>)`).
+- Funzione attiva di default per tutte le suite che usano `RestClient`; si disattiva impostando `ALLURE_ATTACH_HTTP` a `0`, `false`, `no` oppure `off`.
+- Header e query param con nomi sensibili (`Authorization`, `Ocp-Apim-Subscription-Key`, `*token*`, `*secret*`, `*password*`, `*api-key*`, `cookie`) e i valori JSON delle chiavi `password`/`secret`/`token`/`api-key` sono mascherati con `***`.
+- I body sono troncati a 8000 caratteri.
+- Fuori da un test Allure (es. esecuzione senza formatter) l'allegato non produce alcun effetto.

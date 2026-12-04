@@ -3,17 +3,76 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, Optional, Union
+import json
 import os
+import re
 
 import truststore
 
 truststore.inject_into_ssl()
 
 import requests
+from allure_commons._allure import attach
+from allure_commons.types import AttachmentType
 from requests import Response, Session
 from requests.auth import HTTPBasicAuth
 
 from src.utility.rest.oauth2_token_provider import OAuth2TokenProvider
+
+# Allure attachments of the HTTP exchanges: enabled by default, set ALLURE_ATTACH_HTTP to
+# 0/false/no/off to disable them for every suite using RestClient.
+ALLURE_ATTACH_HTTP_ENV = "ALLURE_ATTACH_HTTP"
+_DISABLED_VALUES = {"0", "false", "no", "off"}
+_MAX_ATTACHED_BODY_CHARS = 8000
+_MASK = "***"
+_SENSITIVE_NAME = re.compile(r"(authorization|subscription-key|api[-_]?key|token|secret|password|cookie)", re.I)
+_SENSITIVE_JSON_VALUE = re.compile(
+    r'("[^"]*(?:password|secret|token|api[-_]?key)[^"]*"\s*:\s*)"[^"]*"', re.I
+)
+
+
+def is_allure_http_attachment_enabled() -> bool:
+    """Return whether HTTP request/response attachments are enabled (default: enabled)."""
+    return os.environ.get(ALLURE_ATTACH_HTTP_ENV, "1").strip().lower() not in _DISABLED_VALUES
+
+
+def _mask_mapping(values: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Return a copy of headers/params with the value of sensitive names replaced by a mask."""
+    return {k: (_MASK if _SENSITIVE_NAME.search(str(k)) else v) for k, v in (values or {}).items()}
+
+
+def _format_body(body: Any) -> str:
+    """Render a request/response body as text with secrets masked and a bounded length."""
+    if body is None:
+        return ""
+    if isinstance(body, (bytes, bytearray)):
+        body = body.decode("utf-8", errors="replace")
+    if not isinstance(body, str):
+        try:
+            body = json.dumps(body, indent=2, ensure_ascii=False, default=str)
+        except (TypeError, ValueError):
+            body = str(body)
+    body = _SENSITIVE_JSON_VALUE.sub(lambda m: f'{m.group(1)}"{_MASK}"', body)
+    if len(body) > _MAX_ATTACHED_BODY_CHARS:
+        body = body[:_MAX_ATTACHED_BODY_CHARS] + f"\n... [truncated, {len(body)} chars total]"
+    return body
+
+
+def _attach_http_exchange(
+    method: str, url: str, headers: Dict[str, Any], params: Dict[str, Any], request_body: Any, resp: Response
+) -> None:
+    """Attach request and response of one HTTP call to the running Allure step (no-op outside a test)."""
+    request_text = (
+        f"{method} {url}\nParams: {json.dumps(_mask_mapping(params), default=str)}\n"
+        f"Headers: {json.dumps(_mask_mapping(headers), default=str)}\n\n{_format_body(request_body)}"
+    )
+    response_text = (
+        f"Status: {resp.status_code}\nHeaders: {json.dumps(_mask_mapping(dict(resp.headers)), default=str)}\n\n"
+        f"{_format_body(resp.text)}"
+    )
+    attach(request_text, name=f"{method} {url} - Request", attachment_type=AttachmentType.TEXT)
+    attach(response_text, name=f"{method} {url} - Response (HTTP {resp.status_code})",
+           attachment_type=AttachmentType.TEXT)
 
 
 # ============================================================================
@@ -377,6 +436,10 @@ class RestClient:
                 print('--- END RESPONSE DUMP ---\n')
             except Exception:
                 pass
+
+        if is_allure_http_attachment_enabled():
+            request_body = json_body if json_body is not None else (form_data if form_data is not None else data)
+            _attach_http_exchange(method.upper(), final_url, final_headers, final_params, request_body, resp)
 
         return resp
 
