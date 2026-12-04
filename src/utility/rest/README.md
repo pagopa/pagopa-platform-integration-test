@@ -54,6 +54,11 @@ assert response.status_code == 200
 
 - Ogni chiamata eseguita con `RestClient.request` (e quindi `get`/`post`/...) allega al report Allure, sotto lo step in corso, una richiesta (`<METODO> <url> - Request`) e una risposta (`... - Response (HTTP <status>)`).
 - Funzione attiva di default per tutte le suite che usano `RestClient`; si disattiva impostando `ALLURE_ATTACH_HTTP` a `0`, `false`, `no` oppure `off`.
-- Header e query param con nomi sensibili (`Authorization`, `Ocp-Apim-Subscription-Key`, `*token*`, `*secret*`, `*password*`, `*api-key*`, `cookie`) e i valori JSON delle chiavi `password`/`secret`/`token`/`api-key` sono mascherati con `***`.
-- I body sono troncati a 8000 caratteri.
+- Mascheramento con `***` (solo sulle copie mostrate nel report, la chiamata reale non cambia):
+  - header, query param e campi con nomi sensibili (`Authorization`, `Ocp-Apim-Subscription-Key`, `*token*`, `*secret*`, `*password*`, `*api-key*`, `cookie`) e, in piu, il nome dell'API key configurata nel client, qualunque sia;
+  - body JSON: ricorsivo per nome di chiave, qualunque tipo di valore (stringa, numero, oggetto, lista);
+  - body urlencoded (`a=1&password=x`): per nome di campo;
+  - URL: valori sensibili della query string e credenziali `utente:password@host`, anche nei nomi degli allegati;
+  - altri body (XML, HTML, testo): redazione best-effort con pattern (elementi XML, coppie `chiave=valore`/`chiave: valore`, token `Bearer`/`Basic`), che non puo garantire la copertura di formati arbitrari.
+- I body sono troncati a 8000 caratteri, dopo il mascheramento.
 - Fuori da un test Allure (es. esecuzione senza formatter) l'allegato non produce alcun effetto.

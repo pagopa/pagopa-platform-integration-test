@@ -6,6 +6,7 @@ from typing import Any, Dict, Optional, Union
 import json
 import os
 import re
+from urllib.parse import unquote_plus, urlsplit, urlunsplit
 
 import truststore
 
@@ -25,10 +26,23 @@ ALLURE_ATTACH_HTTP_ENV = "ALLURE_ATTACH_HTTP"
 _DISABLED_VALUES = {"0", "false", "no", "off"}
 _MAX_ATTACHED_BODY_CHARS = 8000
 _MASK = "***"
-_SENSITIVE_NAME = re.compile(r"(authorization|subscription-key|api[-_]?key|token|secret|password|cookie)", re.I)
-_SENSITIVE_JSON_VALUE = re.compile(
-    r'("[^"]*(?:password|secret|token|api[-_]?key)[^"]*"\s*:\s*)"[^"]*"', re.I
+_SENSITIVE_WORDS = r"(?:authorization|api[-_]?key|subscription[-_]?key|token|secret|passw(?:or)?d|pwd|cookie)"
+_SENSITIVE_NAME = re.compile(_SENSITIVE_WORDS, re.I)
+_NAME_TAIL = r"[\w.\-]*"
+# Patterns are anchored on the sensitive word itself (no unbounded prefix quantifier) to stay linear
+# on large bodies; the lazy XML value is bounded for the same reason.
+_TEXT_BEARER = re.compile(r"\b(Bearer|Basic)\s+[A-Za-z0-9\-._~+/]+=*", re.I)
+_TEXT_KEY_VALUE = re.compile(
+    r"(?P<key>" + _SENSITIVE_WORDS + _NAME_TAIL + r"[\"']?\s*[:=]\s*)"
+    r"(?P<value>\"(?:\\.|[^\"\\])*\"|'[^']*'|[^\s,;&}\]<]+)",
+    re.I,
 )
+_TEXT_XML_ELEMENT = re.compile(
+    r"(<(?P<tag>[\w.\-]{0,64}:?[\w.\-]{0,64}" + _SENSITIVE_WORDS + _NAME_TAIL + r")\b[^>]{0,500}>)"
+    r"(?P<value>.{0,2000}?)(</(?P=tag)>)",
+    re.I | re.S,
+)
+_FORM_BODY = re.compile(r"[^\s=&]+=[^\s&]*(?:&[^\s=&]+=[^\s&]*)*")
 
 
 def is_allure_http_attachment_enabled() -> bool:
@@ -36,39 +50,98 @@ def is_allure_http_attachment_enabled() -> bool:
     return os.environ.get(ALLURE_ATTACH_HTTP_ENV, "1").strip().lower() not in _DISABLED_VALUES
 
 
-def _mask_mapping(values: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+def _is_sensitive(name: Any, extra_names: tuple = ()) -> bool:
+    """Return True when a header/param/field name looks sensitive or is a configured secret name."""
+    text = str(name)
+    return bool(_SENSITIVE_NAME.search(text)) or text.lower() in extra_names
+
+
+def _mask_mapping(values: Optional[Dict[str, Any]], extra_names: tuple = ()) -> Dict[str, Any]:
     """Return a copy of headers/params with the value of sensitive names replaced by a mask."""
-    return {k: (_MASK if _SENSITIVE_NAME.search(str(k)) else v) for k, v in (values or {}).items()}
+    return {k: (_MASK if _is_sensitive(k, extra_names) else v) for k, v in (values or {}).items()}
 
 
-def _format_body(body: Any) -> str:
-    """Render a request/response body as text with secrets masked and a bounded length."""
+def _redact_json(value: Any, extra_names: tuple = ()) -> Any:
+    """Recursively mask the value (whatever its type) of every sensitive key in a JSON structure."""
+    if isinstance(value, dict):
+        return {k: (_MASK if _is_sensitive(k, extra_names) else _redact_json(v, extra_names))
+                for k, v in value.items()}
+    if isinstance(value, list):
+        return [_redact_json(v, extra_names) for v in value]
+    return value
+
+
+def _redact_form(text: str, extra_names: tuple = ()) -> str:
+    """Mask the values of sensitive fields of a urlencoded string, preserving the original encoding."""
+    parts = []
+    for part in text.split("&"):
+        name, sep, value = part.partition("=")
+        sensitive = _is_sensitive(unquote_plus(name), extra_names)
+        parts.append(f"{name}{sep}{_MASK if sensitive else value}")
+    return "&".join(parts)
+
+
+def _redact_text(text: str) -> str:
+    """Best-effort masking of secrets in free text (XML elements, key=value pairs, bearer tokens)."""
+    text = _TEXT_BEARER.sub(lambda m: f"{m.group(1)} {_MASK}", text)
+    text = _TEXT_XML_ELEMENT.sub(lambda m: f"{m.group(1)}{_MASK}{m.group(4)}", text)
+    return _TEXT_KEY_VALUE.sub(lambda m: f"{m.group('key')}{_MASK}", text)
+
+
+def _sanitize_url(url: str, extra_names: tuple = ()) -> str:
+    """Mask credentials and sensitive query values embedded in a URL, for report-facing use only."""
+    parts = urlsplit(url)
+    netloc = parts.netloc
+    if "@" in netloc:
+        netloc = f"{_MASK}@{netloc.rsplit('@', 1)[1]}"
+    query = _redact_form(parts.query, extra_names) if parts.query else parts.query
+    return urlunsplit(parts._replace(netloc=netloc, query=query))
+
+
+def _format_body(body: Any, extra_names: tuple = ()) -> str:
+    """Render a request/response body as text with secrets masked and a bounded length.
+
+    JSON is redacted by key (any value type, nested), urlencoded data by field name; any other text
+    goes through a best-effort pattern redaction. Truncation happens after the redaction.
+    """
     if body is None:
         return ""
     if isinstance(body, (bytes, bytearray)):
         body = body.decode("utf-8", errors="replace")
+    if isinstance(body, str):
+        try:
+            body = json.loads(body)
+        except ValueError:
+            body = _redact_form(body, extra_names) if _FORM_BODY.fullmatch(body) else _redact_text(body)
     if not isinstance(body, str):
         try:
-            body = json.dumps(body, indent=2, ensure_ascii=False, default=str)
+            body = json.dumps(_redact_json(body, extra_names), indent=2, ensure_ascii=False, default=str)
         except (TypeError, ValueError):
-            body = str(body)
-    body = _SENSITIVE_JSON_VALUE.sub(lambda m: f'{m.group(1)}"{_MASK}"', body)
+            body = _redact_text(str(body))
     if len(body) > _MAX_ATTACHED_BODY_CHARS:
         body = body[:_MAX_ATTACHED_BODY_CHARS] + f"\n... [truncated, {len(body)} chars total]"
     return body
 
 
 def _attach_http_exchange(
-    method: str, url: str, headers: Dict[str, Any], params: Dict[str, Any], request_body: Any, resp: Response
+    method: str, url: str, headers: Dict[str, Any], params: Dict[str, Any], request_body: Any, resp: Response,
+    secret_names: tuple = (),
 ) -> None:
-    """Attach request and response of one HTTP call to the running Allure step (no-op outside a test)."""
+    """Attach request and response of one HTTP call to the running Allure step (no-op outside a test).
+
+    Only report-facing copies are sanitized: ``secret_names`` (lowercase) are extra header/param/field
+    names to mask, such as the configured API key name, on top of the name heuristic.
+    """
+    url = _sanitize_url(url, secret_names)
     request_text = (
-        f"{method} {url}\nParams: {json.dumps(_mask_mapping(params), default=str)}\n"
-        f"Headers: {json.dumps(_mask_mapping(headers), default=str)}\n\n{_format_body(request_body)}"
+        f"{method} {url}\nParams: {json.dumps(_mask_mapping(params, secret_names), default=str)}\n"
+        f"Headers: {json.dumps(_mask_mapping(headers, secret_names), default=str)}\n\n"
+        f"{_format_body(request_body, secret_names)}"
     )
+    response_headers = _mask_mapping(dict(resp.headers), secret_names)
     response_text = (
-        f"Status: {resp.status_code}\nHeaders: {json.dumps(_mask_mapping(dict(resp.headers)), default=str)}\n\n"
-        f"{_format_body(resp.text)}"
+        f"Status: {resp.status_code}\nHeaders: {json.dumps(response_headers, default=str)}\n\n"
+        f"{_format_body(resp.text, secret_names)}"
     )
     attach(request_text, name=f"{method} {url} - Request", attachment_type=AttachmentType.TEXT)
     attach(response_text, name=f"{method} {url} - Response (HTTP {resp.status_code})",
@@ -439,7 +512,12 @@ class RestClient:
 
         if is_allure_http_attachment_enabled():
             request_body = json_body if json_body is not None else (form_data if form_data is not None else data)
-            _attach_http_exchange(method.upper(), final_url, final_headers, final_params, request_body, resp)
+            secret_names = (
+                (self.auth_config.key_name.lower(),) if self.auth_config.auth_type == AuthType.API_KEY else ()
+            )
+            _attach_http_exchange(
+                method.upper(), final_url, final_headers, final_params, request_body, resp, secret_names
+            )
 
         return resp
 
