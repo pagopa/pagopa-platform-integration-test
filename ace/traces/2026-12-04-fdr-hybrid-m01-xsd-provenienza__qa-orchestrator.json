@@ -1,0 +1,48 @@
+{
+  "task_id": "2026-12-04-fdr-hybrid-m01-xsd-provenienza",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-04T09:50:00Z",
+  "ended_at": "2026-12-04T10:45:00Z",
+  "request_summary": "Eseguire la milestone M01 (F01: XSD del flusso FdR1 e provenienza) del piano PQ-905 FEAT_001, poi chiudere il ciclo ACE di M01.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letto il piano locale FEAT_001 e individuata M01 = F01 con prerequisito F00; verificata la baseline Git (branch e HEAD invariati rispetto al piano) e le modifiche preesistenti da preservare.",
+      "tool": "Read, Bash (git status, git rev-parse)"
+    },
+    {
+      "description": "Tentativo di download dell'XSD dal commit 969833a con curl.exe: negato dal sistema di permessi in più occasioni, anche dopo conferma dell'utente e dopo l'aggiunta della regola in .claude/settings.local.json.",
+      "tool": "Bash"
+    },
+    {
+      "description": "L'utente ha posizionato il file in src/e2e/fdr-hybrid/contracts/xsd-common/FlussoRiversamento_1_0_5.xsd. Verificati dimensione (9280 byte), SHA-256 (4A3E978D...F36), git hash-object (ddfe30465b...) e blob restituito dall'API GitHub per il commit 969833a (ddfe30465b..., 9280 byte).",
+      "tool": "Bash (wc, sha256sum, git hash-object, gh api)"
+    },
+    {
+      "description": "Scritto src/e2e/fdr-hybrid/contracts/PROVENANCE.md con ramo, commit, URL, blob, SHA-256 e note sulle copie locali escluse.",
+      "tool": "Write"
+    },
+    {
+      "description": "Aggiornate in piano le spunte F00, F01, M01, F21 e i checkpoint in §15.4. Assessment README: nessun aggiornamento necessario per M01 (suite senza README, nessun codice operativo).",
+      "tool": "Edit"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "F01 consegnata e verificata staticamente con confronto di hash e blob. Nessun test eseguito (M01 non ha codice). Commit, push e PR non eseguiti; F22 (questa trace) in corso di chiusura."
+  },
+  "notes": "Il download da parte dell'orchestratore è stato bloccato dai permessi Bash della sessione; il file è stato poi posizionato dall'utente. La verifica ha riguardato il file posizionato, confrontato con valori di provenienza registrati prima del download. Il ciclo ACE precedente (2026-12-02-fdr-hybrid-feat001-plan-121932) non è stato riusato come prova di questa richiesta.",
+  "friction": [
+    {
+      "description": "Il comando curl.exe per il download dell'XSD è stato negato più volte dal sistema di permessi della sessione, anche con la regola Bash(curl.exe:*) presente in .claude/settings.local.json; la causa non è stata individuata con certezza.",
+      "recovered": true
+    },
+    {
+      "description": "La traccia ACE pre-esistente del 02/12 non era pertinente a questa richiesta: è stata lasciata intatta e non riusata.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-04T09:35:02.806Z"
+}
