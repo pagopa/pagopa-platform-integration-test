@@ -1,6 +1,5 @@
-#0123456789
 # language: it
-@fdrhybrid_002_Invio_FDR1_Recupero_FDR3
+@fdrhybrid_002
 Funzionalità: Invio di un flusso con la modalità legacy e recupero con la modalità nuova
 
   Contesto:
@@ -11,7 +10,8 @@ Funzionalità: Invio di un flusso con la modalità legacy e recupero con la moda
     E che il PSP e l'EC sono noti anche alla modalità nuova
     E che l'identificativo del flusso non è mai stato usato dal PSP ed è valido per entrambe le modalità
 
-  @fdrhybrid_002_01 @positive
+  @fdrhybrid_002_01
+  @positive
   Schema dello scenario: Il PSP invia un flusso con la modalità legacy e l'EC lo recupera con la modalità nuova
     Dato che il flusso contiene <numero_pagamenti> pagamenti con importi <importi>, esiti <esiti> e indici di trasferimento <indici_trasferimento>
 

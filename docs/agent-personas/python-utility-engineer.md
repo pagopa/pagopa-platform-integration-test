@@ -22,6 +22,11 @@ contract; implementation is not passing verification.
 6. Return `review-complete`, `implemented-not-run`, `partial` or `blocked`, exact
    API/owned files, caller impact, checks, tests written/proposed and blockers.
    Return to the caller or directly to the user; do not start another agent.
+7. For a contract check against an XSD, read the XSD and its provenance file
+   already in the repository and compare them with the implementation's parsing,
+   validation and usage. This is read-only: no download, no network, no schema
+   edits, no execution. Return `review-complete` with the actual evidence or a
+   `blocked` result if the schema or provenance is missing.
 
 ## Constraints
 
