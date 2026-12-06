@@ -512,17 +512,18 @@ def step_assert_payment_method_states(context):
             )
 
 
-@then("nella risposta non è riportato il bundle delle Poste Italiane")
-def step_assert_poste_bundle_absent(context):
-    """Assert no bundle matches Poste rule for current allCcp mode."""
+@then("nella risposta è riportato anche il bundle delle Poste Italiane")
+def step_assert_poste_bundle_present(context):
+    """Assert at least one bundle matches Poste rule for current allCcp mode."""
     bundles = _bundle_rows(context)
     is_enabled, id_psp_poste, poste_channel_ids = _poste_rule(context)
     for bundle in bundles:
         if is_enabled:
             if bundle.get("idChannel") in poste_channel_ids:
-                raise AssertionError("Unexpected Poste bundle found in response")
+                return
         elif bundle.get("idPsp") == id_psp_poste:
-            raise AssertionError("Unexpected Poste bundle found in response")
+            return
+    raise AssertionError("Expected Poste bundle not found in response")
 
 
 @then("nella risposta è riportato il bundle delle Poste Italiane")
