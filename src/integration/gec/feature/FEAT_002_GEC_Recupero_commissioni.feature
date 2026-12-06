@@ -138,7 +138,7 @@ Funzionalità: Recupero delle commissioni
     E l'impostazione allCcp è disabilitata
     Quando il client invia la richiesta di "Recupero commissioni" con il payload "commissioni_ccp"
     Allora il sistema risponde con codice di stato 200
-    E nella risposta non è riportato il bundle delle Poste Italiane
+    E nella risposta è riportato anche il bundle delle Poste Italiane
 
   @happy_path
   @runnable
