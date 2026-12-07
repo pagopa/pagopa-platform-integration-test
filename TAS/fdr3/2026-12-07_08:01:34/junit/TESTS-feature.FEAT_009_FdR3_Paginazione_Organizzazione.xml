@@ -1,0 +1,231 @@
+<testsuite name="feature.FEAT_009_FdR3_Paginazione_Organizzazione.Verifica paginazione per le API organizzazione" tests="4" errors="0" failures="4" skipped="0" time="4.405373" timestamp="2026-12-07T08:01:59.201449" hostname="runnervm5g69j"><testcase classname="feature.FEAT_009_FdR3_Paginazione_Organizzazione.Verifica paginazione per le API organizzazione" name="Verifica paginazione FdR pubblicati pagina 1" status="failed" time="1.922385"><failure type="AssertionError" message="Codice di stato atteso 200 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_009_FdR3_Paginazione_Organizzazione.feature:46
+Assertion Failed: Codice di stato atteso 200 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Pubblicazione del flusso per test paginazione' with steps:
+Dato che lo scenario "Inserimento pagamenti per test paginazione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Inserimento pagamenti per test paginazione' with steps:
+Dato che il PSP deve inviare 100 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 20
+E che lo scenario "Creazione del flusso di rendicontazione per test paginazione" è stato eseguito con successo
+Quando il PSP aggiunge 100 pagamenti la cui somma è 20 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso di rendicontazione per test paginazione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E un payload di creazione FdR create_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080154767006 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=201
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=aggiunta pagamenti method=PUT path=/psps/88888888888/fdrs/2026-12-0788888888888-080154767006/payments/add body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=aggiunta pagamenti status=200
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=pubblicazione method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080154767006/publish body=False query=False headers_override=False
+INFO:fdr3:FdR response: action=pubblicazione status=200
+INFO:fdr3.steps:Set query_params: {'pspId': '88888888888', 'createdGt': '2026-12-06T08:01:55Z', 'page': 1, 'size': 1}
+INFO:fdr3.helper:Resolving partner 'l'organizzazione' -> 'organization'
+INFO:fdr3:FdR request: action=recupero di tutti i fdr pubblicati dall'organizzazione method=GET path=/organizations/15376371009/fdrs body=False query=True headers_override=False
+INFO:fdr3:FdR response: action=recupero di tutti i fdr pubblicati dall'organizzazione status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_009_04
+  Scenario: Verifica paginazione FdR pubblicati pagina 1
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione del flusso per test paginazione" è stato eseguito con successo ... passed in 0.614s
+    E la configurazione psp è valorizzata come pspId nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge ieri come createdGt nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 1 come page nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 1 come size nei parametri di query ... passed in 0.000s
+    Quando l'organizzazione invia la richiesta di "recupero di tutti i fdr pubblicati dall'organizzazione" con il payload "None" ... passed in 1.308s
+    Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+    E l'organizzazione riceve pagina 1 con 1 elemento come risposta ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_009_FdR3_Paginazione_Organizzazione.Verifica paginazione per le API organizzazione" name="Verifica paginazione FdR pubblicati pagina 2" status="failed" time="0.789857"><failure type="AssertionError" message="Codice di stato atteso 200 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_009_FdR3_Paginazione_Organizzazione.feature:59
+Assertion Failed: Codice di stato atteso 200 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Pubblicazione del flusso per test paginazione' with steps:
+Dato che lo scenario "Inserimento pagamenti per test paginazione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Inserimento pagamenti per test paginazione' with steps:
+Dato che il PSP deve inviare 100 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 20
+E che lo scenario "Creazione del flusso di rendicontazione per test paginazione" è stato eseguito con successo
+Quando il PSP aggiunge 100 pagamenti la cui somma è 20 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso di rendicontazione per test paginazione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E un payload di creazione FdR create_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080156708935 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=201
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=aggiunta pagamenti method=PUT path=/psps/88888888888/fdrs/2026-12-0788888888888-080156708935/payments/add body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=aggiunta pagamenti status=200
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=pubblicazione method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080156708935/publish body=False query=False headers_override=False
+INFO:fdr3:FdR response: action=pubblicazione status=200
+INFO:fdr3.steps:Set query_params: {'pspId': '88888888888', 'createdGt': '2026-12-06T08:01:57Z', 'page': 2, 'size': 1}
+INFO:fdr3.helper:Resolving partner 'l'organizzazione' -> 'organization'
+INFO:fdr3:FdR request: action=recupero di tutti i fdr pubblicati dall'organizzazione method=GET path=/organizations/15376371009/fdrs body=False query=True headers_override=False
+INFO:fdr3:FdR response: action=recupero di tutti i fdr pubblicati dall'organizzazione status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_009_05
+  Scenario: Verifica paginazione FdR pubblicati pagina 2
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione del flusso per test paginazione" è stato eseguito con successo ... passed in 0.522s
+    E la configurazione psp è valorizzata come pspId nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge ieri come createdGt nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 2 come page nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 1 come size nei parametri di query ... passed in 0.000s
+    Quando l'organizzazione invia la richiesta di "recupero di tutti i fdr pubblicati dall'organizzazione" con il payload "None" ... passed in 0.268s
+    Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+    E l'organizzazione riceve pagina 2 con 1 elemento come risposta ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_009_FdR3_Paginazione_Organizzazione.Verifica paginazione per le API organizzazione" name="Verifica paginazione pagamenti pubblicati pagina 1" status="failed" time="0.887413"><failure type="AssertionError" message="Codice di stato atteso 200 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_009_FdR3_Paginazione_Organizzazione.feature:72
+Assertion Failed: Codice di stato atteso 200 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Pubblicazione del flusso per test paginazione' with steps:
+Dato che lo scenario "Inserimento pagamenti per test paginazione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Inserimento pagamenti per test paginazione' with steps:
+Dato che il PSP deve inviare 100 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 20
+E che lo scenario "Creazione del flusso di rendicontazione per test paginazione" è stato eseguito con successo
+Quando il PSP aggiunge 100 pagamenti la cui somma è 20 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso di rendicontazione per test paginazione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E un payload di creazione FdR create_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080157502225 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=201
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=aggiunta pagamenti method=PUT path=/psps/88888888888/fdrs/2026-12-0788888888888-080157502225/payments/add body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=aggiunta pagamenti status=200
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=pubblicazione method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080157502225/publish body=False query=False headers_override=False
+INFO:fdr3:FdR response: action=pubblicazione status=200
+INFO:fdr3.helper:Resolving partner 'l'organizzazione' -> 'organization'
+INFO:fdr3:FdR request: action=recupero di tutti i pagamenti creati dall'organizzazione method=GET path=/organizations/15376371009/fdrs/2026-12-0788888888888-080157502225/revisions/1/psps/88888888888/payments body=False query=True headers_override=False
+INFO:fdr3:FdR response: action=recupero di tutti i pagamenti creati dall'organizzazione status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_009_06
+  Scenario: Verifica paginazione pagamenti pubblicati pagina 1
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione del flusso per test paginazione" è stato eseguito con successo ... passed in 0.523s
+    E l'organizzazione aggiunge ieri come createdGt nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 1 come page nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 99 come size nei parametri di query ... passed in 0.000s
+    E la revisione del FdR è 1 ... passed in 0.000s
+    Quando l'organizzazione invia la richiesta di "recupero di tutti i pagamenti creati dall'organizzazione" con il payload "None" ... passed in 0.364s
+    Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+    E l'organizzazione riceve pagina 1 con 99 elementi come risposta ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_009_FdR3_Paginazione_Organizzazione.Verifica paginazione per le API organizzazione" name="Verifica paginazione pagamenti pubblicati pagina 2" status="failed" time="0.805718"><failure type="AssertionError" message="Codice di stato atteso 200 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_009_FdR3_Paginazione_Organizzazione.feature:85
+Assertion Failed: Codice di stato atteso 200 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3:Executing referenced scenario 'Pubblicazione del flusso per test paginazione' with steps:
+Dato che lo scenario "Inserimento pagamenti per test paginazione" è stato eseguito con successo
+Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Inserimento pagamenti per test paginazione' with steps:
+Dato che il PSP deve inviare 100 pagamenti al flusso
+E che la somma totale dei pagamenti da inviare è 20
+E che lo scenario "Creazione del flusso di rendicontazione per test paginazione" è stato eseguito con successo
+Quando il PSP aggiunge 100 pagamenti la cui somma è 20 al flusso di rendicontazione flow_name come payments_payload
+E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload"
+Allora il PSP riceve il codice di stato HTTP 200
+
+INFO:fdr3:Executing referenced scenario 'Creazione del flusso di rendicontazione per test paginazione' with steps:
+Dato un nome di flusso di rendicontazione univoco chiamato flow_name
+E una data di flusso di rendicontazione univoco chiamato flow_date
+E un payload di creazione FdR create_payload
+Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_payload"
+Allora il PSP riceve il codice di stato HTTP 201
+
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=creazione di una nuova struttura di flusso method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080158393426 body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=creazione di una nuova struttura di flusso status=201
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=aggiunta pagamenti method=PUT path=/psps/88888888888/fdrs/2026-12-0788888888888-080158393426/payments/add body=True query=False headers_override=False
+INFO:fdr3:FdR response: action=aggiunta pagamenti status=200
+INFO:fdr3.helper:Resolving partner 'il PSP' -> 'psp'
+INFO:fdr3:FdR request: action=pubblicazione method=POST path=/psps/88888888888/fdrs/2026-12-0788888888888-080158393426/publish body=False query=False headers_override=False
+INFO:fdr3:FdR response: action=pubblicazione status=200
+INFO:fdr3.helper:Resolving partner 'l'organizzazione' -> 'organization'
+INFO:fdr3:FdR request: action=recupero di tutti i pagamenti creati dall'organizzazione method=GET path=/organizations/15376371009/fdrs/2026-12-0788888888888-080158393426/revisions/1/psps/88888888888/payments body=False query=True headers_override=False
+INFO:fdr3:FdR response: action=recupero di tutti i pagamenti creati dall'organizzazione status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_009_07
+  Scenario: Verifica paginazione pagamenti pubblicati pagina 2
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione del flusso per test paginazione" è stato eseguito con successo ... passed in 0.505s
+    E l'organizzazione aggiunge ieri come createdGt nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 2 come page nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge 1 come size nei parametri di query ... passed in 0.000s
+    E la revisione del FdR è 1 ... passed in 0.000s
+    Quando l'organizzazione invia la richiesta di "recupero di tutti i pagamenti creati dall'organizzazione" con il payload "None" ... passed in 0.300s
+    Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+    E l'organizzazione riceve pagina 2 con 1 elemento come risposta ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
