@@ -1,0 +1,75 @@
+<testsuite name="feature.FEAT_011_FdR3_Recupero_FdR_Pubblicati_Organizzazione.Recupero FdR pubblicati per organizzazione" tests="3" errors="0" failures="3" skipped="0" time="0.752618" timestamp="2026-12-09T08:01:51.425598" hostname="runnervm5g69j"><testcase classname="feature.FEAT_011_FdR3_Recupero_FdR_Pubblicati_Organizzazione.Recupero FdR pubblicati per organizzazione" name="Recupero di tutti i FdR pubblicati" status="failed" time="0.270474"><failure type="AssertionError" message="Codice di stato atteso 200 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_011_FdR3_Recupero_FdR_Pubblicati_Organizzazione.feature:15
+Assertion Failed: Codice di stato atteso 200 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3.helper:Resolving partner 'l'organizzazione' -> 'organization'
+INFO:fdr3:FdR request: action=recupero di tutti i fdr pubblicati dall'organizzazione method=GET path=/organizations/15376371009/fdrs body=False query=False headers_override=False
+INFO:fdr3:FdR response: action=recupero di tutti i fdr pubblicati dall'organizzazione status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_011_01
+  Scenario: Recupero di tutti i FdR pubblicati
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Quando l'organizzazione invia la richiesta di "recupero di tutti i fdr pubblicati dall'organizzazione" con il payload "None" ... passed in 0.270s
+    Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_011_FdR3_Recupero_FdR_Pubblicati_Organizzazione.Recupero FdR pubblicati per organizzazione" name="Recupero di tutti i FdR pubblicati filtrati per PSP" status="failed" time="0.248573"><failure type="AssertionError" message="Codice di stato atteso 200 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_011_FdR3_Recupero_FdR_Pubblicati_Organizzazione.feature:23
+Assertion Failed: Codice di stato atteso 200 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3.steps:Set query_params: {'pspId': '88888888888'}
+INFO:fdr3.helper:Resolving partner 'l'organizzazione' -> 'organization'
+INFO:fdr3:FdR request: action=recupero di tutti i fdr pubblicati dall'organizzazione method=GET path=/organizations/15376371009/fdrs body=False query=True headers_override=False
+INFO:fdr3:FdR response: action=recupero di tutti i fdr pubblicati dall'organizzazione status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_011_02
+  Scenario: Recupero di tutti i FdR pubblicati filtrati per PSP
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato la configurazione psp è valorizzata come pspId nei parametri di query ... passed in 0.000s
+    Quando l'organizzazione invia la richiesta di "recupero di tutti i fdr pubblicati dall'organizzazione" con il payload "None" ... passed in 0.248s
+    Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+    E l'organizzazione riceve tutti i FdR con lo stesso pspId ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_011_FdR3_Recupero_FdR_Pubblicati_Organizzazione.Recupero FdR pubblicati per organizzazione" name="Recupero di tutti i FdR pubblicati da ieri" status="failed" time="0.233571"><failure type="AssertionError" message="Codice di stato atteso 200 ma ottenuto 403: { &quot;statusCode&quot;: 403, &quot;message&quot;: &quot;You are not allowed to access this resource.&quot; }">
+<![CDATA[
+Failing step: Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+Location: src/integration/fdr3/feature/FEAT_011_FdR3_Recupero_FdR_Pubblicati_Organizzazione.feature:33
+Assertion Failed: Codice di stato atteso 200 ma ottenuto 403: { "statusCode": 403, "message": "You are not allowed to access this resource." }
+Captured logging:
+INFO:fdr3.steps:Set query_params: {'pspId': '88888888888', 'publishedGt': '2026-12-08T08:01:51Z'}
+INFO:fdr3.helper:Resolving partner 'l'organizzazione' -> 'organization'
+INFO:fdr3:FdR request: action=recupero di tutti i fdr pubblicati dall'organizzazione method=GET path=/organizations/15376371009/fdrs body=False query=True headers_override=False
+INFO:fdr3:FdR response: action=recupero di tutti i fdr pubblicati dall'organizzazione status=403]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_011_03
+  Scenario: Recupero di tutti i FdR pubblicati da ieri
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato la configurazione psp è valorizzata come pspId nei parametri di query ... passed in 0.000s
+    E l'organizzazione aggiunge ieri come publishedGt nei parametri di query ... passed in 0.000s
+    Quando l'organizzazione invia la richiesta di "recupero di tutti i fdr pubblicati dall'organizzazione" con il payload "None" ... passed in 0.233s
+    Allora l'organizzazione riceve il codice di stato HTTP 200 ... failed in 0.000s
+    E l'organizzazione riceve tutti i FdR con pspId uguale al valore di pspId nei parametri di query ... skipped in 0.000s
+    E l'organizzazione riceve tutti i FdR con published > publishedGt ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
