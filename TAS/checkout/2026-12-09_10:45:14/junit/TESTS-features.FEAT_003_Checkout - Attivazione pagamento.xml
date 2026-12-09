@@ -1,0 +1,188 @@
+<testsuite name="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" tests="8" errors="0" failures="3" skipped="0" time="125.374641" timestamp="2026-12-09T10:50:38.528256" hostname="runnervm5g69j"><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Un pagamento con configurazione carta &quot;Poste&quot; viene completato con successo -- @1.1 " status="failed" time="43.329949"><failure type="AssertionError" message="Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'">
+<![CDATA[
+Failing step: Allora Viene mostrato un messaggio di pagamento completato con successo ... failed in 32.870s
+Location: src/e2e/checkout/features/FEAT_003_Checkout - Attivazione pagamento.feature:37
+Assertion Failed: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine']]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_003_01
+  Schema dello scenario: Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.175s
+    E La lingua è impostata su "it" ... passed in 0.372s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30200" ... passed in 0.282s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.166s
+    E L'utente clicca il pulsante verifica ... passed in 0.060s
+    E L'utente clicca il pulsante paga ... passed in 0.328s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.260s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.305s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.337s
+    E L'utente inserisce il numero carta "5255000260000014" ... passed in 4.319s
+    E L'utente inserisce la data di scadenza "12/30" ... passed in 0.126s
+    E L'utente inserisce il codice di sicurezza "123" ... passed in 0.116s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... passed in 0.124s
+    E L'utente seleziona il PSP con id "BPPIITRRXXX" ... passed in 3.374s
+    E L'utente conferma la selezione del PSP ... passed in 0.064s
+    E L'utente clicca il pulsante paga finale ... passed in 0.052s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... failed in 32.870s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Un pagamento con configurazione carta &quot;Wordline&quot; viene completato con successo -- @1.2 " status="failed" time="41.204181"><failure type="AssertionError" message="Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'">
+<![CDATA[
+Failing step: Allora Viene mostrato un messaggio di pagamento completato con successo ... failed in 29.975s
+Location: src/e2e/checkout/features/FEAT_003_Checkout - Attivazione pagamento.feature:37
+Assertion Failed: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine']]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_003_01
+  Schema dello scenario: Un pagamento con configurazione carta "Wordline" viene completato con successo -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.205s
+    E La lingua è impostata su "it" ... passed in 0.387s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30201" ... passed in 0.281s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.165s
+    E L'utente clicca il pulsante verifica ... passed in 0.056s
+    E L'utente clicca il pulsante paga ... passed in 0.817s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.265s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.328s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.350s
+    E L'utente inserisce il numero carta "5255000260000014" ... passed in 3.497s
+    E L'utente inserisce la data di scadenza "12/30" ... passed in 0.137s
+    E L'utente inserisce il codice di sicurezza "123" ... passed in 0.110s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... passed in 0.127s
+    E L'utente seleziona il PSP con id "BNLIITRR" ... passed in 4.388s
+    E L'utente conferma la selezione del PSP ... passed in 0.067s
+    E L'utente clicca il pulsante paga finale ... passed in 0.048s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... failed in 29.975s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Un pagamento con configurazione carta &quot;Worldpay&quot; viene completato con successo -- @1.3 " status="passed" time="23.031474"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_003_01
+  Schema dello scenario: Un pagamento con configurazione carta "Worldpay" viene completato con successo -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.210s
+    E La lingua è impostata su "it" ... passed in 0.378s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30201" ... passed in 0.277s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.167s
+    E L'utente clicca il pulsante verifica ... passed in 0.059s
+    E L'utente clicca il pulsante paga ... passed in 0.809s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.262s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.320s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.355s
+    E L'utente inserisce il numero carta "4242424242424242" ... passed in 3.512s
+    E L'utente inserisce la data di scadenza "12/30" ... passed in 0.115s
+    E L'utente inserisce il codice di sicurezza "123" ... passed in 0.112s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... passed in 0.125s
+    E L'utente seleziona il PSP con id "WOLLNLB1" ... passed in 2.377s
+    E L'utente conferma la selezione del PSP ... passed in 0.069s
+    E L'utente clicca il pulsante paga finale ... passed in 0.047s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... passed in 13.837s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1 " status="failed" time="1.343765"><failure type="AssertionError" message="Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemi nella risposta'">
+<![CDATA[
+Failing step: E L'intestazione della modale di errore contiene "Non riusciamo a trovare l’avviso" ... failed in 0.005s
+Location: src/e2e/checkout/features/FEAT_003_Checkout - Attivazione pagamento.feature:57
+Assertion Failed: Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemi nella risposta']]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.190s
+    E La lingua è impostata su "it" ... passed in 0.380s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302400000000000000" a "302409999999999999" ... passed in 0.267s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.154s
+    E L'utente clicca il pulsante verifica ... passed in 0.048s
+    Allora Viene mostrata una modale di errore dopo "5" secondi ... passed in 0.299s
+    E L'intestazione della modale di errore contiene "Non riusciamo a trovare l’avviso" ... failed in 0.005s
+    E Il corpo della modale di errore contiene "L'avviso potrebbe essere stato già pagato. Per ricevere assistenza, contatta l’Ente Creditore." ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PAA_PAGAMENTO_SCADUTO per codice avviso non valido nell'intervallo 302990000000000000-302999999999999999 -- @1.2 " status="passed" time="1.857956"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PAA_PAGAMENTO_SCADUTO per codice avviso non valido nell'intervallo 302990000000000000-302999999999999999 -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.184s
+    E La lingua è impostata su "it" ... passed in 0.377s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302990000000000000" a "302999999999999999" ... passed in 0.285s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.162s
+    E L'utente clicca il pulsante verifica ... passed in 0.058s
+    Allora Viene mostrata una modale di errore dopo "60" secondi ... passed in 0.782s
+    E L'intestazione della modale di errore contiene "L’avviso è scaduto e non è più possibile pagarlo" ... passed in 0.005s
+    E Il corpo della modale di errore contiene "Contatta l’Ente per maggiori informazioni." ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PPT_STAZIONE_INT_PA_TIMEOUT per codice avviso non valido nell'intervallo 302980000000000000-302989999999999999 -- @1.3 " status="passed" time="11.369454"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PPT_STAZIONE_INT_PA_TIMEOUT per codice avviso non valido nell'intervallo 302980000000000000-302989999999999999 -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.186s
+    E La lingua è impostata su "it" ... passed in 0.375s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302980000000000000" a "302989999999999999" ... passed in 0.275s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.151s
+    E L'utente clicca il pulsante verifica ... passed in 0.047s
+    Allora Viene mostrata una modale di errore dopo "60" secondi ... passed in 10.323s
+    E L'intestazione della modale di errore contiene "Si è verificato un errore imprevisto" ... passed in 0.006s
+    E Il corpo della modale di errore contiene "Riprova, oppure contatta l’assistenza" ... passed in 0.007s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato l'errore PAA_PAGAMENTO_DUPLICATO per codice avviso non valido nell'intervallo 302950100443009424-302950100443009424 -- @1.4 " status="passed" time="1.839246"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_02
+  Schema dello scenario: Viene mostrato l'errore PAA_PAGAMENTO_DUPLICATO per codice avviso non valido nell'intervallo 302950100443009424-302950100443009424 -- @1.4 
+    Dato La pagina di checkout è aperta ... passed in 0.185s
+    E La lingua è impostata su "it" ... passed in 0.379s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302950100443009424" a "302950100443009424" ... passed in 0.272s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.159s
+    E L'utente clicca il pulsante verifica ... passed in 0.056s
+    Allora Viene mostrata una modale di errore dopo "5" secondi ... passed in 0.784s
+    E L'intestazione della modale di errore contiene "Questo avviso è stato già pagato!" ... passed in 0.005s
+    E Il corpo della modale di errore contiene "" ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_003_Checkout - Attivazione pagamento.Attivazione pagamento" name="Viene mostrato il codice di errore per ente creditore non raggiungibile -- @1.1 " status="passed" time="1.398616"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @negative @runnable @CHECKOUT_003_03
+  Schema dello scenario: Viene mostrato il codice di errore per ente creditore non raggiungibile -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.181s
+    E La lingua è impostata su "it" ... passed in 0.376s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso nell'intervallo "302970000000000000" a "302979999999999999" ... passed in 0.317s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.174s
+    E L'utente clicca il pulsante verifica ... passed in 0.053s
+    Allora Viene mostrata una modale di errore ... passed in 0.282s
+    E L'intestazione della modale di errore contiene "L’Ente Creditore sta avendo problemi nella risposta" ... passed in 0.005s
+    E Il corpo della modale di errore contiene "Codice di errore per l'assistenza" ... passed in 0.005s
+    E Il codice di errore mostrato contiene "PPT_STAZIONE_INT_PA_IRRAGGIUNGIBILE" ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
