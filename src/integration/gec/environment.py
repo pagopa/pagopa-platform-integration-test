@@ -105,6 +105,12 @@ def _setup_azure_storage(context):
     context.gec.azure_table_client = table_client
     context.gec.azure_issuer_snapshot = issuer_snapshot
     context.gec.azure_snapshot_restored = False
+    LOGGER.info(
+        "Azure issuer snapshot captured on table '%s': %d row(s) in partitions %s",
+        table_name,
+        len(issuer_snapshot),
+        fixture_partitions,
+    )
 
     try:
         context.gec.azure_mutation_started = True
@@ -125,7 +131,12 @@ def _setup_azure_storage(context):
         ) from error
 
     context.gec.azure_setup_succeeded = True
-    LOGGER.info("Azure issuer setup completed on table '%s'", table_name)
+    LOGGER.info(
+        "Azure issuer setup completed on table '%s': partitions %s cleared, %d fixture row(s) inserted",
+        table_name,
+        fixture_partitions,
+        len(ISSUER_ENTITIES),
+    )
 
 
 def _snapshot_issuer_entities(table_client, partition_keys) -> list:
@@ -178,7 +189,15 @@ def _delete_issuer_entities_by_partition(table_client, issuer_entities):
 
 
 def before_all(context):
-    """Load suite configuration and initialize all required clients."""
+    """Configure logging, load suite configuration and initialize all required clients.
+
+    Defining a custom ``before_all`` replaces Behave's default hook, which is the
+    one that sets up logging from ``behave.ini``; it is called explicitly here,
+    before ``context.config`` is replaced by the suite configuration.
+    """
+    context.config.setup_logging()
+    # The Azure SDK logs every HTTP request/response (headers included) at INFO.
+    logging.getLogger("azure").setLevel(logging.WARNING)
     suite_path = os.path.dirname(os.path.abspath(__file__))
     context.config = load_configurations(suite_path)
     context.config["suite_path"] = suite_path
@@ -218,12 +237,19 @@ def after_scenario(context, scenario):
     LOGGER.info("Scenario %s finished with status: %s", scenario.name, getattr(scenario, "status", "unknown"))
 
 
-def _delete_uploaded_bundles(context):
-    """Delete tracked bundles from configuration service, sending each bundle once."""
+def _delete_uploaded_bundles(context) -> tuple:
+    """Delete tracked bundles from configuration service, sending each bundle once.
+
+    Returns a ``(deleted, total)`` pair; the single delete request either removes
+    all unique bundles (HTTP 200) or none of them as far as this suite can tell.
+    """
     uploaded = getattr(context.gec, "uploaded_bundles", []) or []
     unique_bundles = list({json.dumps(bundle, sort_keys=True): bundle for bundle in uploaded}.values())
     if not unique_bundles:
-        return
+        LOGGER.info("Bundle teardown: no uploaded bundles to delete")
+        return 0, 0
+    bundle_ids = [str(bundle.get("id")) for bundle in unique_bundles]
+    LOGGER.info("Bundle teardown: deleting %d unique bundle(s): %s", len(unique_bundles), bundle_ids)
     client = context.gec.rest.client_v1
     response = client.post("/configuration/bundles/delete", json_body=unique_bundles)
     if response.status_code != 200:
@@ -232,15 +258,28 @@ def _delete_uploaded_bundles(context):
             response.status_code,
             response.text,
         )
+        return 0, len(unique_bundles)
+    LOGGER.info("Bundle teardown: %d bundle(s) deleted (status %s)", len(unique_bundles), response.status_code)
+    return len(unique_bundles), len(unique_bundles)
 
 
-def _delete_payment_methods(context):
-    """Delete tracked marketplace payment methods once for this run."""
+def _delete_payment_methods(context) -> tuple:
+    """Delete tracked marketplace payment methods once for this run.
+
+    Returns a ``(deleted, total)`` pair counting the unique payment methods.
+    """
     payment_methods = getattr(context.gec, "uploaded_payment_methods", []) or []
     unique_payment_methods = list({payment_method: payment_method for payment_method in payment_methods}.values())
     if not unique_payment_methods:
-        return
+        LOGGER.info("Payment method teardown: no uploaded payment methods to delete")
+        return 0, 0
+    LOGGER.info(
+        "Payment method teardown: deleting %d payment method(s): %s",
+        len(unique_payment_methods),
+        unique_payment_methods,
+    )
     client = context.gec.rest.client_marketplace
+    deleted = 0
     for payment_method in unique_payment_methods:
         response = client.delete(f"/payment-methods/{payment_method}")
         if response.status_code != 200:
@@ -250,6 +289,10 @@ def _delete_payment_methods(context):
                 response.status_code,
                 response.text,
             )
+            continue
+        deleted += 1
+        LOGGER.info("Payment method teardown: '%s' deleted (status %s)", payment_method, response.status_code)
+    return deleted, len(unique_payment_methods)
 
 
 def _restore_issuer_snapshot(context) -> bool:
@@ -265,6 +308,10 @@ def _restore_issuer_snapshot(context) -> bool:
         return False
 
     restore_succeeded = True
+    fixtures_removed = 0
+    rows_restored = 0
+    snapshot_rows = getattr(gec_context, "azure_issuer_snapshot", []) or []
+    LOGGER.info("Issuer teardown: removing fixtures and restoring %d snapshot row(s)", len(snapshot_rows))
     try:
         from src.integration.gec.azure_table_client import ISSUER_ENTITIES
 
@@ -275,6 +322,7 @@ def _restore_issuer_snapshot(context) -> bool:
                 continue
             try:
                 table_client.delete_entity(str(partition_key), str(row_key))
+                fixtures_removed += 1
             except Exception as error:
                 restore_succeeded = False
                 LOGGER.warning("Issuer fixture deletion failed for %s/%s: %s", partition_key, row_key, error)
@@ -284,6 +332,7 @@ def _restore_issuer_snapshot(context) -> bool:
                 table_client.create_entity(
                     entity["partition_key"], entity["row_key"], entity["entity_data"]
                 )
+                rows_restored += 1
             except Exception as error:
                 restore_succeeded = False
                 LOGGER.warning(
@@ -299,6 +348,14 @@ def _restore_issuer_snapshot(context) -> bool:
     if restore_succeeded:
         gec_context.azure_snapshot_restored = True
         gec_context.azure_mutation_started = False
+    LOGGER.log(
+        logging.INFO if restore_succeeded else logging.WARNING,
+        "Issuer teardown %s: %d fixture(s) removed, %d/%d snapshot row(s) restored",
+        "completed" if restore_succeeded else "incomplete",
+        fixtures_removed,
+        rows_restored,
+        len(snapshot_rows),
+    )
     return restore_succeeded
 
 
@@ -309,16 +366,42 @@ def after_all(context):
         LOGGER.warning("Skipping after_all teardown: no GEC client context")
         return
 
+    LOGGER.info("GEC teardown started")
+    bundles_result = None
+    payment_methods_result = None
     try:
-        _delete_uploaded_bundles(context)
+        bundles_result = _delete_uploaded_bundles(context)
     except Exception as error:
         LOGGER.warning("Bundle teardown failed: %s", error)
     try:
-        _delete_payment_methods(context)
+        payment_methods_result = _delete_payment_methods(context)
     except Exception as error:
         LOGGER.warning("Payment method teardown failed: %s", error)
 
+    issuer_status = "not needed (no issuer mutation)"
     if getattr(gec_context, "azure_mutation_started", False) and not getattr(
         gec_context, "azure_snapshot_restored", False
     ):
-        _restore_issuer_snapshot(context)
+        issuer_status = "restored" if _restore_issuer_snapshot(context) else "FAILED"
+    elif getattr(gec_context, "azure_snapshot_restored", False):
+        issuer_status = "restored"
+
+    def _format(result):
+        """Format a ``(done, total)`` teardown result, flagging unexpected errors."""
+        return "ERROR" if result is None else f"{result[0]}/{result[1]}"
+
+    clean = (
+        bundles_result is not None
+        and bundles_result[0] == bundles_result[1]
+        and payment_methods_result is not None
+        and payment_methods_result[0] == payment_methods_result[1]
+        and issuer_status != "FAILED"
+    )
+    LOGGER.log(
+        logging.INFO if clean else logging.WARNING,
+        "GEC teardown summary: bundles deleted=%s, payment methods deleted=%s, issuer=%s; "
+        "touchpoints, payment types and other payment methods are intentionally left in place",
+        _format(bundles_result),
+        _format(payment_methods_result),
+        issuer_status,
+    )

@@ -8,6 +8,7 @@ no execution, delegation, Git or publication permission.
 | Activity | Required behaviour | Allowed output |
 | --- | --- | --- |
 | Review | Read scoped helpers/callers and distinguish proven defects, missing evidence and suggestions | Findings in chat and only an explicitly requested Markdown report at an agreed path |
+| Contract check against XSD | Read the repository XSD and its provenance file and compare them with the parsing, validation and usage in the scoped utility; read-only | Findings in chat (`review-complete`), citing the XSD paths and lines; no schema, download or execution |
 | Implement or extend | Establish the technical contract, reuse APIs, implement supported behaviour | Owned utility/exports, related unit tests and directly related documentation |
 | Fix or refactor | Establish the defect or behaviour/API to preserve before editing | Scoped correction/refactor and regression/preservation tests |
 
