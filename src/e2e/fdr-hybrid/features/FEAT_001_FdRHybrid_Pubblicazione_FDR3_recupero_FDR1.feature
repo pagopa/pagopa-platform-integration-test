@@ -1,6 +1,5 @@
-#0123456789
 # language: it
-@fdrhybrid_001_Pubblicazione_FDR3_Recupero_FDR1
+@fdrhybrid_001
 Funzionalità: Pubblicazione di un flusso con la modalità nuova e recupero con la modalità legacy
 
   Contesto:
@@ -10,7 +9,8 @@ Funzionalità: Pubblicazione di un flusso con la modalità nuova e recupero con 
     E che i servizi di rendicontazione e di conversione sono operativi
     E che l'identificativo del flusso non è mai stato usato ed è valido per entrambe le modalità
 
-  @fdrhybrid_001_01 @positive
+  @fdrhybrid_001_01
+  @positive
   Schema dello scenario: Il PSP pubblica un flusso con la modalità nuova e l'EC lo recupera con la modalità legacy
     Dato che il flusso contiene <numero_pagamenti> pagamenti con importi <importi>, esiti <esiti> e indici di trasferimento <indici_trasferimento>
 

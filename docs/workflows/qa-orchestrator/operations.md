@@ -18,6 +18,7 @@ second branch.
 | Explain or explore | Answer directly; use a bounded specialist only when necessary | Requested answer/plan, no automatic implementation |
 | Review features | QA-analyst in review mode | Findings and only a requested report, no corrections |
 | Review Python steps | QA-engineer in review mode | Findings and only a requested report, no corrections |
+| Check utility against an XSD contract | Python-utility-engineer in read-only contract-check mode, reached through QA-engineer when the plan requires it; the XSD and its provenance file must already be in the repository | Findings only; no download, schema edit or execution |
 | Create or edit features | QA-analyst with applicable sources/skills | Authorized feature output and per-feature readiness |
 | Implement or fix test code | QA-engineer with current readiness or concrete existing-defect evidence | Integrated implementation and actual static checks, not inferred test success |
 | Diagnose or execute tests | QA-runner in the requested mode | Actual evidence/report, no implicit implementation or closure |
