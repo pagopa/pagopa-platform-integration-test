@@ -159,6 +159,17 @@ def _map_to_valid_bundles(config_data: dict) -> list:
     return valid_bundles
 
 
+def _bundle_ids(bundles: list) -> list:
+    """Return the ids of the given bundle payloads, for log messages only."""
+    return [str(bundle.get("id")) for bundle in bundles]
+
+
+def _current_scenario_name(context) -> str:
+    """Return the running scenario name, or a placeholder outside a scenario."""
+    scenario = getattr(context, "scenario", None)
+    return getattr(scenario, "name", None) or "<no scenario>"
+
+
 def _track_uploaded_bundles(context, bundles: list):
     """Track full bundle payloads for AFM-compatible teardown."""
     if not hasattr(context.gec, "uploaded_bundles") or context.gec.uploaded_bundles is None:
@@ -195,16 +206,31 @@ def _upload_test_data_configuration(context, config_data: dict):
             f"Bundles upload failed: expected 201, got {bundle_response.status_code}: {bundle_response.text}"
         )
     _track_uploaded_bundles(context, valid_bundles)
+    LOGGER.info(
+        "Test data upload [%s]: %d bundle(s) added (status %s): %s",
+        _current_scenario_name(context),
+        len(valid_bundles),
+        bundle_response.status_code,
+        _bundle_ids(valid_bundles),
+    )
 
     for section, endpoint in (
         ("touchpoints", "/configuration/touchpoint/add"),
         ("paymenttypes", "/configuration/paymenttypes/add"),
     ):
-        response = client.post(endpoint, json_body=config_data.get(section, []))
+        section_items = config_data.get(section, [])
+        response = client.post(endpoint, json_body=section_items)
         if response.status_code != 201:
             raise AssertionError(
                 f"{section} upload failed: expected 201, got {response.status_code}: {response.text}"
             )
+        LOGGER.info(
+            "Test data upload [%s]: %d %s added (status %s); not removed at teardown",
+            _current_scenario_name(context),
+            len(section_items),
+            section,
+            response.status_code,
+        )
 
 
 def _ensure_scenario_data_loaded(context):
@@ -256,6 +282,13 @@ def _setup_poste_bundles(context):
             f"Poste bundles upload failed: expected 201, got {response.status_code}: {response.text}"
         )
     _track_uploaded_bundles(context, poste_bundles)
+    LOGGER.info(
+        "Poste bundles upload [%s]: %d bundle(s) added (status %s): %s",
+        _current_scenario_name(context),
+        len(poste_bundles),
+        response.status_code,
+        _bundle_ids(poste_bundles),
+    )
 
 
 def _upload_payment_methods(context, config_data: dict):
@@ -271,6 +304,12 @@ def _upload_payment_methods(context, config_data: dict):
                 f"Payment method upload failed: expected 201, got {response.status_code}: {response.text}"
             )
         _track_uploaded_payment_method(context, payment_method)
+        LOGGER.info(
+            "Payment method upload [%s]: '%s' added (status %s)",
+            _current_scenario_name(context),
+            _extract_payment_method_id(payment_method),
+            response.status_code,
+        )
 
 
 def _extract_extension_params(extension: str) -> dict:
