@@ -1,551 +1,488 @@
 ## Suite: checkout
 
-# 1. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
-- **status**: failed
+# 1. Un pagamento con configurazione carta "Wordline" viene completato con successo -- @1.2
+- **status**: broken
+- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta "Wordline" viene completato con successo`
+- **message**: playwright._impl._errors.TimeoutError: Timeout 80000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "***/idp.uat.oneid.pagopa.it/samlsso" until 'load'
+============================================================
+- **trace**:
+```
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 9924, in wait_for_url
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_page.py", line 588, in wait_for_url
+    return await self._main_frame.wait_for_url(**locals_to_params(locals()))
+```
+### Root cause
+Timeout during navigation to the external SPID Identity Provider (`idp.uat.oneid.pagopa.it`).
+
+### Category
+environment
+
+### Recommended action
+Verify availability and response times of the UAT OneID/SPID IDP service.
+
+---
+
+# 2. Un pagamento con configurazione carta "Wordline" viene completato con successo -- @1.2
+- **status**: broken
+- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta "Wordline" viene completato con successo`
+- **message**: RuntimeError: Timeout on locator '#psp-radio-BNLIITRR' after 5000 ms (url: https://uat.checkout.pagopa.it/lista-psp)
+- **trace**:
+```
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 188, in step_select_psp
+    locate_and_click(page, f"#psp-radio-{psp_id}")
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/helper.py", line 129, in locate_and_click
+    raise RuntimeError(
+        f"Timeout on locator '{locator}' after {timeout} ms (url: {current_url})"
+    ) from exc
+```
+### Root cause
+PSP radio button `#psp-radio-BNLIITRR` did not appear on the `/lista-psp` page within the 5000ms timeout.
+
+### Category
+environment
+
+### Recommended action
+Check if the PSP `BNLIITRR` is active and returned by the GEC/PSP discovery API in the UAT environment.
+
+---
+
+# 3. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
+- **status**: broken
 - **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta "Poste" viene completato con successo`
-- **message**: AssertionError: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'
+- **message**: playwright._impl._errors.TimeoutError: Timeout 80000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "***/idp.uat.oneid.pagopa.it/samlsso" until 'load'
+============================================================
 - **trace**:
 ```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 309, in step_check_payment_success
-    assert "Hai pagato" in message_text, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 9924, in wait_for_url
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_page.py", line 588, in wait_for_url
+    return await self._main_frame.wait_for_url(**locals_to_params(locals()))
 ```
 ### Root cause
-Payment authorization via NPG/Poste failed, displaying an error message instead of the successful completion message.
+Timeout during navigation to the external SPID Identity Provider (`idp.uat.oneid.pagopa.it`).
 
 ### Category
-application bug
+environment
 
 ### Recommended action
-Inspect NPG integration and payment gateway logs for Poste card configurations to verify why authorization failed.
+Verify availability and response times of the UAT OneID/SPID IDP service.
 
 ---
 
-# 2. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
-- **status**: failed
-- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta "Poste" viene completato con successo`
-- **message**: AssertionError: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'
-- **trace**:
-```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 309, in step_check_payment_success
-    assert "Hai pagato" in message_text, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Unauthenticated payment activation for Poste card failed during processing, showing a generic failure message.
-
-### Category
-application bug
-
-### Recommended action
-Verify downstream NPG routing and PSP availability for Poste card payments in unauthenticated checkout flows.
-
----
-
-# 3. Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1
+# 4. Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1
 - **status**: failed
 - **fullName**: `Attivazione pagamento: Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999`
 - **message**: AssertionError: Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemi nella risposta'
 - **trace**:
 ```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 245, in step_error_modal_header
     assert expected_header in header_text, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-The system returned a generic Creditor Entity communication error instead of the specific unknown payment error modal.
+Unexpected error modal title returned by the UI, indicating a creditor institution timeout/error instead of an unknown payment notice.
 
 ### Category
 application bug
 
 ### Recommended action
-Check backend error translation mapping when invalid notice codes trigger PAA_PAGAMENTO_SCONOSCIUTO responses.
+Investigate backend error mapping for invalid notice code responses under the `3024` prefix range.
+
+---
+
+# 5. Un pagamento con configurazione carta "Worldpay" viene completato con successo -- @1.3
+- **status**: broken
+- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta "Worldpay" viene completato con successo`
+- **message**: playwright._impl._errors.TimeoutError: Timeout 80000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "***/idp.uat.oneid.pagopa.it/samlsso" until 'load'
+============================================================
+- **trace**:
+```
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 9924, in wait_for_url
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_page.py", line 588, in wait_for_url
+    return await self._main_frame.wait_for_url(**locals_to_params(locals()))
+```
+### Root cause
+Timeout during navigation to the external SPID Identity Provider (`idp.uat.oneid.pagopa.it`).
+
+### Category
+environment
+
+### Recommended action
+Verify availability and response times of the UAT OneID/SPID IDP service.
+
+---
+
+# 6. Logout SPID completato con successo
+- **status**: broken
+- **fullName**: `Autenticazione con SPID: Logout SPID completato con successo`
+- **message**: playwright._impl._errors.TimeoutError: Timeout 80000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "***/idp.uat.oneid.pagopa.it/samlsso" until 'load'
+============================================================
+- **trace**:
+```
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 9924, in wait_for_url
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_page.py", line 588, in wait_for_url
+    return await self._main_frame.wait_for_url(**locals_to_params(locals()))
+```
+### Root cause
+Timeout during navigation to the external SPID Identity Provider (`idp.uat.oneid.pagopa.it`).
+
+### Category
+environment
+
+### Recommended action
+Verify availability and response times of the UAT OneID/SPID IDP service.
+
+---
+
+# 7. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
+- **status**: broken
+- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta "Poste" viene completato con successo`
+- **message**: RuntimeError: Timeout on locator '#psp-radio-BPPIITRRXXX' after 5000 ms (url: https://uat.checkout.pagopa.it/lista-psp)
+- **trace**:
+```
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 188, in step_select_psp
+    locate_and_click(page, f"#psp-radio-{psp_id}")
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/helper.py", line 129, in locate_and_click
+    raise RuntimeError(
+        f"Timeout on locator '{locator}' after {timeout} ms (url: {current_url})"
+    ) from exc
+```
+### Root cause
+PSP radio button `#psp-radio-BPPIITRRXXX` did not appear on the `/lista-psp` page within the 5000ms timeout.
+
+### Category
+environment
+
+### Recommended action
+Check if the PSP `BPPIITRRXXX` is configured and available in UAT GEC/PSP listings.
+
+---
+
+# 8. Accesso SPID completato con successo
+- **status**: broken
+- **fullName**: `Autenticazione con SPID: Accesso SPID completato con successo`
+- **message**: playwright._impl._errors.TimeoutError: Timeout 80000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "***/idp.uat.oneid.pagopa.it/samlsso" until 'load'
+============================================================
+- **trace**:
+```
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/sync_api/_generated.py", line 9924, in wait_for_url
+    self._sync(
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_page.py", line 588, in wait_for_url
+    return await self._main_frame.wait_for_url(**locals_to_params(locals()))
+```
+### Root cause
+Timeout during navigation to the external SPID Identity Provider (`idp.uat.oneid.pagopa.it`).
+
+### Category
+environment
+
+### Recommended action
+Verify availability and response times of the UAT OneID/SPID IDP service.
+
+---
+
+# 9. Un pagamento con configurazione carta "Worldpay" viene completato con successo -- @1.3
+- **status**: broken
+- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta "Worldpay" viene completato con successo`
+- **message**: RuntimeError: Timeout on locator '#psp-radio-WOLLNLB1' after 5000 ms (url: https://uat.checkout.pagopa.it/lista-psp)
+- **trace**:
+```
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 188, in step_select_psp
+    locate_and_click(page, f"#psp-radio-{psp_id}")
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/helper.py", line 129, in locate_and_click
+    raise RuntimeError(
+        f"Timeout on locator '{locator}' after {timeout} ms (url: {current_url})"
+    ) from exc
+```
+### Root cause
+PSP radio button `#psp-radio-WOLLNLB1` did not appear on the `/lista-psp` page within the 5000ms timeout.
+
+### Category
+environment
+
+### Recommended action
+Check if the PSP `WOLLNLB1` is configured and available in UAT GEC/PSP listings.
 
 ---
 
 ## Common patterns
-- **NPG / Payment Processor Failures**: Multiple tests fail at the final payment completion screen due to authorization/gateway errors.
-- **Error Modal Mismatches**: Mocked or backend error responses returned generic system errors instead of specific user-facing modal messages.
+- **SPID OneID Unavailability**: 5 tests timed out while waiting for navigation to `idp.uat.oneid.pagopa.it/samlsso`.
+- **Missing PSP Options in UI**: 3 tests failed because specific PSP radio buttons (`BNLIITRR`, `BPPIITRRXXX`, `WOLLNLB1`) were not rendered in the `/lista-psp` view.
 
 
 ## Suite: fdr3
 
-No test failures found in the 'FDR-3' suite. Confirm that the execution was complete and that no tests were unintentionally skipped.
+No test failures found in the 'FDR-3' suite. Execution was complete and no failures were reported.
 
 
 ## Suite: gec
 
-# 1. Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento
+# 1. Grouped HTTP 500 Internal Server Errors (44 tests)
 - **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento`
-- **message**: AssertionError: Forbidden payment methods found: ['CARDS-test', 'PAYPAL-test']
+- **fullName**: `Recupero delle commissioni / Fee Calculation Endpoints (44 scenarios)`
+- **message**: AssertionError: Expected status 200, got 500
 - **trace**:
 ```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 372, in step_assert_payment_methods_absent
-    raise AssertionError(f"Forbidden payment methods found: {sorted(ids.intersection(forbidden))}")
+  File "src/integration/gec/steps/feat_001_common_steps.py", line 231, in step_assert_status_code
+    assert actual == status_code, f"Expected status {status_code}, got {actual}"
 ```
 ### Root cause
-Forbidden test payment methods ('CARDS-test', 'PAYPAL-test') were returned in search results when WEB device was excluded in configuration.
-
-### Category
-test data
-
-### Recommended action
-Verify configuration data setup in test environment to ensure test methods are properly excluded for the target device.
-
----
-
-# 2. Ricerca con importo negativo per entrambi i metodi di pagamento di test
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo negativo per entrambi i metodi di pagamento di test`
-- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'Paypal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
-- **trace**:
-```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 409, in step_assert_alphabetic_order
-    assert names == expected_order, (
-           ^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Returned payment method list failed alphabetical ordering assertion due to duplicate entries ('PayPal' vs 'Paypal') and 'Carte' positioning.
+GEC service returned HTTP 500 internal server error across fee calculation and bundle retrieval endpoints.
 
 ### Category
 application bug
 
 ### Recommended action
-Fix backend sorting logic for payment methods to ensure case-insensitive alphabetical ordering and remove duplicate entries.
+Check GEC application logs for unhandled exceptions or database connectivity issues during fee calculation requests.
 
 ---
 
-# 3. Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento`
-- **message**: AssertionError: Forbidden payment methods found: ['CARDS-test', 'PAYPAL-test']
-- **trace**:
-```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 372, in step_assert_payment_methods_absent
-    raise AssertionError(f"Forbidden payment methods found: {sorted(ids.intersection(forbidden))}")
-```
-### Root cause
-Forbidden test payment methods ('CARDS-test', 'PAYPAL-test') were returned when searching with IO touchpoint not configured for them.
-
-### Category
-test data
-
-### Recommended action
-Ensure test database configuration accurately reflects missing touchpoint configurations for test payment methods.
-
----
-
-# 4. Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test`
-- **message**: AssertionError: Method 'PAYPAL-test': expected status 'DISABLED', got 'ENABLED'
-- **trace**:
-```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 501, in step_assert_payment_method_states
-    assert actual_status == expected_status, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Method 'PAYPAL-test' remained ENABLED despite the search amount falling outside its configured valid range.
-
-### Category
-application bug
-
-### Recommended action
-Review GEC amount range filtering logic to correctly set status to DISABLED when amounts exceed constraints.
-
----
-
-# 5. Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test
+# 2. Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test
 - **status**: failed
 - **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test`
 - **message**: AssertionError: Method 'PAYPAL-test': expected status 'DISABLED', got 'ENABLED'
 - **trace**:
 ```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "src/integration/gec/steps/feat_001_common_steps.py", line 501, in step_assert_payment_method_states
     assert actual_status == expected_status, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Method 'PAYPAL-test' remained ENABLED when amount was out of configured range for all test methods.
+Payment method status for 'PAYPAL-test' was expected to be DISABLED due to amount out-of-range, but returned ENABLED.
 
 ### Category
 application bug
 
 ### Recommended action
-Verify min/max amount threshold logic in GEC service for test payment method evaluation.
+Verify fee/range validation logic in GEC for `PAYPAL-test` when amounts exceed limits.
 
 ---
 
-# 6. Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento`
-- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'Paypal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
-- **trace**:
-```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 409, in step_assert_alphabetic_order
-    assert names == expected_order, (
-           ^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Alphabetical ordering assertion failed due to unexpected sorting order and duplicate entries in response.
-
-### Category
-application bug
-
-### Recommended action
-Fix response sorting logic in backend service for payment method lists.
-
----
-
-# 7. Ricerca senza indicare il dispositivo utente
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca senza indicare il dispositivo utente`
-- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'Paypal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
-- **trace**:
-```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 409, in step_assert_alphabetic_order
-    assert names == expected_order, (
-           ^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Alphabetical ordering assertion failed due to inconsistent sorting of payment method list.
-
-### Category
-application bug
-
-### Recommended action
-Standardize list sorting implementation across GEC search endpoints.
-
----
-
-# 8. Ricerca con importo in intervallo per entrambi i metodi di pagamento di test
+# 3. Ricerca con importo in intervallo per entrambi i metodi di pagamento di test
 - **status**: failed
 - **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo in intervallo per entrambi i metodi di pagamento di test`
 - **message**: AssertionError: Method 'PAYPAL-test': expected status 'ENABLED', got 'DISABLED'
 - **trace**:
 ```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "src/integration/gec/steps/feat_001_common_steps.py", line 501, in step_assert_payment_method_states
     assert actual_status == expected_status, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Method 'PAYPAL-test' was unexpected DISABLED despite the search amount being within valid range.
+Payment method status for 'PAYPAL-test' was expected to be ENABLED for valid amount range, but returned DISABLED.
 
 ### Category
 application bug
 
 ### Recommended action
-Check PAYPAL-test configuration parameters and ensure valid search amounts resolve to ENABLED state.
+Inspect configuration/data setup for `PAYPAL-test` in the GEC database to ensure valid range boundaries.
 
 ---
 
-# 9. Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento
+# 4. Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento
 - **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento`
-- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'Paypal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
+- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento`
+- **message**: AssertionError: Forbidden payment methods found: ['CARDS-test', 'PAYPAL-test']
 - **trace**:
 ```
-File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 409, in step_assert_alphabetic_order
-    assert names == expected_order, (
-           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/gec/steps/feat_001_common_steps.py", line 372, in step_assert_payment_methods_absent
+    raise AssertionError(f"Forbidden payment methods found: {sorted(ids.intersection(forbidden))}")
 ```
 ### Root cause
-Alphabetical ordering assertion failed due to invalid sorting of returned payment methods.
+GEC returned forbidden payment methods (`CARDS-test`, `PAYPAL-test`) despite touchpoint `IO` not being configured for them.
 
 ### Category
 application bug
 
 ### Recommended action
-Ensure consistent sorting logic is applied to search results regardless of touchpoint filter.
+Fix touchpoint filtering logic in GEC search endpoints to exclude unconfigured payment methods.
 
 ---
 
 ## Common patterns
-- **Alphabetical Sorting Errors**: 4 out of 9 failures are caused by improper sorting of returned payment methods (`Carte` returned first, and incorrect ordering of `PayPal`/`Paypal`/`SATISPAY`).
-- **Incorrect Status Evaluation for PAYPAL-test**: 3 failures stem from `PAYPAL-test` status miscalculation (returning ENABLED when out-of-bounds, or DISABLED when in-bounds).
-- **Forbidden Payment Method Filtering**: 2 failures occur because `CARDS-test` and `PAYPAL-test` are not being properly filtered out when excluded by configuration.
+- **GEC Service Outage / HTTP 500**: 44 out of 47 failures are identical HTTP 500 errors from GEC fee calculation endpoints.
+- **Payment Method Configuration Mismatch**: Failed assertions on enabled/disabled states and forbidden touchpoints point to inconsistent test data configuration or regression in GEC filtering algorithms.
 
 
 ## Suite: wisp
 
-# 1. L'utente paga un carrello con cinque RPT con un versamento ciascuna
+# 1. L'utente paga un carrello con singola RPT con un versamento semplice e una marca da bollo
 - **status**: failed
-- **fullName**: `NoStamp_L'utente paga carrelli di pagamento senza marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con cinque RPT con un versamento ciascuna`
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con un versamento semplice e una marca da bollo`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-[... earlier frames omitted ...]
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/wisp/steps/steps.py", line 172, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
     check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
     assert_show_message(len(needed_process_events) > 0,
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         f'There are not events with business process {business_process}.')
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
-    assert assertion_value, message
-           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Event tracking did not record the expected 'receipt-ok' business process with status 'RT_SEND_SUCCESS' for a 5-RPT cart payment.
+Expected business process event `receipt-ok` with status `RT_SEND_SUCCESS` was not found in event logs.
 
 ### Category
 application bug
 
 ### Recommended action
-Investigate event publishing/receipt generation pipeline (RT sending) when handling multi-RPT carts in WISP.
+Investigate RT (Ricevuta Telematica) generation and event publishing service for WISP workflows.
 
 ---
 
-# 2. L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo
+# 2. L'utente paga un carrello con due RPT, entrambe senza versamento semplice e con una marca da bollo
 - **status**: failed
-- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo`
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con due RPT, entrambe senza versamento semplice e con una marca da bollo`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-[... earlier frames omitted ...]
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/wisp/steps/steps.py", line 172, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
     check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
     assert_show_message(len(needed_process_events) > 0,
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         f'There are not events with business process {business_process}.')
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
-    assert assertion_value, message
-           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Missing 'receipt-ok' event with status 'RT_SEND_SUCCESS' for single RPT cart with stamp duty.
+Expected business process event `receipt-ok` with status `RT_SEND_SUCCESS` was not found in event logs.
 
 ### Category
 application bug
 
 ### Recommended action
-Check RT generation and notification delivery services for carts containing stamp duties (marche da bollo).
+Investigate RT generation and event publishing service for multi-RPT WISP workflows.
 
 ---
 
-# 3. L'utente paga un carrello multibeneficiario con due RPT con un totale di quattro versamenti
+# 3. L'utente paga un carrello con singola RPT con due versamenti
 - **status**: failed
-- **fullName**: `L'utente paga carrelli di pagamento multi-beneficiari su nodoInviaCarrelloRPT: L'utente paga un carrello multibeneficiario con due RPT con un totale di quattro versamenti`
+- **fullName**: `NoStamp_L'utente paga carrelli di pagamento senza marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con due versamenti`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-[... earlier frames omitted ...]
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/wisp/steps/steps.py", line 197, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
     check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
     assert_show_message(len(needed_process_events) > 0,
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         f'There are not events with business process {business_process}.')
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
-    assert assertion_value, message
-           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Missing 'receipt-ok' event with status 'RT_SEND_SUCCESS' for multi-beneficiary payment carts.
+Expected business process event `receipt-ok` with status `RT_SEND_SUCCESS` was not found in event logs.
 
 ### Category
 application bug
 
 ### Recommended action
-Verify asynchronous receipt generation (RT dispatching) for multi-beneficiary payment scenarios.
+Investigate RT generation and event publishing service for multi-transfer WISP workflows.
 
 ---
 
-# 4. Utente paga un pagamento singolo con un versamento e nessuna marca da bollo
+# 4. Utente esegue un primo reindirizzamento, poi ripete il reindirizzamento e completa il flusso di pagamento
 - **status**: failed
-- **fullName**: `Utente paga un pagamento singolo senza marche da bollo tramite nodoInviaRPT: Utente paga un pagamento singolo con un versamento e nessuna marca da bollo`
+- **fullName**: `Utente paga un pagamento singolo senza marche da bollo tramite nodoInviaRPT: Utente esegue un primo reindirizzamento, poi ripete il reindirizzamento e completa il flusso di pagamento`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-[... earlier frames omitted ...]
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/wisp/steps/steps.py", line 172, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
     check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
     assert_show_message(len(needed_process_events) > 0,
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         f'There are not events with business process {business_process}.')
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
-    assert assertion_value, message
-           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Missing 'receipt-ok' event with status 'RT_SEND_SUCCESS' across standard single RPT payment execution.
+Expected business process event `receipt-ok` with status `RT_SEND_SUCCESS` was not found in event logs.
 
 ### Category
 application bug
 
 ### Recommended action
-Check event stream worker / message queue health to confirm if `RT_SEND_SUCCESS` events are being lost or delayed.
+Check handling of duplicate redirection flows and RT delivery in WISP.
 
 ---
 
-# 5. L'utente paga un carrello multibeneficiario con due RPT con un totale di due versamenti
+# 5. Utente paga un pagamento singolo con un versamento e una marca da bollo gia esistente in GPD
 - **status**: failed
-- **fullName**: `L'utente paga carrelli di pagamento multi-beneficiari su nodoInviaCarrelloRPT: L'utente paga un carrello multibeneficiario con due RPT con un totale di due versamenti`
+- **fullName**: `Utente paga un pagamento singolo da posizione debitoria esistente tramite nodoInviaRPT: Utente paga un pagamento singolo con un versamento e una marca da bollo gia esistente in GPD`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
-[... earlier frames omitted ...]
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "src/integration/wisp/steps/steps.py", line 197, in user_redirected_to_checkout
-    steputils.check_wisp_session_timers_del_and_rts_were_sent(context)
-    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
     check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
     assert_show_message(len(needed_process_events) > 0,
-    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         f'There are not events with business process {business_process}.')
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
-    assert assertion_value, message
-           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Missing 'receipt-ok' event with status 'RT_SEND_SUCCESS' for multi-beneficiary payment cart.
+Expected business process event `receipt-ok` with status `RT_SEND_SUCCESS` was not found in event logs.
 
 ### Category
 application bug
 
 ### Recommended action
-Verify receipt processing component to ensure RT generation events are emitted correctly upon payment completion.
+Verify integration between GPD positions and WISP receipt generation.
+
+---
+
+# 6. L'utente paga un carrello con quattro RPT con un versamento ciascuna
+- **status**: failed
+- **fullName**: `NoStamp_L'utente paga carrelli di pagamento senza marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con quattro RPT con un versamento ciascuna`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
+    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
+    assert_show_message(len(needed_process_events) > 0,
+                        f'There are not events with business process {business_process}.')
+```
+### Root cause
+Expected business process event `receipt-ok` with status `RT_SEND_SUCCESS` was not found in event logs.
+
+### Category
+application bug
+
+### Recommended action
+Verify handling of multi-RPT cart processing and RT notification generation in WISP.
 
 ---
 
 ## Common patterns
-- **Systemic Receipt Event Failure (`receipt-ok`)**: All 5 failures in the `wisp` suite stem from the exact same assertion failure: `There are not events with business process receipt-ok.` during `check_wisp_session_timers_del_and_rts_were_sent`.
+- **Systemic Failure in Receipt (RT) Event Generation**: All 6 failed scenarios in WISP failed at the exact same verification step (`check_wisp_session_timers_del_and_rts_were_sent`), missing the `receipt-ok` event (`RT_SEND_SUCCESS`).
 
 
 ## Cross-suite correlation
 
-Analyzing the failure reports across suites reveals two major cross-suite patterns:
+Analyzing failures across `checkout`, `gec`, and `wisp` reveals strong correlation around backend service dependencies and availability:
 
-### 1. Downstream Event Generation Failure (WISP & Checkout)
-- **Correlation**: Both `wisp` and `checkout` suites experienced failures related to downstream payment flow completion. In `wisp`, 100% of failures were due to missing `receipt-ok` (`RT_SEND_SUCCESS`) events. In `checkout`, payments failed to finalize successfully (returning unexpected error messages).
-- **Root Cause**: Potential degradation or loss of communication between the core payment process engine and the event stream / receipt generation service.
-- **Recommended Action**: Inspect event broker (e.g., Kafka / Event Hubs) and receipt processing microservices to ensure payment status notifications (`RT_SEND_SUCCESS`) are being published and consumed properly across environments.
+1. **GEC Service & Checkout PSP Discovery Correlation**:
+   - In `checkout`, 3 tests failed due to timeouts waiting for specific PSP options (`BNLIITRR`, `BPPIITRRXXX`, `WOLLNLB1`) on the UI.
+   - In `gec`, 44 tests failed with HTTP 500 errors on fee calculation endpoints.
+   - *Correlation*: The failure of GEC endpoints in UAT directly impacts PSP retrieval and fee lookup in Checkout, causing PSP list rendering timeouts in the UI.
 
-### 2. Payment Method Business Rules & Filtering (GEC & Checkout)
-- **Correlation**: Both `gec` and `checkout` suites exhibited discrepancies in how payment methods/configurations (e.g., Poste, PAYPAL-test, CARDS-test) are handled, filtered, or enabled/disabled during search and payment activation.
-- **Root Cause**: Misconfiguration or logic flaws in payment method routing rules and status calculation algorithms.
-- **Recommended Action**: Re-evaluate the configuration matrix for test payment methods across GEC and Checkout services, ensuring consistent handling of ranges, touchpoints, and provider configurations.
+2. **Downstream Event Processing / Receipt Generation Issues**:
+   - In `wisp`, 100% of failures stem from missing `receipt-ok` (`RT_SEND_SUCCESS`) events.
+   - *Correlation*: Indicates an environment-wide backlog or failure in event streaming/processing queues (e.g., Event Hubs / Kafka / async workers responsible for posting receipt status events).
+
+### Recommended Action Plan Across Suites
+1. **Restore GEC Core Service**: Priority 1 action to fix GEC internal errors (HTTP 500), which will resolve GEC test failures and unblock PSP selection in Checkout tests.
+2. **Inspect UAT Infrastructure Services**:
+   - Check status and network access to SPID OneID (`idp.uat.oneid.pagopa.it`).
+   - Check event streaming services for asynchronous receipt (`RT`) processing across WISP.
