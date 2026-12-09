@@ -1,0 +1,67 @@
+<testsuite name="features.FEAT_001_Checkout - Verifica disponibilita login.Verifica disponibilità login" tests="4" errors="0" failures="0" skipped="0" time="9.778008" timestamp="2026-12-09T10:39:51.403642" hostname="runnervm5g69j"><testcase classname="features.FEAT_001_Checkout - Verifica disponibilita login.Verifica disponibilità login" name="Opzione login disponibile durante l'inserimento dei dati avviso" status="passed" time="3.445544"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_001_01
+  Scenario: Opzione login disponibile durante l'inserimento dei dati avviso
+    Dato La pagina di checkout è aperta ... passed in 2.438s
+    E La lingua è impostata su "it" ... passed in 0.858s
+    Quando L'utente inserisce i dati dell'avviso ... passed in 0.136s
+    Allora Il pulsante di login è visibile e abilitato ... passed in 0.011s
+    E Il titolo del pulsante di login è "Accedi" ... passed in 0.003s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_001_Checkout - Verifica disponibilita login.Verifica disponibilità login" name="Opzione login disponibile durante l'inserimento dei dati di pagamento" status="passed" time="1.268009"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_001_02
+  Scenario: Opzione login disponibile durante l'inserimento dei dati di pagamento
+    Dato La pagina di checkout è aperta ... passed in 0.219s
+    E La lingua è impostata su "it" ... passed in 0.392s
+    Dato L'utente inserisce i dati dell'avviso ... passed in 0.121s
+    Quando L'utente inserisce i dati di pagamento ... passed in 0.519s
+    Allora Il pulsante di login è visibile e abilitato ... passed in 0.014s
+    E Il titolo del pulsante di login è "Accedi" ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_001_Checkout - Verifica disponibilita login.Verifica disponibilità login" name="Opzione login disponibile durante l'inserimento dell'email" status="passed" time="2.094471"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_001_03
+  Scenario: Opzione login disponibile durante l'inserimento dell'email
+    Dato La pagina di checkout è aperta ... passed in 0.225s
+    E La lingua è impostata su "it" ... passed in 0.383s
+    Dato L'utente inserisce i dati dell'avviso ... passed in 0.124s
+    E L'utente inserisce i dati di pagamento ... passed in 0.523s
+    Quando L'utente inserisce l'email ... passed in 0.829s
+    Allora Il pulsante di login è visibile e abilitato ... passed in 0.009s
+    E Il titolo del pulsante di login è "Accedi" ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_001_Checkout - Verifica disponibilita login.Verifica disponibilità login" name="Opzione login disponibile durante la selezione del metodo di pagamento" status="passed" time="2.969984"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_001_04
+  Scenario: Opzione login disponibile durante la selezione del metodo di pagamento
+    Dato La pagina di checkout è aperta ... passed in 0.232s
+    E La lingua è impostata su "it" ... passed in 0.389s
+    Dato L'utente inserisce i dati dell'avviso ... passed in 0.131s
+    E L'utente inserisce i dati di pagamento ... passed in 0.538s
+    E L'utente inserisce l'email ... passed in 0.851s
+    Quando L'utente seleziona il metodo di pagamento ... passed in 0.815s
+    Allora Il pulsante di login è visibile e abilitato ... passed in 0.011s
+    E Il titolo del pulsante di login è "Accedi" ... passed in 0.003s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
