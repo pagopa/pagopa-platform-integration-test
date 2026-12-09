@@ -86,7 +86,7 @@ Riferimenti: struttura workspace, `.gitignore`, `.github/workflows/*`, `.github/
 | pip | installazione dipendenze Python | versione recente |
 | Java | Allure CLI e workflow report | 17 consigliata |
 | Allure CLI | generazione e apertura report | 2.x compatibile |
-| Node.js + npm | Playwright JS, hook di delega degli agenti custom | 18+ consigliata |
+| Node.js + npm | Playwright JS, script del runtime ACE | 18+ consigliata |
 | jq | parsing JSON nei workflow Linux | richiesto in CI FdR e AI report analysis |
 
 Dipendenze Python principali presenti nel progetto:
@@ -999,6 +999,7 @@ Il flusso di *test data ingestion* raccoglie i risultati delle esecuzioni dei te
 - Il workflow riusabile `test-automation-service.yml` pubblica, al termine di una run, l'artefatto `test-results` contenente i risultati dei test quando presenti.
 - Entrambi i flussi richiamano `test-data-ingestion.yml`: NRT usa `artifact_pattern: allure-report-*`, mentre TAS usa `artifact_name: test-results`. Il default di `artifact_name` è `tmp_processed_reports`.
 - Lo step di ingestion estrae JSON/JUnit/Allure dall'artefatto scaricato e popola le tabelle tramite lo script `.github/scripts/populate_tables.py`.
+- L'ambiente testato (`--env`, es. `dev` o `uat`) viene solo registrato sulla run; il QA Hub che riceve i dati è scelto da `--hub-env` (default `UAT`, file di configurazione `.github/uat.yaml`), quindi le run `dev` e `uat` finiscono sullo stesso hub.
 - La versione del test object associata alla suite non viene letta dal servizio live: `populate_tables.py` la richiede al QA Hub (`GET /api/v1/releases/versions`), che la mantiene aggiornata nella tabella `sp_version_state` della status page. La chiave di ricerca e la coppia ambiente + `product_key`, dove `product_key` e il campo omonimo della suite in [`.github/nrt-suites.json`](.github/nrt-suites.json) (es. `fdrfase3` per `fdr3`) e deve corrispondere alla chiave dell'applicazione censita nella status page. Se la versione non e disponibile (suite senza `product_key`, applicazione non censita, QA Hub non raggiungibile) lo script non usa piu una versione di default: riusa l'ultima suite salvata per quel test object, oppure crea una suite con versione `unknown` se non ne esiste nessuna, e segnala un warning nel log. La suite viene cercata per versione esatta, quindi anche un rollback dell'applicazione genera la propria suite.
 
 ### File di configurazione ambiente per le suite
@@ -1046,6 +1047,12 @@ Indici degli asset AI: [agenti](.github/agents/README.md),
 [skill](.github/skills/README.md), [istruzioni](.github/instructions/README.md)
 e [profili](.github/profiles/README.md), con scope, modalita d'uso ed esempi.
 
+Le [deleghe degli agenti](.github/agents/README.md#deleghe-procedurali) seguono
+descrizioni, guardrail e workflow: verificare identità registrata, scope,
+autorizzazioni correnti ed evidenze a ogni passaggio. Questi vincoli sono
+procedurali, non una garanzia deterministica del runtime; `agents` configura
+le deleghe in Local, non in Copilot.
+
 Per tradurre uno Use Case (UC) in feature, seguire il
 [workflow UC](docs/use-cases/uc-workflow.md): esplicitare il focus funzionale,
 coprire flussi e criteri dello UC con evidenze ammesse. I dubbi di
@@ -1063,8 +1070,8 @@ directory della run.
 - Mantenere gli step atomici e riusabili.
 - Usare `Background` per precondizioni comuni.
 - Conservare i tag esistenti.
-- Aggiungere tag significativi, ad esempio `@runnable`, `@flaky`, `@<suite>`.
-- Scrivere nella lingua gia usata dalla suite.
+- Applicare i tag richiesti e aggiungere altri tag significativi quando utili.
+- Scrivere nella lingua indicata dal profilo Gherkin.
 - Tenere al massimo 12 scenari per feature file; se serve, dividere per area semantica.
 - Usare la terza persona presente negli step.
 
@@ -1072,28 +1079,25 @@ Riferimenti: regole operative di progetto, feature file esistenti.
 
 ### Linee guida per i tag
 
-Affinchè la suite possa essere eseguita e tracciata correttamente all'interno del framework QA, è necessario che l'intestazione del feature file contenga:
+In base alle [linee guida di dipartimento](https://pagopa.atlassian.net/wiki/spaces/QDP/pages/2907832328/Linee+Guida+per+la+Scrittura+di+Feature+File+Gherkin),
+indicare a livello di feature il tipo di suite, per esempio `@integration`, e
+l'identificativo della feature.
 
-- All'inizio del file, sotto le due righe dedicate alla lingua e all'id della pagina Confluence, un tag riportante il tipo di suite, ad esempio `@integration`;
-- Al di sotto del tag del tipo di suite, un tag identificativo per il feature file, ad esempio `@fdr3_001_Aggiungi_pagamenti`.
+Per ogni scenario indicare un tag di esecuzione tra `@runnable`, `@skip` e
+`@broken`, l'identificativo dello scenario e un tag di flusso tra `@positive` e
+`@negative`. `@flaky` è facoltativo e da solo non esclude l'esecuzione:
+contano anche i selettori e gli hook della suite. Sono ammessi altri tag, per
+esempio `@regression`, `@smoke`, `@sanity`, tag di dominio e di tracciabilità.
 
-I singoli scenari necessitano di tag appositi, di seguito:
-  - Uno tra `@runnable`, `@skip` e `@broken`, con il primo utilizzato per indicare gli scenari da eseguire, e gli ultimi due per indicare quelli da non eseguire;
-  - (Opzionale) Il tag `@flaky` per indicare uno scenario flaky (non influisce sulla sua esecuzione, affinchè non venga eseguito utilizzare `@skip` o `@broken`);
-  - Il tag di scenario, ad esempio `@fdr3_001_01`, contenente il nome della suite, il progressivo del feature file e l'indice dello scenario all'interno del feature file;
-  - Uno tra `@positive` e `@negative` per indicare se il flusso testato nello scenario sia positivo o negativo.
-
-Inoltre, è possibile aggiungere tag opzionali, come:
-- `@regression`: utilizzato per indicare un test di non regressione (non influisce sulla sua esecuzione, affinchè non venga eseguito utilizzare `@skip` o `@broken`);
-- `@smoke`: utilizzato per indicare uno smoke test
-
-
-### Non è strettamente necessario che i tag siano in quest'ordine, ma per coerenza e leggibilità, è consigliato che lo siano. ###
-
+L'ordine dei tag è consigliato, non obbligatorio. Per i nuovi tag descrittivi
+preferire il kebab-case minuscolo; gli identificativi mantengono il formato del
+profilo. Non rinominare automaticamente i tag o gli identificativi esistenti.
+Per i dettagli consultare le [istruzioni Gherkin](.github/instructions/gherkin.instructions.md)
+e il [profilo](.github/profiles/gherkin.profile.yaml).
 
 Esempio:
-```
-#language: it
+```gherkin
+# language: it
 @integration
 @fdr3_001_Aggiungi_pagamenti
 Funzionalità: Aggiunta di pagamenti a un flusso di rendicontazione
@@ -1252,7 +1256,7 @@ registrate nel [catalogo NRT](.github/nrt-suites.json). Il loro aggiornamento e 
 `Bump test suite version`:
 
 - Per versionare una suite, assegnare una label di incremento (`major`, `minor` o `patch`) e
-  una sola label corrispondente a un ID del catalogo: attualmente `wisp`, `checkout` o `fdr3`.
+  una sola label corrispondente a un ID del catalogo: attualmente `wisp`, `checkout`, `fdr3` o `gec`.
   Il confronto non distingue maiuscole e minuscole.
 - Usare `skip` per documentazione, configurazioni, tooling/AI o altre modifiche che non devono
   incrementare una versione di suite. **`skip` ha precedenza su tutte le altre label**:

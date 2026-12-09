@@ -610,12 +610,12 @@ def test_second_consecutive_run_does_not_modify_the_file(sync, tmp_path, capsys)
 
 @pytest.mark.skipif(not (REPO_ROOT / "src").is_dir(), reason="src/ is not part of this checkout")
 def test_real_repository_produces_the_expected_manifest_in_memory(sync):
-    """On the real src/ tree all 13 suites and 48 features have valid unique ids, raw addresses and tags."""
+    """On the real src/ tree all 14 suites and 50 features have valid unique ids, raw addresses and tags."""
     discovered = sync.discover_suites(REPO_ROOT)
     registry = sync.load_registry(REPO_ROOT / REGISTRY)
     suites, _changes = sync.reconcile_suites([], discovered, REPO_ROOT, registry)
-    assert len(suites) == 13
-    assert sum(len(suite["features"]) for suite in suites) == 48
+    assert len(suites) == 14
+    assert sum(len(suite["features"]) for suite in suites) == 50
     assert sync.validate_manifest({"version": 1, "suites": suites}) == []
     assert {suite["id"] for suite in suites if suite["nrt"]} == {"checkout", "fdr3", "wisp"}
     assert {suite["id"] for suite in suites if suite["test_type"] == "tas"} == {

@@ -10,7 +10,7 @@ o contraddittorio blocca le modifiche dipendenti, senza valori inventati.
 
 | Profilo | Usato da | Valori principali |
 | --- | --- | --- |
-| [gherkin.profile.yaml](gherkin.profile.yaml) | [Istruzioni Gherkin](../instructions/gherkin.instructions.md), QA-analyst | Lingua italiana; massimo 12 definizioni Scenario/Outline per file; naming, indentazione, tag e tracking. Regex in dialetto Python `re`, con gruppi nominati. |
+| [gherkin.profile.yaml](gherkin.profile.yaml) | [Istruzioni Gherkin](../instructions/gherkin.instructions.md), QA-analyst | Lingua italiana; massimo 12 definizioni Scenario/Outline per file; naming, indentazione e tag. Regex in dialetto Python `re`, con gruppi nominati. |
 | [behave-steps.profile.yaml](behave-steps.profile.yaml) | [Istruzioni Behave](../instructions/behave-steps.instructions.md), QA-engineer | README delle utility da leggere e template `src/<test-type>/<suite>/utility`, risolto con tipo e suite effettivi. |
 
 Le istruzioni governano semantica e compatibilità; i profili ne forniscono i
@@ -21,7 +21,7 @@ Non esistono in questa cartella profili dedicati a Python generico o al runner.
 
 - **Gherkin:** `FEAT_001_FdR3_Aggiungi_pagamenti.feature` usa il token suite
   `FdR3`; i tag corrispondenti possono essere `@fdr3_001_Aggiungi_pagamenti`
-  e `@fdr3_001_01`. Sono esempi di forma: allocare ID/tracking reali e preservare
+  e `@fdr3_001_01`. Sono esempi di forma: allocare ID reali e preservare
   quelli esistenti. Un Outline conta come una definizione, non come le sue righe.
 - **Behave:** con tipo `api` e suite `cart`, il template risolve
   `src/api/cart/utility`. Prima di aggiungere un helper leggere i README

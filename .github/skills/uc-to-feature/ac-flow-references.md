@@ -71,7 +71,7 @@ existing many-to-one grouping.
 
 UC postconditions must be verified in every positive FP/AF scenario,
 independently of a similar check required by an EF's AC. Positive coverage
-does not depend on the optional positive tag. Verify an EF's AC in its
+does not depend on tag assignment. Verify an EF's AC in its
 indicated scope; do not use it to restrict positive postconditions or extend
 the same check to unrelated EF scenarios.
 
