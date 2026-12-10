@@ -1,0 +1,191 @@
+<testsuite name="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" tests="12" errors="0" failures="0" skipped="0" time="11.544988" timestamp="2026-12-10T08:01:48.648110" hostname="runnervm5g69j"><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione del flusso iniziale utilizzato per i test di revisione" status="passed" time="0.154805"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_01
+  Scenario: Creazione del flusso iniziale utilizzato per i test di revisione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato un nome di flusso di rendicontazione univoco chiamato flow_name ... passed in 0.000s
+    E una data di flusso di rendicontazione univoco chiamato flow_date ... passed in 0.000s
+    E che il PSP deve inviare 3 pagamenti al flusso ... passed in 0.000s
+    E che la somma totale dei pagamenti da inviare è 300 ... passed in 0.000s
+    E un payload di creazione FdR create_1_payload ... passed in 0.000s
+    Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_1_payload" ... passed in 0.154s
+    Allora il PSP riceve il codice di stato HTTP 201 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Aggiunta di 3 pagamenti alla revisione iniziale" status="passed" time="0.299172"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_02
+  Scenario: Aggiunta di 3 pagamenti alla revisione iniziale
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che il PSP deve inviare 3 pagamenti al flusso ... passed in 0.000s
+    E che la somma totale dei pagamenti da inviare è 300 ... passed in 0.000s
+    E che lo scenario "Creazione del flusso iniziale utilizzato per i test di revisione" è stato eseguito con successo ... passed in 0.150s
+    Quando il PSP aggiunge 3 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload ... passed in 0.000s
+    Quando il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload" ... passed in 0.149s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Pubblicazione della prima revisione" status="passed" time="0.456808"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_03
+  Scenario: Pubblicazione della prima revisione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Aggiunta di 3 pagamenti alla revisione iniziale" è stato eseguito con successo ... passed in 0.304s
+    Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None" ... passed in 0.153s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Verifica revisione dopo prima pubblicazione" status="passed" time="0.599815"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_04
+  Scenario: Verifica revisione dopo prima pubblicazione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione della prima revisione" è stato eseguito con successo ... passed in 0.459s
+    Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None" ... passed in 0.140s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+    E la risposta contiene revision = 1 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione di una nuova versione (revisione 2) dello stesso FdR" status="passed" time="0.149557"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_05
+  Scenario: Creazione di una nuova versione (revisione 2) dello stesso FdR
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato una data di flusso di rendicontazione univoco chiamato flow_date ... passed in 0.000s
+    E un payload di creazione FdR create_2_payload ... passed in 0.000s
+    Quando il PSP invia la richiesta di "Creazione di una nuova struttura di flusso" con il payload "create_2_payload" ... passed in 0.149s
+    Allora il PSP riceve il codice di stato HTTP 201 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione della revisione 2 confermata" status="passed" time="0.910307"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_06
+  Scenario: Creazione della revisione 2 confermata
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Verifica revisione dopo prima pubblicazione" è stato eseguito con successo ... passed in 0.615s
+    E che il PSP deve inviare 2 pagamenti al flusso ... passed in 0.000s
+    E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo ... passed in 0.154s
+    Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None" ... passed in 0.141s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+    E la risposta contiene revision = 2 ... passed in 0.000s
+    E lo stato del flusso è "CREATED" ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Aggiunta di 2 pagamenti alla revisione 2" status="passed" time="1.041391"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_07
+  Scenario: Aggiunta di 2 pagamenti alla revisione 2
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Creazione della revisione 2 confermata" è stato eseguito con successo ... passed in 0.886s
+    Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload ... passed in 0.000s
+    E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload" ... passed in 0.155s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Pubblicazione della revisione 2" status="passed" time="1.194695"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_08
+  Scenario: Pubblicazione della revisione 2
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Aggiunta di 2 pagamenti alla revisione 2" è stato eseguito con successo ... passed in 1.042s
+    Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None" ... passed in 0.153s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Verifica revisione dopo seconda pubblicazione" status="passed" time="1.351076"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_09
+  Scenario: Verifica revisione dopo seconda pubblicazione
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Pubblicazione della revisione 2" è stato eseguito con successo ... passed in 1.209s
+    Quando il PSP invia la richiesta di "Recupero FdR pubblicato" con il payload "None" ... passed in 0.142s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+    E la risposta contiene revision = 2 ... passed in 0.000s
+    E la risposta contiene totPayments = 2 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Creazione della revisione 3" status="passed" time="1.661557"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_10
+  Scenario: Creazione della revisione 3
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato una data di flusso di rendicontazione univoco chiamato flow_date ... passed in 0.000s
+    E che lo scenario "Verifica revisione dopo seconda pubblicazione" è stato eseguito con successo ... passed in 1.336s
+    E che il PSP deve inviare 1 pagamento al flusso ... passed in 0.000s
+    E che lo scenario "Creazione di una nuova versione (revisione 2) dello stesso FdR" è stato eseguito con successo ... passed in 0.184s
+    Quando il PSP invia la richiesta di "Recupero FdR creato" con il payload "None" ... passed in 0.141s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+    E la risposta contiene revision = 3 ... passed in 0.000s
+    E lo stato del flusso è "CREATED" ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Aggiunta di 2 pagamenti invece di 1 nella revisione 3" status="passed" time="1.777505"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @positive @FDR3_002_11
+  Scenario: Aggiunta di 2 pagamenti invece di 1 nella revisione 3
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Creazione della revisione 3" è stato eseguito con successo ... passed in 1.626s
+    Quando il PSP aggiunge 2 pagamenti la cui somma è 300 al flusso di rendicontazione flow_name come payments_payload ... passed in 0.000s
+    E il PSP invia la richiesta di "Aggiunta pagamenti" con il payload "payments_payload" ... passed in 0.151s
+    Allora il PSP riceve il codice di stato HTTP 200 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="feature.FEAT_002_FdR3_Revisione_flusso_di_rendicontazione.Workflow di creazione e gestione delle revisioni di un flusso di rendicontazione" name="Tentativo di pubblicazione della revisione 3 non valido" status="passed" time="1.9483"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @negative @FDR3_002_12
+  Scenario: Tentativo di pubblicazione della revisione 3 non valido
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Aggiunta di 2 pagamenti invece di 1 nella revisione 3" è stato eseguito con successo ... passed in 1.797s
+    Quando il PSP invia la richiesta di "Pubblicazione" con il payload "None" ... passed in 0.151s
+    Allora il PSP riceve il codice di stato HTTP 400 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
