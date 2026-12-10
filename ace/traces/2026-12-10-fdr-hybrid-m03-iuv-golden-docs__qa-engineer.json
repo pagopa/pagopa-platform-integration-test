@@ -1,0 +1,32 @@
+{
+  "task_id": "2026-12-10-fdr-hybrid-m03-iuv-golden-docs",
+  "agent": "qa-engineer",
+  "started_at": "2026-12-10T08:10:00Z",
+  "ended_at": "2026-12-10T08:30:00Z",
+  "request_summary": "Aggiungere test con valori fissi per iuv/iur in test_flow_rules.py e documentare la riproducibilità in flow_rules.py, senza modificare formula né firme.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Delegato al Python-utility-engineer registrato le modifiche a flow_rules.py (docstring) e test_flow_rules.py (golden vectors), come unico writer.",
+      "tool": "Agent"
+    },
+    {
+      "description": "Riletti i file con ricerca testuale per confermare letterali, firme e formula invariati.",
+      "tool": "Grep"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "pagopa-platform-integration-test-auto",
+    "detail": "Stato dichiarato implemented-not-run: nessun test o comando eseguito."
+  },
+  "notes": "Nessun bullet ACE attivo. Segnalato che la docstring descrive un comportamento di guardia da implementare in M04/M05.",
+  "friction": [
+    {
+      "description": "Impossibile calcolare gli hash per verificare i letterali forniti: la correttezza dipende dal calcolo dell'orchestratore.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-10T08:39:57.702Z"
+}

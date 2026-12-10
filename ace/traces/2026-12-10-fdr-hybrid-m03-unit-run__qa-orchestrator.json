@@ -1,0 +1,36 @@
+{
+  "task_id": "2026-12-10-fdr-hybrid-m03-unit-run",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-10T09:20:00Z",
+  "ended_at": "2026-12-10T09:40:00Z",
+  "request_summary": "Chiudere la verifica unitaria di M03 (F03+F04): verificare PowerShell, delegare a qa-runner il piano gia approvato, aggiornare checkpoint e spunte, assessment README e ciclo ACE.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letto il piano locale (sezioni 14 e 15.4) e verificato PowerShell con $PSVersionTable.PSVersion (7.7.1).",
+      "tool": "Read, Grep, PowerShell"
+    },
+    {
+      "description": "Delegato a qa-runner il piano esatto approvato il 10/12/2026 senza modifiche, con fix bonus esclusi per golden e formula.",
+      "tool": "Agent"
+    },
+    {
+      "description": "Aggiornati spunte M03/F03/F04, scheda di checkpoint e README della suite con l'esito reale (110 passed).",
+      "tool": "Edit"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "Run unitaria fdrhybrid-m03-unit-20261210T092921Z: attempt 0 failed (1 test, valore atteso errato nel test), fix-01 passed con 110 passed. Esito riportato dal runner, artefatti junit e log presenti nei percorsi indicati."
+  },
+  "notes": "Nessun commit, push o PR. .gitignore non toccato. I test restano locali perche ignorati da /tests/unit/*.",
+  "friction": [
+    {
+      "description": "Il primo fallimento era un refuso nel valore atteso scritto a mano nel test (1000244.56 invece di 1001244.56), non un difetto del dataset.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-10T09:30:57.240Z"
+}

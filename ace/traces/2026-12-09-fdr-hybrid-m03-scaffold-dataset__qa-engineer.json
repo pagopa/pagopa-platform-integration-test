@@ -1,0 +1,40 @@
+{
+  "task_id": "2026-12-09-fdr-hybrid-m03-scaffold-dataset",
+  "agent": "qa-engineer",
+  "started_at": "2026-12-09T09:05:00Z",
+  "ended_at": "2026-12-09T09:25:00Z",
+  "request_summary": "Implementare F03 (scaffold minimo) e F04 (flow_rules.py, dataset e regole deterministiche, test unitari) per la suite fdr-hybrid, senza eseguire test.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letti persona, workflow, istruzioni python e behave, le sezioni del piano e la feature; verificate le convenzioni di tests/unit e del precedente auth-service.",
+      "tool": "Read, Grep, Glob"
+    },
+    {
+      "description": "Delegato al Python-utility-engineer registrato la scrittura di flow_rules.py, conftest.py e test_flow_rules.py, con un solo writer per file.",
+      "tool": "Agent"
+    },
+    {
+      "description": "Riletti flow_rules.py e conftest.py e il parsing Behave del test; restituiti API, copertura e verifica proposta per il runner.",
+      "tool": "Read"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "pagopa-platform-integration-test-auto",
+    "detail": "Stato dichiarato implemented-not-run: file creati, nessun test o import eseguito."
+  },
+  "notes": "Nessun bullet ACE attivo. Ritorno riportato dall'orchestratore: il sub-agente non ha trovato il file agente del Python-utility-engineer dal link relativo del wrapper.",
+  "friction": [
+    {
+      "description": "Derivazione di iuv sotto-specificata nel piano; scelta propria da confermare.",
+      "recovered": false
+    },
+    {
+      "description": "Link relativo del wrapper al file agente del Python-utility-engineer non risolto.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-09T16:02:10.330Z"
+}

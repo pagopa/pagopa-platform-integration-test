@@ -1,0 +1,44 @@
+{
+  "task_id": "2026-12-09-fdr-hybrid-m03-scaffold-dataset",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-09T09:00:00Z",
+  "ended_at": "2026-12-09T09:30:00Z",
+  "request_summary": "Eseguire la milestone M03 (F03 scaffold minimo e F04 dataset deterministico) del piano PQ-905 FEAT_001, delegando a QA-engineer.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letti piano (sezioni di M03), persona, workflow di routing e operations, istruzioni ACE; verificati branch, HEAD e stato Git, prerequisiti di M03 (F00 e Esempi correnti di FEAT_001).",
+      "tool": "Read, Grep, Bash (git status)"
+    },
+    {
+      "description": "Delegato a QA-engineer registrato F03+F04 con scope, ownership, approvazioni (nessuna esecuzione, nessuna pubblicazione) e stop a implemented-not-run; il sub-agente ha annidato il Python-utility-engineer.",
+      "tool": "Agent"
+    },
+    {
+      "description": "Riletto per intero flow_rules.py, controllato git status e git check-ignore: flow_rules.py non è ignorato, mentre tests/unit/e2e_fdr_hybrid è ignorato da .gitignore riga 182.",
+      "tool": "Read, Bash"
+    },
+    {
+      "description": "Aggiunto checkpoint M03 al piano con API effettive, decisioni aperte (gitignore, derivazione iuv) e assessment README senza aggiornamenti; M03 lasciata non spuntata.",
+      "tool": "Edit"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "Consegna implementata e riletta staticamente (flow_rules.py), test scritti ma non eseguiti e non riletti per intero dall'orchestratore. Restano decisioni utente su .gitignore e sulla derivazione dello iuv."
+  },
+  "notes": "Nessun test eseguito; nessun commit, push o PR. Il Python-utility-engineer non è un partecipante ACE configurato e non ha trace.",
+  "friction": [
+    {
+      "description": "Il .gitignore esclude tests/unit/* salvo eccezioni esplicite: i test della nuova suite non sono versionabili senza modifica non autorizzata.",
+      "recovered": false
+    },
+    {
+      "description": "Il piano non specificava la derivazione di iuv a partire da SHA-256: scelta dell'engineer da confermare.",
+      "recovered": false
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-09T16:02:10.330Z"
+}

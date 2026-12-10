@@ -1,0 +1,36 @@
+{
+  "task_id": "2026-12-10-fdr-hybrid-m03-iuv-golden-docs",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-10T08:00:00Z",
+  "ended_at": "2026-12-10T08:40:00Z",
+  "request_summary": "Seguito di M03: spiegare le decisioni aperte (gitignore, derivazione iuv), aggiungere test con valori fissi per iuv/iur e documentare la riproducibilità nel .py e nel README della suite.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Verificato come fdr3 tratta lo IUV (15 cifre casuali, nessuna verifica successiva) e spiegato all'utente la riproducibilità della derivazione.",
+      "tool": "Grep, Read"
+    },
+    {
+      "description": "Calcolati con hashlib indipendente dal modulo due valori fissi (iuv, iur) e delegati a QA-engineer come letterali per i test; verificato per grep che i letterali nel test coincidano.",
+      "tool": "Bash, Agent, Grep"
+    },
+    {
+      "description": "Scritto il README della suite src/e2e/fdr-hybrid/README.md con stato reale, regole del dataset e perché iuv/iur sono riproducibili; .gitignore lasciato invariato (interpretazione di «va bene ignorare»).",
+      "tool": "Write"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "Test e docstring implementati e controllati staticamente (letterali e posizione delle docstring); nessun test eseguito. Interpretazione di una risposta ambigua dell'utente sul gitignore da confermare."
+  },
+  "notes": "Nessun test eseguito; nessun commit, push o PR. I valori fissi sono stati calcolati con un one-liner Python eseguito dall'orchestratore, non con il modulo testato.",
+  "friction": [
+    {
+      "description": "Risposta dell'utente «va bene ignorare» ambigua tra lasciare il gitignore invariato e ignorare la questione; scelta l'interpretazione conservativa.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-10T08:39:57.702Z"
+}
