@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Analysis · TAS - CHECKOUT E2E · 2026-12-10_14:56:08</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { background-color: #f5f8fa; padding: 2rem; }
+    .hero {
+      background-color: #6f42c1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+    .content-card {
+      background: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .content-card h2 { margin-top: 1.5rem; color: #6f42c1; }
+    .content-card h3 { color: #495057; }
+    .content-card pre {
+      background: #f1f3f5;
+      padding: 0.75rem;
+      border-radius: 0.35rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .hero code {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .content-card code {
+      color: #ff61b0;
+      background: #fff0f7;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    footer code {
+      color: #6f42c1;
+      background: #f3ebff;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    .btn-secondary { background-color: #6c757d; border: none; }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="display-6">🤖 AI Analysis · TAS - CHECKOUT E2E</h1>
+  <p class="lead mb-1">Run: <code>2026-12-10_14:56:08</code></p>
+  
+</header>
+
+<div class="container">
+  <div class="content-card">
+    <div id="analysis-content">
+      <div class="text-center text-muted">Rendering in corso...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Powered by GitHub Models · Model: <code>gemini-3.6-flash</code></p>
+</footer>
+
+<script>
+  const markdown = "# 1. Un pagamento con configurazione carta \"Poste\" viene completato con successo -- @1.1\n- **status**: failed\n- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta \"Poste\" viene completato con successo`\n- **message**: AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Il pagamento non \u00e8 andato a buon fine\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 309, in step_check_payment_success\n    assert \"Hai pagato\" in message_text, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n```\n### Root cause\nThe payment authorization for Poste card configuration failed during processing, returning an error UI state instead of a successful confirmation.\n\n### Category\napplication bug\n\n### Recommended action\nInvestigate gateway integration logs for Poste cards to verify why authorization is failing or returning an unsuccessful status in the dev environment.\n\n---\n\n# 2. Flusso lista PSP - indietro da /inserisci-carta (flusso carta con enablePspPage=true)\n- **status**: broken\n- **fullName**: `Navigazione Lineare per il flusso di Pagamento: Flusso lista PSP - indietro da /inserisci-carta (flusso carta con enablePspPage=true)`\n- **message**: RuntimeError: Timeout on locator \u0027button:has-text(\u0027Indietro\u0027)\u0027 after 5000 ms (url: https://dev.checkout.pagopa.it/)\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"src/e2e/checkout/steps/back_navigation.py\", line 88, in step_click_button\n    locate_and_click(page, BUTTON_SELECTORS[button_text])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/helper.py\", line 129, in locate_and_click\n    raise RuntimeError(\n        f\"Timeout on locator \u0027{locator}\u0027 after {timeout} ms (url: {current_url})\"\n    ) from exc\n```\n### Root cause\nThe test attempted to click the \u0027Indietro\u0027 button before the view navigated or rendered properly, staying at the root URL `https://dev.checkout.pagopa.it/`.\n\n### Category\nflaky\n\n### Recommended action\nAdd an explicit wait for the target page navigation (`/inserisci-carta`) prior to attempting interaction with the back button.\n\n---\n\n# 3. Un pagamento con configurazione carta \"Wordline\" viene completato con successo -- @1.2\n- **status**: failed\n- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta \"Wordline\" viene completato con successo`\n- **message**: AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Il pagamento non \u00e8 andato a buon fine\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 309, in step_check_payment_success\n    assert \"Hai pagato\" in message_text, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n```\n### Root cause\nPayment authorization failed for the Wordline card configuration, resulting in a failure message UI displayed to the user.\n\n### Category\napplication bug\n\n### Recommended action\nCheck NPG backend integration and Worldline simulator/gateway endpoints to identify the cause of transaction authorization failure.\n\n---\n\n# 4. Flusso lista PSP - indietro da /scegli-metodo (wallet salvato con enablePspPage=true)\n- **status**: broken\n- **fullName**: `Navigazione Lineare per il flusso di Pagamento: Flusso lista PSP - indietro da /scegli-metodo (wallet salvato con enablePspPage=true)`\n- **message**: RuntimeError: Timeout on locator \u0027button:has-text(\u0027Indietro\u0027)\u0027 after 5000 ms (url: https://dev.checkout.pagopa.it/)\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"src/e2e/checkout/steps/back_navigation.py\", line 88, in step_click_button\n    locate_and_click(page, BUTTON_SELECTORS[button_text])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/helper.py\", line 129, in locate_and_click\n    raise RuntimeError(\n        f\"Timeout on locator \u0027{locator}\u0027 after {timeout} ms (url: {current_url})\"\n    ) from exc\n```\n### Root cause\nThe test timed out looking for the \u0027Indietro\u0027 button because the application remained at `https://dev.checkout.pagopa.it/` instead of reaching `/scegli-metodo`.\n\n### Category\nflaky\n\n### Recommended action\nEnsure the step step-definition waits for state/URL transition to complete before looking for navigation buttons.\n\n---\n\n# 5. Viene mostrato l\u0027errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell\u0027intervallo 302400000000000000-302409999999999999 -- @1.1\n- **status**: failed\n- **fullName**: `Attivazione pagamento: Viene mostrato l\u0027errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell\u0027intervallo 302400000000000000-302409999999999999`\n- **message**: AssertionError: Expected modal header to contain \u0027Non riusciamo a trovare l\u2019avviso\u0027, but got: \u0027L\u2019Ente Creditore sta avendo problemi nella risposta\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 245, in step_error_modal_header\n    assert expected_header in header_text, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n```\n### Root cause\nThe backend returned a generic Creditor Institution error response (or timeout) instead of mapping `PAA_PAGAMENTO_SCONOSCIUTO` to the specific notice error modal.\n\n### Category\napplication bug\n\n### Recommended action\nVerify mock/stub response mapping for `PAA_PAGAMENTO_SCONOSCIUTO` in the DEV environment to ensure the correct fault code response is returned to Checkout.\n\n---\n\n# 6. Un pagamento con configurazione carta \"Poste\" viene completato con successo -- @1.1\n- **status**: failed\n- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta \"Poste\" viene completato con successo`\n- **message**: AssertionError: Expected \u0027Hai pagato\u0027 in result message, but got: \u0027Il pagamento non \u00e8 andato a buon fine\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py\", line 309, in step_check_payment_success\n    assert \"Hai pagato\" in message_text, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n```\n### Root cause\nUnauthenticated payment flow using Poste card configuration failed during execution, producing an unsuccessful payment error page.\n\n### Category\napplication bug\n\n### Recommended action\nInvestigate NPG payment completion services for Poste card processing failures across both authenticated and unauthenticated scenarios.\n\n---\n\n## Common patterns\n- **NPG Card Payment Processing Failures**: Tests #1, #3, and #6 fail with identical assertions where the UI reports `Il pagamento non \u00e8 andato a buon fine` instead of `Hai pagato`. This points to a potential issue with the underlying payment integration (NPG/gateway/simulators) in the DEV environment.\n- **UI Navigation Timeout / Timing Issues**: Tests #2 and #4 time out searching for `button:has-text(\u0027Indietro\u0027)` while remaining stuck on the base URL (`https://dev.checkout.pagopa.it/`), indicating race conditions or missing wait steps prior to UI navigation interactions.";
+  const target = document.getElementById('analysis-content');
+  if (markdown && markdown.trim().length > 0) {
+    target.innerHTML = marked.parse(markdown);
+  } else {
+    target.innerHTML = '<div class="alert alert-warning">Nessuna analisi disponibile per questa run.</div>';
+  }
+</script>
+
+</body>
+</html>
