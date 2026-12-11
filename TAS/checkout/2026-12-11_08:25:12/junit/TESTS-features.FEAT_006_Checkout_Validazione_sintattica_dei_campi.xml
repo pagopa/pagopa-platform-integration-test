@@ -1,0 +1,236 @@
+<testsuite name="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" tests="14" errors="0" failures="0" skipped="0" time="21.258241" timestamp="2026-12-11T08:31:09.725148" hostname="runnervm5g69j"><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento codice avviso errato -- @1.1 " status="passed" time="1.113508"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_01
+  Schema dello scenario: Inserimento dati - errori -  Inserimento codice avviso errato -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.241s
+    E La lingua è impostata su "it" ... passed in 0.406s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.088s
+    Quando L’utente Inserisce il codice avviso 12345678901234567890 all’interno della pagina ... passed in 0.300s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.063s
+    Allora Il campo "Codice Avviso" viene segnalato in rosso ... passed in 0.012s
+    E Viene mostrato il messaggio "Inserisci 18 cifre" sotto il campo "Codice Avviso" ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento codice avviso errato -- @1.2 " status="passed" time="0.988052"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_01
+  Schema dello scenario: Inserimento dati - errori -  Inserimento codice avviso errato -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.225s
+    E La lingua è impostata su "it" ... passed in 0.407s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.082s
+    Quando L’utente Inserisce il codice avviso 12345678 all’interno della pagina ... passed in 0.198s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.064s
+    Allora Il campo "Codice Avviso" viene segnalato in rosso ... passed in 0.009s
+    E Viene mostrato il messaggio "Inserisci 18 cifre" sotto il campo "Codice Avviso" ... passed in 0.003s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento codice avviso errato -- @1.3 " status="passed" time="1.063679"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_01
+  Schema dello scenario: Inserimento dati - errori -  Inserimento codice avviso errato -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.230s
+    E La lingua è impostata su "it" ... passed in 0.408s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.083s
+    Quando L’utente Inserisce il codice avviso aaabbbcccdddeeefff all’interno della pagina ... passed in 0.273s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.054s
+    Allora Il campo "Codice Avviso" viene segnalato in rosso ... passed in 0.012s
+    E Viene mostrato il messaggio "Inserisci 18 cifre" sotto il campo "Codice Avviso" ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento CF ente errato -- @1.1 " status="passed" time="1.021397"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_02
+  Schema dello scenario: Inserimento dati - errori -  Inserimento CF ente errato -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.231s
+    E La lingua è impostata su "it" ... passed in 0.405s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.089s
+    Quando L’utente Inserisce il CF ente 1234567890 all’interno della pagina ... passed in 0.216s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.065s
+    Allora Il campo "Codice Fiscale Ente Creditore" viene segnalato in rosso ... passed in 0.012s
+    E Viene mostrato il messaggio "Inserisci 11 cifre" sotto il campo "Codice Fiscale Ente Creditore" ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento CF ente errato -- @1.2 " status="passed" time="1.035821"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_02
+  Schema dello scenario: Inserimento dati - errori -  Inserimento CF ente errato -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.247s
+    E La lingua è impostata su "it" ... passed in 0.405s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.069s
+    Quando L’utente Inserisce il CF ente 123456789012345 all’interno della pagina ... passed in 0.237s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.061s
+    Allora Il campo "Codice Fiscale Ente Creditore" viene segnalato in rosso ... passed in 0.014s
+    E Viene mostrato il messaggio "Inserisci 11 cifre" sotto il campo "Codice Fiscale Ente Creditore" ... passed in 0.003s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento CF ente errato -- @1.3 " status="passed" time="1.042853"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_02
+  Schema dello scenario: Inserimento dati - errori -  Inserimento CF ente errato -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.253s
+    E La lingua è impostata su "it" ... passed in 0.405s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.092s
+    Quando L’utente Inserisce il CF ente aaabbbcccdd all’interno della pagina ... passed in 0.211s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.066s
+    Allora Il campo "Codice Fiscale Ente Creditore" viene segnalato in rosso ... passed in 0.012s
+    E Viene mostrato il messaggio "Inserisci 11 cifre" sotto il campo "Codice Fiscale Ente Creditore" ... passed in 0.003s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento indirizzo email non valido -- @1.1 " status="passed" time="2.779843"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_03
+  Schema dello scenario: Inserimento dati - errori -  Inserimento indirizzo email non valido -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.224s
+    E La lingua è impostata su "it" ... passed in 1.343s
+    Dato L’utente si trova sulla pagina "/inserisci-email" ... passed in 0.959s
+    Quando L’utente Inserisce l’indirizzo email aaaaaaaaaa in uno dei due campi email presenti nella pagina ... passed in 0.180s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.062s
+    Allora Il campo "Indirizzo email" viene segnalato in rosso ... passed in 0.010s
+    E Viene mostrato il messaggio "Inserisci un indirizzo email valido" sotto il campo "Indirizzo email" ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento indirizzo email non valido -- @1.2 " status="passed" time="2.473314"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_03
+  Schema dello scenario: Inserimento dati - errori -  Inserimento indirizzo email non valido -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.216s
+    E La lingua è impostata su "it" ... passed in 0.392s
+    Dato L’utente si trova sulla pagina "/inserisci-email" ... passed in 1.613s
+    Quando L’utente Inserisce l’indirizzo email aaaaaaaaaa@ in uno dei due campi email presenti nella pagina ... passed in 0.190s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.048s
+    Allora Il campo "Indirizzo email" viene segnalato in rosso ... passed in 0.011s
+    E Viene mostrato il messaggio "Inserisci un indirizzo email valido" sotto il campo "Indirizzo email" ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Inserimento indirizzo email non valido -- @1.3 " status="passed" time="1.910349"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_03
+  Schema dello scenario: Inserimento dati - errori -  Inserimento indirizzo email non valido -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.207s
+    E La lingua è impostata su "it" ... passed in 0.390s
+    Dato L’utente si trova sulla pagina "/inserisci-email" ... passed in 1.061s
+    Quando L’utente Inserisce l’indirizzo email mail@gmail in uno dei due campi email presenti nella pagina ... passed in 0.181s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.060s
+    Allora Il campo "Indirizzo email" viene segnalato in rosso ... passed in 0.010s
+    E Viene mostrato il messaggio "Inserisci un indirizzo email valido" sotto il campo "Indirizzo email" ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori - indirizzo email diverso da ripeti" status="passed" time="2.156283"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_04
+  Scenario: Inserimento dati - errori - indirizzo email diverso da ripeti
+    Dato La pagina di checkout è aperta ... passed in 0.213s
+    E La lingua è impostata su "it" ... passed in 0.398s
+    Dato L’utente si trova sulla pagina "/inserisci-email" ... passed in 0.958s
+    Quando L’utente inserisce un indirizzo email valido nel campo "Indirizzo Email" ... passed in 0.238s
+    E L’utente inserisce un indirizzo email valido ma diverso dal precedente nel campo "Ripeti di nuovo" ... passed in 0.282s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.056s
+    Allora Il campo "Ripeti di nuovo" viene segnalato in rosso ... passed in 0.009s
+    E Viene mostrato il messaggio "Gli indirizzi email non coincidono" sotto il campo "Ripeti di nuovo" ... passed in 0.002s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.1 " status="passed" time="0.93678"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_05
+  Schema dello scenario: Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.215s
+    E La lingua è impostata su "it" ... passed in 0.394s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.077s
+    Quando L’utente lascia vuoto il solo campo "Codice Avviso" ... passed in 0.198s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.050s
+    Allora Viene mostrato il messaggio "Campo obbligatorio" sotto il campo "Codice Avviso" ... passed in 0.003s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.2 " status="passed" time="0.92895"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_05
+  Schema dello scenario: Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.218s
+    E La lingua è impostata su "it" ... passed in 0.389s
+    Dato L’utente si trova sulla pagina "/inserisci-dati-avviso" ... passed in 0.071s
+    Quando L’utente lascia vuoto il solo campo "Codice Fiscale Ente Creditore" ... passed in 0.198s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.050s
+    Allora Viene mostrato il messaggio "Campo obbligatorio" sotto il campo "Codice Fiscale Ente Creditore" ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.3 " status="passed" time="1.899451"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_05
+  Schema dello scenario: Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.211s
+    E La lingua è impostata su "it" ... passed in 0.398s
+    Dato L’utente si trova sulla pagina "/inserisci-email" ... passed in 0.950s
+    Quando L’utente lascia vuoto il solo campo "Indirizzo email" ... passed in 0.286s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.052s
+    Allora Viene mostrato il messaggio "Campo obbligatorio" sotto il campo "Indirizzo email" ... passed in 0.003s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_006_Checkout_Validazione_sintattica_dei_campi.Validazione sintattica dei campi" name="Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.4 " status="passed" time="1.90796"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @checkout @e2e @runnable @ui @positivo @CHECKOUT_006_05
+  Schema dello scenario: Inserimento dati - errori -  Click sul tasto continua con campo non compilato -- @1.4 
+    Dato La pagina di checkout è aperta ... passed in 0.226s
+    E La lingua è impostata su "it" ... passed in 0.386s
+    Dato L’utente si trova sulla pagina "/inserisci-email" ... passed in 1.007s
+    Quando L’utente lascia vuoto il solo campo "Ripeti di nuovo" ... passed in 0.233s
+    E L’utente clicca sul tasto "Continua" ... passed in 0.052s
+    Allora Viene mostrato il messaggio "Campo obbligatorio" sotto il campo "Ripeti di nuovo" ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
