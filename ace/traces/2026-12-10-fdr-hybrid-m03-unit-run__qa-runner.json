@@ -1,0 +1,32 @@
+{
+  "task_id": "2026-12-10-fdr-hybrid-m03-unit-run",
+  "agent": "qa-runner",
+  "started_at": "2026-12-10T09:29:00Z",
+  "ended_at": "2026-12-10T09:36:00Z",
+  "request_summary": "Eseguire il piano approvato per i test unitari di M03 (pytest su tests/unit/e2e_fdr_hybrid) con politica di fallimento a fix bonus.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Verificato PowerShell ed eseguito pytest con timeout 120 s: initial-00 con exit 1 (109 passed, 1 failed).",
+      "tool": "PowerShell"
+    },
+    {
+      "description": "Diagnosticato il fallimento in test_exact_decimal_sums come refuso nel valore atteso e delegato il fix bonus 1/5 a QA-engineer (righe 281, 289, 300 del test); rieseguito: fix-01 exit 0, 110 passed.",
+      "tool": "Agent, PowerShell"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "Esito passed dopo un fix bonus; artefatti junit e log in reports/junit/e2e-fdr-hybrid-unit e reports/run-logs con run-id fdrhybrid-m03-unit-20261210T092921Z."
+  },
+  "notes": "Nessuna rete, nessun segreto, golden vector e flow_rules.py non toccati. Budget fix residuo 4.",
+  "friction": [
+    {
+      "description": "Valore atteso errato scritto a mano nel test unitario ha causato l'attempt 0.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-10T09:30:57.240Z"
+}
