@@ -1,0 +1,44 @@
+{
+  "task_id": "2026-12-11-fdr-hybrid-m04-unit-run",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-11T12:20:00Z",
+  "ended_at": "2026-12-11T12:50:00Z",
+  "request_summary": "Preparare e far eseguire, dopo approvazione, il piano dei test unitari della suite fdr-hybrid per M04.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letto il workflow del runner e delegata a qa-runner la sola preparazione del piano, senza esecuzione ne' preflight eseguibili.",
+      "tool": "Read, Agent"
+    },
+    {
+      "description": "Presentati all'utente piano, politica di fallimento e budget con il tool di domanda; inoltrate al runner le risposte testuali.",
+      "tool": "AskUserQuestion, SendMessage"
+    },
+    {
+      "description": "Verificato il risultato rileggendo junit.xml (279 test, 0 failures/errors/skipped, conteggi per file 110/94/75), coda del log e err.log vuoto, e ricalcolando gli hash dei due moduli M04.",
+      "tool": "PowerShell"
+    },
+    {
+      "description": "Aggiornati README di suite, spunta M04 e scheda di checkpoint nel piano locale.",
+      "tool": "Edit"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "Run passed al primo tentativo; M04 consegnata e verificata a livello unitario. Probe live non eseguita."
+  },
+  "notes": "Il runner non ha usato il proprio tool di domanda: le approvazioni sono passate dall'orchestratore con citazione testuale.",
+  "friction": [
+    {
+      "description": "Ambiguita' sul budget dei fix tra checkpoint M04 e par. 13.3 del piano: serve una decisione dell'utente.",
+      "recovered": true
+    },
+    {
+      "description": "Il README di suite riportava un comando di test diverso da quello approvato; allineato dopo la run.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-11T12:42:48.018Z"
+}
