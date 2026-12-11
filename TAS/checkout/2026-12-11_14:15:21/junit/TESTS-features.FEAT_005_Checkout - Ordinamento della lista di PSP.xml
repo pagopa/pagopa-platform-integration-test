@@ -1,0 +1,151 @@
+<testsuite name="features.FEAT_005_Checkout - Ordinamento della lista di PSP.Ordinamento della lista di PSP" tests="6" errors="0" failures="0" skipped="0" time="29.402649" timestamp="2026-12-11T14:20:09.672894" hostname="runnervm5g69j"><testcase classname="features.FEAT_005_Checkout - Ordinamento della lista di PSP.Ordinamento della lista di PSP" name="La lista PSP è ordinata per commissione in ordine crescente nella pagina di riepilogo" status="passed" time="5.103201"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_005_01
+  Scenario: La lista PSP è ordinata per commissione in ordine crescente nella pagina di riepilogo
+    Dato La pagina di checkout è aperta ... passed in 0.414s
+    E La lingua è impostata su "it" ... passed in 0.363s
+    E L'utente inserisce un codice avviso valido con prefisso "30202" ... passed in 0.000s
+    E L'utente inserisce un codice fiscale valido del pagatore ... passed in 0.000s
+    Quando L'utente inserisce le informazioni dell'avviso ... passed in 0.443s
+    E L'utente clicca il pulsante verifica ... passed in 0.058s
+    E L'utente clicca il pulsante paga nella pagina di riepilogo ... passed in 0.818s
+    E L'utente inserisce e conferma l'email ... passed in 0.592s
+    E L'utente seleziona il metodo di pagamento "PPAL" ... passed in 0.330s
+    E L'utente seleziona il PSP con id radio "BCITITMM" ... passed in 1.313s
+    E L'utente clicca il pulsante continua della lista PSP ... passed in 0.068s
+    E L'utente clicca il pulsante modifica PSP nella pagina di riepilogo ... passed in 0.240s
+    E L'utente clicca il pulsante "ordina per commissione" ... passed in 0.073s
+    E L'utente clicca il pulsante "ordina per commissione" ... passed in 0.032s
+    Allora La lista delle commissioni PSP è ordinata in ordine crescente ... passed in 0.011s
+    E L'utente annulla il pagamento ... passed in 0.348s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_005_Checkout - Ordinamento della lista di PSP.Ordinamento della lista di PSP" name="La lista PSP è ordinata per commissione in ordine decrescente nella pagina di riepilogo" status="passed" time="5.524767"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_005_02
+  Scenario: La lista PSP è ordinata per commissione in ordine decrescente nella pagina di riepilogo
+    Dato La pagina di checkout è aperta ... passed in 0.415s
+    E La lingua è impostata su "it" ... passed in 0.358s
+    E L'utente inserisce un codice avviso valido con prefisso "30202" ... passed in 0.000s
+    E L'utente inserisce un codice fiscale valido del pagatore ... passed in 0.000s
+    Quando L'utente inserisce le informazioni dell'avviso ... passed in 0.454s
+    E L'utente clicca il pulsante verifica ... passed in 0.061s
+    E L'utente clicca il pulsante paga nella pagina di riepilogo ... passed in 0.810s
+    E L'utente inserisce e conferma l'email ... passed in 0.581s
+    E L'utente seleziona il metodo di pagamento "PPAL" ... passed in 0.318s
+    E L'utente seleziona il PSP con id radio "BCITITMM" ... passed in 1.326s
+    E L'utente clicca il pulsante continua della lista PSP ... passed in 0.040s
+    E L'utente clicca il pulsante modifica PSP nella pagina di riepilogo ... passed in 0.231s
+    E L'utente clicca il pulsante "ordina per commissione" ... passed in 0.076s
+    Allora La lista delle commissioni PSP è ordinata in ordine decrescente ... passed in 0.010s
+    E L'utente annulla il pagamento ... passed in 0.844s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_005_Checkout - Ordinamento della lista di PSP.Ordinamento della lista di PSP" name="La lista PSP è ordinata per nome in ordine decrescente nella pagina di riepilogo" status="passed" time="4.98623"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_005_03
+  Scenario: La lista PSP è ordinata per nome in ordine decrescente nella pagina di riepilogo
+    Dato La pagina di checkout è aperta ... passed in 0.418s
+    E La lingua è impostata su "it" ... passed in 0.352s
+    E L'utente inserisce un codice avviso valido con prefisso "30202" ... passed in 0.000s
+    E L'utente inserisce un codice fiscale valido del pagatore ... passed in 0.000s
+    Quando L'utente inserisce le informazioni dell'avviso ... passed in 0.429s
+    E L'utente clicca il pulsante verifica ... passed in 0.045s
+    E L'utente clicca il pulsante paga nella pagina di riepilogo ... passed in 0.812s
+    E L'utente inserisce e conferma l'email ... passed in 0.582s
+    E L'utente seleziona il metodo di pagamento "PPAL" ... passed in 0.315s
+    E L'utente seleziona il PSP con id radio "BCITITMM" ... passed in 0.812s
+    E L'utente clicca il pulsante continua della lista PSP ... passed in 0.052s
+    E L'utente clicca il pulsante modifica PSP nella pagina di riepilogo ... passed in 0.241s
+    E L'utente clicca il pulsante "ordina per nome" ... passed in 0.071s
+    Allora La lista dei nomi PSP è ordinata in ordine alfabetico decrescente ... passed in 0.010s
+    E L'utente annulla il pagamento ... passed in 0.847s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_005_Checkout - Ordinamento della lista di PSP.Ordinamento della lista di PSP" name="La lista PSP è ordinata per nome in ordine crescente nella pagina di riepilogo" status="passed" time="5.896599"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_005_04
+  Scenario: La lista PSP è ordinata per nome in ordine crescente nella pagina di riepilogo
+    Dato La pagina di checkout è aperta ... passed in 1.744s
+    E La lingua è impostata su "it" ... passed in 0.355s
+    E L'utente inserisce un codice avviso valido con prefisso "30202" ... passed in 0.000s
+    E L'utente inserisce un codice fiscale valido del pagatore ... passed in 0.000s
+    Quando L'utente inserisce le informazioni dell'avviso ... passed in 0.432s
+    E L'utente clicca il pulsante verifica ... passed in 0.057s
+    E L'utente clicca il pulsante paga nella pagina di riepilogo ... passed in 0.327s
+    E L'utente inserisce e conferma l'email ... passed in 0.583s
+    E L'utente seleziona il metodo di pagamento "PPAL" ... passed in 0.332s
+    E L'utente seleziona il PSP con id radio "BCITITMM" ... passed in 1.312s
+    E L'utente clicca il pulsante continua della lista PSP ... passed in 0.051s
+    E L'utente clicca il pulsante modifica PSP nella pagina di riepilogo ... passed in 0.245s
+    E L'utente clicca il pulsante "ordina per nome" ... passed in 0.069s
+    E L'utente clicca il pulsante "ordina per nome" ... passed in 0.031s
+    Allora La lista dei nomi PSP è ordinata in ordine alfabetico crescente ... passed in 0.011s
+    E L'utente annulla il pagamento ... passed in 0.347s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_005_Checkout - Ordinamento della lista di PSP.Ordinamento della lista di PSP" name="La lista PSP è ordinata per nome nella pagina di selezione PSP" status="passed" time="4.174723"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_005_05
+  Scenario: La lista PSP è ordinata per nome nella pagina di selezione PSP
+    Dato La pagina di checkout è aperta ... passed in 0.409s
+    E La lingua è impostata su "it" ... passed in 0.356s
+    E L'utente inserisce un codice avviso valido con prefisso "30202" ... passed in 0.000s
+    E L'utente inserisce un codice fiscale valido del pagatore ... passed in 0.000s
+    Quando L'utente inserisce le informazioni dell'avviso ... passed in 0.433s
+    E L'utente clicca il pulsante verifica ... passed in 0.061s
+    E L'utente clicca il pulsante paga nella pagina di riepilogo ... passed in 0.350s
+    E L'utente inserisce e conferma l'email ... passed in 0.594s
+    E L'utente seleziona il metodo di pagamento "PPAL" ... passed in 0.332s
+    E La pagina di selezione PSP è caricata ... passed in 1.286s
+    E L'utente clicca il pulsante ordina lista PSP ... passed in 0.047s
+    E L'utente seleziona l'opzione radio "ordina per nome" ... passed in 0.259s
+    E L'utente clicca il pulsante mostra risultati ... passed in 0.037s
+    Allora La lista dei nomi PSP è ordinata in ordine alfabetico crescente ... passed in 0.010s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_005_Checkout - Ordinamento della lista di PSP.Ordinamento della lista di PSP" name="La lista PSP è ordinata per commissione nella pagina di selezione PSP" status="passed" time="3.717129"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_005_06
+  Scenario: La lista PSP è ordinata per commissione nella pagina di selezione PSP
+    Dato La pagina di checkout è aperta ... passed in 0.417s
+    E La lingua è impostata su "it" ... passed in 0.353s
+    E L'utente inserisce un codice avviso valido con prefisso "30202" ... passed in 0.000s
+    E L'utente inserisce un codice fiscale valido del pagatore ... passed in 0.000s
+    Quando L'utente inserisce le informazioni dell'avviso ... passed in 0.453s
+    E L'utente clicca il pulsante verifica ... passed in 0.056s
+    E L'utente clicca il pulsante paga nella pagina di riepilogo ... passed in 0.331s
+    E L'utente inserisce e conferma l'email ... passed in 0.597s
+    E L'utente seleziona il metodo di pagamento "PPAL" ... passed in 0.326s
+    E La pagina di selezione PSP è caricata ... passed in 0.782s
+    E L'utente clicca il pulsante ordina lista PSP ... passed in 0.055s
+    E L'utente seleziona l'opzione radio "ordina per importo" ... passed in 0.259s
+    E L'utente clicca il pulsante mostra risultati ... passed in 0.037s
+    Allora La lista delle commissioni PSP è ordinata in ordine crescente ... passed in 0.051s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
