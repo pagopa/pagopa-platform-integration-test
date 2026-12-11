@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Analysis · GEC - NRT ANALYSIS · 2026-12-11_06:40:17</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { background-color: #f5f8fa; padding: 2rem; }
+    .hero {
+      background-color: #6f42c1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+    .content-card {
+      background: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .content-card h2 { margin-top: 1.5rem; color: #6f42c1; }
+    .content-card h3 { color: #495057; }
+    .content-card pre {
+      background: #f1f3f5;
+      padding: 0.75rem;
+      border-radius: 0.35rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .hero code {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .content-card code {
+      color: #ff61b0;
+      background: #fff0f7;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    footer code {
+      color: #6f42c1;
+      background: #f3ebff;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    .btn-secondary { background-color: #6c757d; border: none; }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="display-6">🤖 AI Analysis · GEC - NRT ANALYSIS</h1>
+  <p class="lead mb-1">Run: <code>2026-12-11_06:40:17</code></p>
+  
+  <p class="mb-0"><a class="link-light" href="full.html">Analisi completa di tutte le suite</a></p>
+  
+</header>
+
+<div class="container">
+  <div class="content-card">
+    <div id="analysis-content">
+      <div class="text-center text-muted">Rendering in corso...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Powered by GitHub Models · Model: <code>gemini-3.6-flash</code></p>
+</footer>
+
+<script>
+  const markdown = "## Suite: gec\n\n# 1. Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Forbidden payment methods found: [\u0027CARDS-test\u0027, \u0027PAYPAL-test\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nGEC returned forbidden test payment methods (`CARDS-test`, `PAYPAL-test`) when searching for methods not configured for IO touchpoint.\n\n### Category\ntest data\n\n### Recommended action\nEnsure test payment methods are properly filtered or updated in GEC configuration for IO touchpoint tests.\n\n---\n\n# 2. Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Forbidden payment methods found: [\u0027CARDS-test\u0027, \u0027PAYPAL-test\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nForbidden test payment methods (`CARDS-test`, `PAYPAL-test`) were unexpectedly included in search results for WEB device search.\n\n### Category\ntest data\n\n### Recommended action\nAdjust GEC configuration data to ensure forbidden methods are correctly excluded for WEB device queries.\n\n---\n\n# 3. Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test`\n- **message**: AssertionError: Method \u0027PAYPAL-test\u0027: expected status \u0027DISABLED\u0027, got \u0027ENABLED\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\n`PAYPAL-test` remained `ENABLED` instead of `DISABLED` when queried with an out-of-range amount.\n\n### Category\napplication bug\n\n### Recommended action\nFix amount boundary evaluation logic in GEC payment method status calculation.\n\n---\n\n# 4. Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected [\u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Carte\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027Paypal\u0027, \u0027SATISPAY\u0027], got [\u0027Carte\u0027, \u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027SATISPAY\u0027, \u0027Paypal\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nPayment method list returned by GEC was not sorted alphabetically (`SATISPAY` was placed before `Paypal`).\n\n### Category\napplication bug\n\n### Recommended action\nEnsure GEC response sorting logic handles case sensitivity and alphabetical ordering consistently.\n\n---\n\n# 5. Ricerca con importo negativo per entrambi i metodi di pagamento di test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo negativo per entrambi i metodi di pagamento di test`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected [\u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Carte\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027Paypal\u0027, \u0027SATISPAY\u0027], got [\u0027Carte\u0027, \u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027SATISPAY\u0027, \u0027Paypal\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nAlphabetical ordering assertion failed on GEC payment method response list.\n\n### Category\napplication bug\n\n### Recommended action\nFix server-side list sorting implementation for payment methods.\n\n---\n\n# 6. Ricerca con importo in intervallo per entrambi i metodi di pagamento di test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo in intervallo per entrambi i metodi di pagamento di test`\n- **message**: AssertionError: Method \u0027PAYPAL-test\u0027: expected status \u0027ENABLED\u0027, got \u0027DISABLED\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\n`PAYPAL-test` was returned as `DISABLED` instead of `ENABLED` when queried with a valid in-range amount.\n\n### Category\ntest data\n\n### Recommended action\nVerify configuration ranges and availability settings for `PAYPAL-test` in GEC environment dataset.\n\n---\n\n# 7. Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test`\n- **message**: AssertionError: Method \u0027PAYPAL-test\u0027: expected status \u0027DISABLED\u0027, got \u0027ENABLED\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\n`PAYPAL-test` status remained `ENABLED` despite amount being outside configured limits.\n\n### Category\napplication bug\n\n### Recommended action\nReview and fix GEC amount-range filter logic for payment methods.\n\n---\n\n# 8. Ricerca senza indicare il dispositivo utente\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca senza indicare il dispositivo utente`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected [\u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Carte\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027Paypal\u0027, \u0027SATISPAY\u0027], got [\u0027Carte\u0027, \u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027SATISPAY\u0027, \u0027Paypal\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nAlphabetical ordering assertion failed on returned payment method list.\n\n### Category\napplication bug\n\n### Recommended action\nFix payment method sorting order in GEC API responses.\n\n---\n\n# 9. Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected [\u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Carte\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027Paypal\u0027, \u0027SATISPAY\u0027], got [\u0027Carte\u0027, \u0027APPLEPAY\u0027, \u0027BANCOMATPAY\u0027, \u0027Conto Banca Popolare di Sondrio\u0027, \u0027Conto BancoPosta\u0027, \u0027Conto BancoPosta Impresa\u0027, \u0027Conto ICONTO\u0027, \u0027Conto Intesa Sanpaolo\u0027, \u0027Fabrick Pay By Bank\u0027, \u0027GOOGLEPAY\u0027, \u0027KLARNA\u0027, \u0027MyBank\u0027, \u0027Paga con Postepay\u0027, \u0027PayPal\u0027, \u0027PayPal\u0027, \u0027SATISPAY\u0027, \u0027Paypal\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nAlphabetical ordering assertion failed on returned payment method list.\n\n### Category\napplication bug\n\n### Recommended action\nFix payment method sorting order in GEC API responses.\n\n---\n\n## Common patterns\n- **Alphabetical Sorting Failure**: 4 tests failed due to misordered payment method list (`SATISPAY` appearing before `Paypal`).\n- **PAYPAL-test Status / Amount Range Misalignment**: 3 tests failed due to incorrect ENABLED/DISABLED status calculation or data configuration for `PAYPAL-test`.\n\n---";
+  const target = document.getElementById('analysis-content');
+  if (markdown && markdown.trim().length > 0) {
+    target.innerHTML = marked.parse(markdown);
+  } else {
+    target.innerHTML = '<div class="alert alert-warning">Nessuna analisi disponibile per questa run.</div>';
+  }
+</script>
+
+</body>
+</html>
