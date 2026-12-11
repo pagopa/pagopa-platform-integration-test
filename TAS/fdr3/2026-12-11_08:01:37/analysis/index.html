@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Analysis · TAS - FDR3 INTEGRATION · 2026-12-11_08:01:37</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { background-color: #f5f8fa; padding: 2rem; }
+    .hero {
+      background-color: #6f42c1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+    .content-card {
+      background: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .content-card h2 { margin-top: 1.5rem; color: #6f42c1; }
+    .content-card h3 { color: #495057; }
+    .content-card pre {
+      background: #f1f3f5;
+      padding: 0.75rem;
+      border-radius: 0.35rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .hero code {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .content-card code {
+      color: #ff61b0;
+      background: #fff0f7;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    footer code {
+      color: #6f42c1;
+      background: #f3ebff;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    .btn-secondary { background-color: #6c757d; border: none; }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="display-6">🤖 AI Analysis · TAS - FDR3 INTEGRATION</h1>
+  <p class="lead mb-1">Run: <code>2026-12-11_08:01:37</code></p>
+  
+</header>
+
+<div class="container">
+  <div class="content-card">
+    <div id="analysis-content">
+      <div class="text-center text-muted">Rendering in corso...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Powered by GitHub Models · Model: <code>gemini-3.6-flash</code></p>
+</footer>
+
+<script>
+  const markdown = "# 1. Recupero di tutti i FdR pubblicati\n- **status**: failed\n- **fullName**: `Recupero FdR pubblicati per organizzazione: Recupero di tutti i FdR pubblicati`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nThe request returned HTTP 403 Forbidden instead of HTTP 200 due to invalid or missing authentication credentials (API key/token) or insufficient access permissions for the target organization resource.\n\n### Category\nenvironment\n\n### Recommended action\nVerify that the test suite credentials, subscription keys, and authorization header configurations for the target environment have valid permissions to access the API.\n\n---\n\n# 2. Verifica paginazione FdR pubblicati pagina 1\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione FdR pubblicati pagina 1`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nThe request returned HTTP 403 Forbidden due to unauthorized access or missing API permissions when querying the paginated endpoints.\n\n### Category\nenvironment\n\n### Recommended action\nEnsure API tokens and subscription headers used in the test context carry the required scopes/roles to access the endpoint.\n\n---\n\n# 3. Verifica paginazione FdR pubblicati pagina 2\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione FdR pubblicati pagina 2`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nHTTP 403 response indicating missing permissions or invalid authentication context during API access.\n\n### Category\nenvironment\n\n### Recommended action\nVerify authentication setup and subscription keys used by the integration test framework.\n\n---\n\n# 4. Recupero di tutti i FdR pubblicati da ieri\n- **status**: failed\n- **fullName**: `Recupero FdR pubblicati per organizzazione: Recupero di tutti i FdR pubblicati da ieri`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nAPI request rejected with HTTP 403 because the test client lacks authorization to view published FdR resources.\n\n### Category\nenvironment\n\n### Recommended action\nCheck test environment configuration for expired or improperly configured authorization tokens and API gateway key policies.\n\n---\n\n# 5. Recupero di tutti i FdR pubblicati filtrati per PSP\n- **status**: failed\n- **fullName**: `Recupero FdR pubblicati per organizzazione: Recupero di tutti i FdR pubblicati filtrati per PSP`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nHTTP 403 Forbidden response received due to missing access privileges on the API gateway or endpoint layer.\n\n### Category\nenvironment\n\n### Recommended action\nReview the secret keys/tokens configured in the test execution environment to guarantee access to the requested organization resources.\n\n---\n\n# 6. Verifica paginazione pagamenti pubblicati pagina 1\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione pagamenti pubblicati pagina 1`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nThe endpoint returned 403 Forbidden due to invalid authorization headers or unauthorized user role configuration.\n\n### Category\nenvironment\n\n### Recommended action\nValidate API gateway access policy rules and confirm test authorization headers are properly populated.\n\n---\n\n# 7. Verifica paginazione pagamenti pubblicati pagina 2\n- **status**: failed\n- **fullName**: `Verifica paginazione per le API organizzazione: Verifica paginazione pagamenti pubblicati pagina 2`\n- **message**: AssertionError: Codice di stato atteso 200 ma ottenuto 403: { \"statusCode\": 403, \"message\": \"You are not allowed to access this resource.\" }\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nAPI call blocked with HTTP 403 status code due to lack of authorization for organization payments endpoints.\n\n### Category\nenvironment\n\n### Recommended action\nRefresh the API keys or environment authorization settings used by the automated test suite.\n\n---\n\n## Common patterns\n\n- **100% Failure Rate due to HTTP 403 Authorization Errors**: All 7 test failures across the `Recupero FdR pubblicati per organizzazione` and `Verifica paginazione per le API organizzazione` test suites failed with `403 Forbidden` (`\"message\": \"You are not allowed to access this resource.\"`).\n- **Environment Configuration Issue**: The uniform failures indicate an environment/security configuration issue rather than an application bug. The API key, OAuth token, or subscription credentials used by the test runner either expired, lack necessary roles/permissions, or are misconfigured for the targeted test environment.";
+  const target = document.getElementById('analysis-content');
+  if (markdown && markdown.trim().length > 0) {
+    target.innerHTML = marked.parse(markdown);
+  } else {
+    target.innerHTML = '<div class="alert alert-warning">Nessuna analisi disponibile per questa run.</div>';
+  }
+</script>
+
+</body>
+</html>

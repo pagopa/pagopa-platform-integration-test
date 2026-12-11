@@ -1,0 +1,15 @@
+<testsuite name="feature.FEAT_006_FdR3_Verifica_KO_della_cancellazione_di_un_FdR.Cancellazione di FdR creati" tests="1" errors="0" failures="0" skipped="0" time="0.392217" timestamp="2026-12-11T08:01:54.788199" hostname="runnervm5g69j"><testcase classname="feature.FEAT_006_FdR3_Verifica_KO_della_cancellazione_di_un_FdR.Cancellazione di FdR creati" name="Cancellazione del FdR con subscription_key non valida" status="passed" time="0.392217"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @runnable @negative @FDR3_006_05
+  Scenario: Cancellazione del FdR con subscription_key non valida
+    Dato che i sistemi sono operativi ... passed in 0.000s
+    Dato che lo scenario "Cancellazione del FdR non trovato" è stato eseguito con successo ... passed in 0.308s
+    Quando il PSP invia la richiesta di "Cancellazione flusso" con il payload "None" con subscription_key non valida ... passed in 0.084s
+    Allora il PSP riceve il codice di stato HTTP 401 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
