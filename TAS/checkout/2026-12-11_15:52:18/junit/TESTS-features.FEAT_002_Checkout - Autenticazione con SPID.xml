@@ -1,0 +1,32 @@
+<testsuite name="features.FEAT_002_Checkout - Autenticazione con SPID.Autenticazione con SPID" tests="2" errors="0" failures="0" skipped="0" time="18.227903" timestamp="2026-12-11T15:52:45.673056" hostname="runnervm5g69j"><testcase classname="features.FEAT_002_Checkout - Autenticazione con SPID.Autenticazione con SPID" name="Accesso SPID completato con successo" status="passed" time="9.123015"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_002_01
+  Scenario: Accesso SPID completato con successo
+    Dato La pagina di checkout è aperta ... passed in 0.184s
+    E La lingua è impostata su "it" ... passed in 0.823s
+    Quando L'utente clicca sul pulsante di login ... passed in 8.107s
+    Allora L'utente ha effettuato l'accesso ... passed in 0.009s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_002_Checkout - Autenticazione con SPID.Autenticazione con SPID" name="Logout SPID completato con successo" status="passed" time="9.104888"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_002_02
+  Scenario: Logout SPID completato con successo
+    Dato La pagina di checkout è aperta ... passed in 0.193s
+    E La lingua è impostata su "it" ... passed in 0.828s
+    Dato L'utente ha effettuato l'accesso con SPID ... passed in 7.994s
+    Quando L'utente clicca sul pulsante utente ... passed in 0.014s
+    E L'utente clicca sul sottomenu esci ... passed in 0.014s
+    E L'utente conferma l'azione di logout ... passed in 0.055s
+    Allora L'utente ha effettuato correttamente il logout ... passed in 0.008s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
