@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Analysis · TAS - CHECKOUT E2E · 2026-12-11_13:55:25</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { background-color: #f5f8fa; padding: 2rem; }
+    .hero {
+      background-color: #6f42c1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+    .content-card {
+      background: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .content-card h2 { margin-top: 1.5rem; color: #6f42c1; }
+    .content-card h3 { color: #495057; }
+    .content-card pre {
+      background: #f1f3f5;
+      padding: 0.75rem;
+      border-radius: 0.35rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .hero code {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .content-card code {
+      color: #ff61b0;
+      background: #fff0f7;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    footer code {
+      color: #6f42c1;
+      background: #f3ebff;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    .btn-secondary { background-color: #6c757d; border: none; }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="display-6">🤖 AI Analysis · TAS - CHECKOUT E2E</h1>
+  <p class="lead mb-1">Run: <code>2026-12-11_13:55:25</code></p>
+  
+</header>
+
+<div class="container">
+  <div class="content-card">
+    <div id="analysis-content">
+      <div class="text-center text-muted">Rendering in corso...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Powered by GitHub Models · Model: <code>gemini-3.6-flash</code></p>
+</footer>
+
+<script>
+  const markdown = "# 1. Un pagamento con configurazione carta \"Worldpay\" viene completato con successo -- @1.3\n- **status**: broken\n- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta \"Worldpay\" viene completato con successo`\n- **message**: playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#frame_CARD_NUMBER\") to be visible\n    64 \u00d7 locator resolved to hidden \u003ciframe seamless=\"\" id=\"frame_CARD_NUMBER\"\u003e\u003c/iframe\u003e\n- **trace**:\n```\n[... earlier frames omitted ...]\n        self._selector, strict=True, timeout=timeout, state=state\n    )\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py\", line 394, in wait_for_selector\n    await self._channel.send(\n```\n### Root cause\nThe payment credit card iframe (`#frame_CARD_NUMBER`) remained hidden and failed to render within the 30-second timeout window during NPG payment field initialization.\n\n### Category\napplication bug\n\n### Recommended action\nInvestigate NPG payment gateway iframe initialization script and ensure hosted card fields render properly upon loading.\n\n---\n\n# 2. Flusso lista PSP - indietro da /scegli-metodo (wallet salvato con enablePspPage=true)\n- **status**: broken\n- **fullName**: `Navigazione Lineare per il flusso di Pagamento: Flusso lista PSP - indietro da /scegli-metodo (wallet salvato con enablePspPage=true)`\n- **message**: RuntimeError: Timeout on locator \u0027button:has-text(\u0027Indietro\u0027)\u0027 after 5000 ms (url: https://dev.checkout.pagopa.it/)\n- **trace**:\n```\n[... earlier frames omitted ...]\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nThe test timed out waiting for the \"Indietro\" button on the root URL (`https://dev.checkout.pagopa.it/`), indicating unexpected navigation or missing back-button UI component.\n\n### Category\napplication bug\n\n### Recommended action\nCheck client-side router behavior and back navigation button rendering logic when returning from `/scegli-metodo` with `enablePspPage=true`.\n\n---\n\n# 3. Viene mostrato l\u0027errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell\u0027intervallo 302400000000000000-302409999999999999 -- @1.1\n- **status**: failed\n- **fullName**: `Attivazione pagamento: Viene mostrato l\u0027errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell\u0027intervallo 302400000000000000-302409999999999999`\n- **message**: AssertionError: Expected modal header to contain \u0027Non riusciamo a trovare l\u2019avviso\u0027, but got: \u0027L\u2019Ente Creditore sta avendo problemi nella risposta\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nThe application displayed a generic creditor error modal instead of the specific notice-not-found error modal (`PAA_PAGAMENTO_SCONOSCIUTO`) for the given notice code range.\n\n### Category\napplication bug\n\n### Recommended action\nReview error code mapping in backend integration services to ensure `PAA_PAGAMENTO_SCONOSCIUTO` is mapped to the correct user-facing modal header.\n\n---\n\n# 4. Un pagamento con configurazione carta \"Worldpay\" viene completato con successo -- @1.3\n- **status**: broken\n- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta \"Worldpay\" viene completato con successo`\n- **message**: playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#frame_CARD_NUMBER\") to be visible\n    64 \u00d7 locator resolved to hidden \u003ciframe seamless=\"\" id=\"frame_CARD_NUMBER\"\u003e\u003c/iframe\u003e\n- **trace**:\n```\n[... earlier frames omitted ...]\n        self._selector, strict=True, timeout=timeout, state=state\n    )\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py\", line 394, in wait_for_selector\n    await self._channel.send(\n```\n### Root cause\nThe payment credit card iframe (`#frame_CARD_NUMBER`) stayed hidden during authenticated payment activation for Worldpay card configuration.\n\n### Category\napplication bug\n\n### Recommended action\nVerify NPG SDK integration for authenticated checkout flows across Worldpay configurations.\n\n---\n\n# 5. Un pagamento con configurazione carta \"Wordline\" viene completato con successo -- @1.2\n- **status**: broken\n- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta \"Wordline\" viene completato con successo`\n- **message**: playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#frame_CARD_NUMBER\") to be visible\n    64 \u00d7 locator resolved to hidden \u003ciframe seamless=\"\" id=\"frame_CARD_NUMBER\"\u003e\u003c/iframe\u003e\n- **trace**:\n```\n[... earlier frames omitted ...]\n        self._selector, strict=True, timeout=timeout, state=state\n    )\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py\", line 394, in wait_for_selector\n    await self._channel.send(\n```\n### Root cause\nThe card number iframe (`#frame_CARD_NUMBER`) failed to become visible during authenticated Wordline payment activation.\n\n### Category\napplication bug\n\n### Recommended action\nInspect API interactions with Wordline NPG session creation endpoints to verify iframe token generation.\n\n---\n\n# 6. Un pagamento con configurazione carta \"Poste\" viene completato con successo -- @1.1\n- **status**: broken\n- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta \"Poste\" viene completato con successo`\n- **message**: playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#frame_CARD_NUMBER\") to be visible\n    64 \u00d7 locator resolved to hidden \u003ciframe seamless=\"\" id=\"frame_CARD_NUMBER\"\u003e\u003c/iframe\u003e\n- **trace**:\n```\n[... earlier frames omitted ...]\n        self._selector, strict=True, timeout=timeout, state=state\n    )\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py\", line 394, in wait_for_selector\n    await self._channel.send(\n```\n### Root cause\nThe card number iframe (`#frame_CARD_NUMBER`) remained hidden in non-authenticated Poste payment activation flow.\n\n### Category\napplication bug\n\n### Recommended action\nCheck NPG session setup and iframe visibility callback handlers for Poste card configurations.\n\n---\n\n# 7. Flusso lista PSP - indietro da /inserisci-carta (flusso carta con enablePspPage=true)\n- **status**: broken\n- **fullName**: `Navigazione Lineare per il flusso di Pagamento: Flusso lista PSP - indietro da /inserisci-carta (flusso carta con enablePspPage=true)`\n- **message**: RuntimeError: Timeout on locator \u0027button:has-text(\u0027Indietro\u0027)\u0027 after 5000 ms (url: https://dev.checkout.pagopa.it/)\n- **trace**:\n```\n[... earlier frames omitted ...]\n    match.run(runner.context)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n```\n### Root cause\nThe \"Indietro\" button was not found within 5 seconds after back navigation from `/inserisci-carta`, stranding the browser on the root URL.\n\n### Category\napplication bug\n\n### Recommended action\nAudit the application state transition and routing when navigating backward from `/inserisci-carta`.\n\n---\n\n# 8. Un pagamento con configurazione carta \"Poste\" viene completato con successo -- @1.1\n- **status**: broken\n- **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta \"Poste\" viene completato con successo`\n- **message**: playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#frame_CARD_NUMBER\") to be visible\n    64 \u00d7 locator resolved to hidden \u003ciframe seamless=\"\" id=\"frame_CARD_NUMBER\"\u003e\u003c/iframe\u003e\n- **trace**:\n```\n[... earlier frames omitted ...]\n        self._selector, strict=True, timeout=timeout, state=state\n    )\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py\", line 394, in wait_for_selector\n    await self._channel.send(\n```\n### Root cause\nThe `#frame_CARD_NUMBER` iframe failed to show up during authenticated payment activation using Poste configuration.\n\n### Category\napplication bug\n\n### Recommended action\nEnsure NPG hosted fields initialization correctly unwraps and displays the card iframe across all PSP providers.\n\n---\n\n# 9. Un pagamento con configurazione carta \"Wordline\" viene completato con successo -- @1.2\n- **status**: broken\n- **fullName**: `Attivazione pagamento: Un pagamento con configurazione carta \"Wordline\" viene completato con successo`\n- **message**: playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#frame_CARD_NUMBER\") to be visible\n    64 \u00d7 locator resolved to hidden \u003ciframe seamless=\"\" id=\"frame_CARD_NUMBER\"\u003e\u003c/iframe\u003e\n- **trace**:\n```\n[... earlier frames omitted ...]\n        self._selector, strict=True, timeout=timeout, state=state\n    )\n  File \"/opt/hostedtoolcache/Python/3.15.2/x64/lib/python3.15/site-packages/playwright/_impl/_frame.py\", line 394, in wait_for_selector\n    await self._channel.send(\n```\n### Root cause\nThe iframe `#frame_CARD_NUMBER` remained hidden throughout NPG Wordline card activation flow.\n\n### Category\napplication bug\n\n### Recommended action\nInvestigate NPG frontend components responsible for making card entry frames visible post-mount.\n\n---\n\n## Common patterns\n\n1. **NPG Hidden Card Iframe Timeout (6 of 9 failures)**: Failures #1, #4, #5, #6, #8, and #9 all fail with `Locator.wait_for: Timeout 30000ms exceeded` waiting for `\u003ciframe id=\"frame_CARD_NUMBER\"\u003e` to become visible. This affects all tested PSP providers (Worldpay, Wordline, Poste) across both standard and authenticated payment activation flows, pointing to a single root issue in NPG script initialization or CSS rendering logic for hosted card inputs.\n2. **Back Navigation / Route Reset Issue (2 of 9 failures)**: Failures #2 and #7 fail with a 5000ms timeout looking for `button:has-text(\u0027Indietro\u0027)` on the root URL (`https://dev.checkout.pagopa.it/`). Navigating backward from steps like `/scegli-metodo` or `/inserisci-carta` appears to redirect back to the entry point root page instead of preserving step UI state.";
+  const target = document.getElementById('analysis-content');
+  if (markdown && markdown.trim().length > 0) {
+    target.innerHTML = marked.parse(markdown);
+  } else {
+    target.innerHTML = '<div class="alert alert-warning">Nessuna analisi disponibile per questa run.</div>';
+  }
+</script>
+
+</body>
+</html>
