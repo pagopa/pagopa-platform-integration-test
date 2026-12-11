@@ -1,0 +1,48 @@
+{
+  "task_id": "2026-12-11-fdr-hybrid-m04-soap-probe",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-11T10:35:00Z",
+  "ended_at": "2026-12-11T11:30:00Z",
+  "request_summary": "Procedere con la milestone M04 del piano PQ-905 (buste SOAP, probe di sola lettura e configurazione di esempio) su un nuovo branch staccato dal branch di lavoro corrente.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letti persona, routing di sessione, workflow operativo, istruzioni ACE (nessun bullet attivo) e piano; verificati prerequisiti M01 e M03 dalle spunte e dagli artefatti presenti.",
+      "tool": "Read, Grep"
+    },
+    {
+      "description": "Gate di transizione: git status pulito e branch allineato a origin; creato il branch richiesto dall'utente a partire dal branch di lavoro corrente e verificato con git branch --show-current.",
+      "tool": "PowerShell"
+    },
+    {
+      "description": "Delegato a qa-engineer registrato F05+F06 con scope di scrittura, ownership (utility e test al python-utility-engineer annidato, esempio di configurazione all'engineer), contratti, approvazioni e punto di arresto implemented-not-run.",
+      "tool": "Agent"
+    },
+    {
+      "description": "Verifica del ritorno: git status con 3 file nuovi non tracciati e test ignorati; riletto per intero uat.yaml.example, la costruzione delle buste in legacy_soap.py e docstring/flusso principale della probe; grep di pass e except nudi senza risultati.",
+      "tool": "PowerShell, Read, Grep"
+    },
+    {
+      "description": "Assessment README: aggiornato il README della suite (stato, componenti, sezione Probe); aggiornati spunte F05/F06 e scheda di checkpoint M04 nel piano locale.",
+      "tool": "Edit"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "M04 implementata nel working tree (implemented-not-run). Restano da eseguire i test unitari con piano runner approvato e da sciogliere decisioni su codici di uscita della probe, timeout, coppia stazione/password ed esclusione del uat.yaml locale."
+  },
+  "notes": "Su richiesta esplicita dell'utente il nuovo branch e' stato creato dal branch di lavoro e non da main come prevede la procedura standard. L'utente ha indicato che le esecuzioni con segreti richiedono un suo az login: fermarsi prima del lancio.",
+  "friction": [
+    {
+      "description": "prepare_delegation.js rifiuta --platform claude-code (piattaforma non abilitata); rilanciato senza il parametro, il manifest riporta platform copilot.",
+      "recovered": true
+    },
+    {
+      "description": "Il brief non definiva i codici di uscita per SOAP Fault e HTTP diverso da 200 ne' se stampare l'ID del flusso richiesto: scelte lasciate allo specialista e da confermare.",
+      "recovered": false
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-11T11:26:04.728Z"
+}
