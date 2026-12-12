@@ -1,0 +1,27 @@
+POST https://api.dev.platform.pagopa.it/fdr-psp/service/v1/psps/88888888888/fdrs/2026-12-1288888888888-080131897010
+Params: {}
+Headers: {"User-Agent": "python-requests/2.33.0", "Accept-Encoding": "gzip, deflate, zstd", "Accept": "*/*", "Connection": "keep-alive", "Ocp-Apim-Subscription-Key": "***"}
+
+{
+  "fdr": "2026-12-1288888888888-080131897010",
+  "fdrDate": "2026-12-12T08:01:31.897144Z",
+  "sender": {
+    "type": "LEGAL_PERSON",
+    "id": "SELBIT2B",
+    "pspId": "88888888888",
+    "pspName": "Bank",
+    "pspBrokerId": "88888888888",
+    "channelId": "88888888888_01",
+    "password": "***"
+  },
+  "receiver": {
+    "id": "APPBIT2B",
+    "organizationId": "15376371009",
+    "organizationName": "Comune di XYZ"
+  },
+  "regulation": "SEPA - Bonifico xzy",
+  "regulationDate": "2026-12-12T08:01:31.897144Z",
+  "bicCodePouringBank": "UNCRITMMXXX",
+  "totPayments": 3,
+  "sumPayments": 300
+}
