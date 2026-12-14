@@ -1,0 +1,47 @@
+{
+  "task_id": "2026-12-11-fdr-hybrid-m04-versioned-config",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-11T13:50:00Z",
+  "ended_at": "2026-12-11T14:15:00Z",
+  "request_summary": "Allineare la gestione di configurazione e segreti di fdr-hybrid alle suite esistenti (uat.yaml versionato con segnaposto, Key Vault in locale, bundle in NRT).",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Ricostruita la gestione dei segreti da configuration.py, script e workflow NRT e README radice.",
+      "tool": "Grep, Read"
+    },
+    {
+      "description": "Verificati assenza di uat.yaml locale, riferimenti all'esempio e registrazione NRT della suite (assente).",
+      "tool": "Bash"
+    },
+    {
+      "description": "Delegati a qa-engineer la creazione di uat.yaml e la rimozione della regola .gitignore.",
+      "tool": "Agent"
+    },
+    {
+      "description": "Verificati diff .gitignore vuoto, uat.yaml non ignorato, dati identici all'esempio, nessun segnaposto nuovo per la sync NRT.",
+      "tool": "PowerShell"
+    },
+    {
+      "description": "Aggiornati README di suite e piano locale (§3.6, §3.7, criteri, checkpoint).",
+      "tool": "Edit"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "Configurazione allineata e verificata; resta da cancellare uat.yaml.example, fuori dai permessi di scrittura dei ruoli coinvolti."
+  },
+  "friction": [
+    {
+      "description": "Brief con richiesta di cancellazione e di scrittura trace non compatibili con i permessi di qa-engineer.",
+      "recovered": false
+    },
+    {
+      "description": "Lettura dei resolver in src/utility/config/secrets negata: comportamento ricostruito da configuration.py e dagli script NRT.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-11T15:22:56.693Z"
+}

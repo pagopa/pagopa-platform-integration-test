@@ -1,0 +1,39 @@
+{
+  "task_id": "2026-12-11-fdr-hybrid-m04-versioned-config",
+  "agent": "qa-engineer",
+  "started_at": "2026-12-11T14:00:00Z",
+  "ended_at": "2026-12-11T14:05:00Z",
+  "request_summary": "Versionare uat.yaml di fdr-hybrid con soli segnaposto come le altre suite, rimuovere la regola .gitignore e l'esempio uat.yaml.example.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Creato uat.yaml dai dati dell'esempio, riscritti solo i commenti di intestazione e della coppia stazione/password.",
+      "tool": "Read, Write"
+    },
+    {
+      "description": "Rimosse da .gitignore le due righe della regola locale e la riga vuota successiva.",
+      "tool": "Edit"
+    },
+    {
+      "description": "Cercati riferimenti a uat.yaml.example o a uat.yaml solo locale nei moduli e nei test (nessuno); file dei test letti uno per uno perché ignorati da Grep.",
+      "tool": "Grep, Read"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "pagopa-platform-integration-test-auto",
+    "detail": "Creazione e modifica eseguite; cancellazione di uat.yaml.example non possibile senza strumento di cancellazione."
+  },
+  "friction": [
+    {
+      "description": "Il brief chiedeva una cancellazione di file, ma il ruolo non ha strumenti di cancellazione né shell.",
+      "recovered": false
+    },
+    {
+      "description": "Il brief chiedeva di scrivere la trace ACE, ma le regole del ruolo assegnano la cattura all'orchestratore.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-11T15:22:56.693Z"
+}

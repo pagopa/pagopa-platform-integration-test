@@ -1,0 +1,44 @@
+{
+  "task_id": "2026-12-11-fdr-hybrid-m04-decisions",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-11T11:35:00Z",
+  "ended_at": "2026-12-11T12:15:00Z",
+  "request_summary": "Raccogliere le decisioni aperte di M04 (uscite della probe, timeout, stazione EC, esclusione del uat.yaml locale) e far applicare le correzioni decise.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Poste all'utente le quattro decisioni con il tool di domanda; su richiesta spiegato il significato del timeout lato PSP e riproposta la scelta.",
+      "tool": "AskUserQuestion"
+    },
+    {
+      "description": "Verificato nel codice che il timeout REST e' in secondi (rest_client_factory -> rest_client -> requests) e che il loader carica solo <env>.yaml.",
+      "tool": "Read, Grep"
+    },
+    {
+      "description": "Delegate a qa-engineer le modifiche di timeout (fdr3 e esempio fdr-hybrid) e la regola .gitignore; inoltrata a lavoro in corso la decisione aggiornata da 5 a 60 secondi.",
+      "tool": "Agent, SendMessage"
+    },
+    {
+      "description": "Verificato il ritorno con git diff (solo le righe di timeout e la regola) e git check-ignore (uat.yaml ignorato, uat.yaml.example no); aggiornati README di suite e checkpoint del piano.",
+      "tool": "PowerShell, Edit"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "Decisioni registrate e correzioni applicate e verificate; restano aperte la coppia stazione/password (in attesa dell'utente) e il timeout SOAP dell'esempio."
+  },
+  "notes": "La modifica a fdr3 esce dallo scope originale di PQ-905 ed e' stata chiesta esplicitamente dall'utente. Le trace del task M04 erano gia' finalizzate: il giro decisionale ha un task_id proprio per non sovrascriverle.",
+  "friction": [
+    {
+      "description": "La decisione sul timeout e' cambiata durante la delega (5 s poi 60 s): il delegato ha riscritto due file.",
+      "recovered": true
+    },
+    {
+      "description": "La domanda iniziale sul timeout non spiegava abbastanza l'effetto: l'utente ha chiesto chiarimenti prima di decidere.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-11T12:13:34.230Z"
+}

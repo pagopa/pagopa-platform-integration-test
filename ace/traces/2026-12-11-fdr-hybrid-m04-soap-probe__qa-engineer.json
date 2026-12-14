@@ -1,0 +1,44 @@
+{
+  "task_id": "2026-12-11-fdr-hybrid-m04-soap-probe",
+  "agent": "qa-engineer",
+  "started_at": "2026-12-11T10:52:00Z",
+  "ended_at": "2026-12-11T11:24:00Z",
+  "request_summary": "Implementare F05+F06 di M04: buste e lettura SOAP dell'EC, probe CLI di sola lettura, test unitari e configurazione di esempio, fino a implemented-not-run.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letture obbligatorie (istruzioni Python, README delle utility, soap_raw_client, loader di configurazione, script di sync dei segreti, contratti XSD).",
+      "tool": "Read"
+    },
+    {
+      "description": "Scritto uat.yaml.example con soli nomi di segreti gia' esistenti; verificato che la sync NRT cerca solo <env>.yaml e che il loader risolve segnaposto annidati.",
+      "tool": "Write, Grep"
+    },
+    {
+      "description": "Delegati al python-utility-engineer registrato legacy_soap.py, legacy_probe.py e i due file di test con API, errori e casi richiesti; letti per intero i moduli restituiti e parzialmente i test.",
+      "tool": "Agent, Read"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "pagopa-platform-integration-test-auto",
+    "detail": "Consegna implemented-not-run: 5 file nuovi, circa 169 casi di test scritti e non eseguiti; limiti noti e proposte sulle utility condivise restituiti all'orchestratore."
+  },
+  "notes": "Il python-utility-engineer non e' partecipante ACE configurato: il suo lavoro e' riportato qui senza identita' propria.",
+  "friction": [
+    {
+      "description": "Brief senza codici di uscita per SOAP Fault e HTTP diverso da 200 e senza flow_id tra i campi ammessi: scelte fatte dallo specialista, da confermare.",
+      "recovered": false
+    },
+    {
+      "description": "Diagnostica dell'editor non disponibile: controllo statico limitato alla lettura.",
+      "recovered": false
+    },
+    {
+      "description": "Lo specialista ha dovuto riscrivere un file perche' la scrittura aveva convertito escape \\uXXXX in caratteri letterali.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-11T11:26:04.728Z"
+}

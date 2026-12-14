@@ -1,0 +1,76 @@
+# Configurazione UAT della suite fdr-hybrid (PQ-905). File versionato: contiene SOLO
+# segnaposto `$nome`, mai valori di segreti.
+#
+# Uso:
+# - Stessa gestione delle altre suite (fdr3, wisp, gec): i valori `$nome` sono risolti
+#   da `src.conf.configuration.load_configurations` (anche se annidati, per esempio
+#   dentro `extra_headers`).
+# - Risoluzione locale: Key Vault UAT (login Azure con `az login` e `AZURE_KEY_VAULT_URL`)
+#   oppure `config/.secrets.yaml` (ignorato da Git) con una sezione `uat:` le cui chiavi
+#   sono uguali ai segnaposto senza `$` (per esempio `tas-station-password`).
+#   Il template `config/.secrets_template.yaml` usa ancora nomi vecchi.
+# - Risoluzione NRT: bundle `NRT_SECRETS_BUNDLE` sincronizzato da Key Vault UAT.
+# - Ogni `$nome` usato qui deve esistere GIA' in Key Vault UAT prima di arrivare su main:
+#   la sync notturna dei segreti NRT legge tutti i file `<env>.yaml` sotto `src/integration`,
+#   `src/e2e` e `src/api`, e un nome mancante la fa fallire per tutte le suite.
+# - `PLACEHOLDER` indica un valore non disponibile: chi lo usa deve fermarsi prima di
+#   qualsiasi chiamata di rete.
+
+# Lato PSP, FDR3 (stesso servizio e stesso segreto della suite fdr3).
+psp:
+  url: https://api.uat.platform.pagopa.it/fdr-psp/service/v1
+  key_value: $tas-fdr3-psp-subscription-key
+  key_name: Ocp-Apim-Subscription-Key
+  location: header
+  # Secondi (il client REST passa il valore a `requests` come timeout).
+  timeout: 60
+
+# Identificativi di test, non segreti: stessa struttura e stessi valori della suite fdr3.
+# `station` e `station_password` qui sono quelli di fdr3 (`_03`, senza segreto nel
+# repository) e non sono usati per le letture legacy dell'EC: vedi `soap_ec`.
+global_configuration:
+  psp: "88888888888"
+  channel: "88888888888_01"
+  channel_password: PLACEHOLDER
+  organization: "15376371009"
+  broker_org: "15376371009"
+  broker_psp: "88888888888"
+  station: "15376371009_03"
+  station_password: PLACEHOLDER
+
+# Lato EC, FDR1 legacy (SOAP nodeForPa: nodoChiediElencoFlussiRendicontazione,
+# nodoChiediFlussoRendicontazione). La scelta di URL e Content-Type si fa con la probe
+# di sola lettura (`utility/legacy_probe.py --url-candidate ... --content-type ...`).
+soap_ec:
+  url_candidates:
+    # Indirizzo UAT dichiarato dal WSDL nodeForPa.
+    wsdl: https://api.uat.platform.pagopa.it/nodo-auth/node-for-pa/v1
+    # Indirizzo usato per l'EC dalla suite WISP.
+    wisp: https://api.uat.platform.pagopa.it/nodo-auth/nodo-per-pa/v1
+  # Secondi.
+  timeout: 60
+  verify_ssl: true
+  extra_headers:
+    # Chiave del gateway lato EC: precedente WISP (NUOVA_CONNETTIVITA_SUBSCRIPTION_KEY).
+    # `$tas-nodo-subscription-key` e' invece la chiave lato PSP, non EC: non usarla qui.
+    Ocp-Apim-Subscription-Key: $tas-nuova-connettivita-subscription-key
+  raw_headers:
+    # Candidati: `application/xml` (predefinito) oppure `text/xml; charset=utf-8`.
+    # La probe lo sostituisce con il valore di `--content-type`.
+    Content-Type: application/xml
+  intermediary: "15376371009"
+  # Coppia stazione/password: candidato ricavato dal precedente WISP (stazione
+  # `15376371009_09` di `src/integration/commondata.yaml` con `tas-station-password`).
+  # La coppia corretta potrebbe essere diversa da quella di TAS ed e' in verifica da
+  # parte dell'utente. Se cambia, il nuovo segreto va creato PRIMA in Key Vault UAT.
+  # Una password che non corrisponde alla stazione puo' bloccarla: nessuna chiamata ripetuta.
+  station: "15376371009_09"
+  password: $tas-station-password
+
+# Parametri della suite ibrida. Gli override d'ambiente prevalgono sul file.
+hybrid:
+  # Giorno del flusso: D = oggi UTC - flow_age_days (override FDRHYBRID_FLOW_DATE).
+  flow_age_days: 1
+  # Attesa limitata, valida solo per letture: 0 = una sola lettura (predefinito).
+  poll_timeout_seconds: 0
+  poll_interval_seconds: 10

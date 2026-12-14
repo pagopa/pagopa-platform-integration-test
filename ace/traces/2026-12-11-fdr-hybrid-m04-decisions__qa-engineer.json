@@ -1,0 +1,35 @@
+{
+  "task_id": "2026-12-11-fdr-hybrid-m04-decisions",
+  "agent": "qa-engineer",
+  "started_at": "2026-12-11T12:00:00Z",
+  "ended_at": "2026-12-11T12:10:00Z",
+  "request_summary": "Portare a 60 secondi i timeout di fdr3 (uat/dev) e del client PSP nell'esempio fdr-hybrid e aggiungere la regola .gitignore per il uat.yaml locale.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Cercati override del timeout in fdr3 (nessuno) e altri lettori della configurazione.",
+      "tool": "Grep"
+    },
+    {
+      "description": "Modificati fdr3 uat.yaml e dev.yaml (prima a 5, poi a 60 su decisione aggiornata), uat.yaml.example (psp.timeout 60 e commenti) e .gitignore (regola ancorata); riletti i file.",
+      "tool": "Edit, Read"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "pagopa-platform-integration-test-auto",
+    "detail": "Modifiche nello scope, nessun blocco; segnalati uat.json non coerente, documento unico che cita 5000 e soap_ec.timeout rimasto a 30."
+  },
+  "friction": [
+    {
+      "description": "Decisione cambiata a lavoro in corso: due file riscritti.",
+      "recovered": true
+    },
+    {
+      "description": "Riga di commento troppo lunga nell'esempio, servita una seconda modifica.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-11T12:13:34.230Z"
+}
