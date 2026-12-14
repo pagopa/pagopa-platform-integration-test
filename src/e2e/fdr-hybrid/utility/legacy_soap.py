@@ -807,12 +807,12 @@ _PASSWORD_TAG = re.compile(
     re.IGNORECASE | re.DOTALL,
 )
 _PASSWORD_QUOTED = re.compile(
-    r"""(["'])(password)\1(\s*:\s*)(["'])((?:\\.|(?!\4).)*)\4""",
+    r"""(["'])(password)\1(\s*:\s*)(["'])((?:\\.|(?!\4)[^\\])*)\4""",
     re.IGNORECASE | re.DOTALL,
 )
 _KEY_NAME = r"Ocp-Apim-Subscription-Key"
 _KEY_QUOTED = re.compile(
-    rf"""(["'])({_KEY_NAME})\1(\s*:\s*)(["'])((?:\\.|(?!\4).)*)\4""",
+    rf"""(["'])({_KEY_NAME})\1(\s*:\s*)(["'])((?:\\.|(?!\4)[^\\])*)\4""",
     re.IGNORECASE | re.DOTALL,
 )
 _KEY_COMMA = re.compile(rf"""({_KEY_NAME}["']?[ \t]*,[ \t]*)[^)\r\n]*(\))""", re.IGNORECASE)
