@@ -1,0 +1,59 @@
+{
+  "task_id": "2026-12-14-fdr-hybrid-m05-publisher",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-14T11:00:00Z",
+  "ended_at": "2026-12-14T16:10:00Z",
+  "request_summary": "Aggiornare main, creare il branch PQ-905 con slug semantico e portare a termine M05 (F10+F11): publisher FDR3 idempotente e sua CLI con test unitari, README di suite e verifica unitaria approvata, senza esecuzioni UAT.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Gate Git prima di ogni switch; main aggiornato solo in fast-forward a c4773e7045; creato PQ-905-fdr-hybrid-daily-flow-publisher dopo git check-ref-format e controllo di assenza locale e remota.",
+      "tool": "PowerShell"
+    },
+    {
+      "description": "Letti piano, persona, workflow e API reali (utils_fdr, RestClient, flow_rules); due conflitti piano/API portati all'utente, che ha deciso importi a due decimali letterali e channel_password come fdr3.",
+      "tool": "Read, Grep, AskUserQuestion"
+    },
+    {
+      "description": "Delegato M05 a qa-engineer con contratto completo; verificati al ritorno git status e diff di uat.yaml (solo commenti); riletti staticamente i due moduli contro firme reali di RestClient.request, build_rest_client e FlowDefinition.",
+      "tool": "Agent, PowerShell, Read, Grep"
+    },
+    {
+      "description": "Aggiornato il README di suite (stato, componenti, sezione Publisher, prerequisito truststore) con valutazione ppa-readme: README radice invariato.",
+      "tool": "Edit"
+    },
+    {
+      "description": "Piano di esecuzione approvato dall'utente e delegato a qa-runner; primo giro blocked per truststore assente dal .venv (verificato su log e site-packages); su decisione dell'utente installato solo truststore 0.10.5; secondo giro passed.",
+      "tool": "AskUserQuestion, Agent, PowerShell"
+    },
+    {
+      "description": "Verifica concreta dei risultati del runner: junit bonus-01 tests=603 failures=0 errors=0, dry-run 6 righe planned/ok con 7 operazioni previste, err.log vuoti, hash del test corretto e git status invariato.",
+      "tool": "PowerShell"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "M05 consegnata e verificata in unitaria: 603 passed (run-id fdrhybrid-m05-unit-20261214T155531Z, 1 bonus su 5) e dry-run conforme; nessuna chiamata UAT; nessun commit, push o PR."
+  },
+  "friction": [
+    {
+      "description": "Il piano prevedeva perform_fdr_action per le scritture e il blocco su PLACEHOLDER, incompatibili con importi a due decimali e con il template fdr3: servite due decisioni dell'utente prima della delega.",
+      "recovered": false
+    },
+    {
+      "description": "Piano di esecuzione senza preflight delle dipendenze del .venv: truststore, richiesto da requirements.txt, mancava e il primo giro si e' bloccato in collection; servita una decisione dell'utente per installarlo.",
+      "recovered": false
+    },
+    {
+      "description": "Interruzione dell'utente e compattazione del contesto a meta' lavoro: gli elementi di traccia dell'engineer sono stati recuperati dalla trascrizione della sessione.",
+      "recovered": true
+    },
+    {
+      "description": "Resta aperto il conflitto tra piano par. 5 (data senza offset trattata come UTC) e la regola data all'engineer (differenza senza ipotesi di fuso): da allineare prima di M08.",
+      "recovered": false
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-14T16:03:38.431Z"
+}
