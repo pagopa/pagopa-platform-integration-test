@@ -15,6 +15,12 @@
 #   `src/e2e` e `src/api`, e un nome mancante la fa fallire per tutte le suite.
 # - `PLACEHOLDER` indica un valore non disponibile: chi lo usa deve fermarsi prima di
 #   qualsiasi chiamata di rete.
+# - Unica eccezione documentata (decisione utente 14/12/2026):
+#   `global_configuration.channel_password`. La publisher `utility/publish_daily_flows.py`
+#   lo invia cosi' com'e' come `sender.password` nella creazione del flusso FDR3, anche
+#   quando vale `PLACEHOLDER`, con lo stesso valore usato dal template della suite fdr3.
+#   Un valore vuoto o un `$nome` non risolto la blocca comunque; il valore non viene
+#   mai stampato. Ogni altro valore usato resta soggetto alla regola precedente.
 
 # Lato PSP, FDR3 (stesso servizio e stesso segreto della suite fdr3).
 psp:

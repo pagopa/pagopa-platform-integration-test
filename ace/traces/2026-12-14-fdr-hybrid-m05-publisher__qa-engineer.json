@@ -1,0 +1,60 @@
+{
+  "task_id": "2026-12-14-fdr-hybrid-m05-publisher",
+  "agent": "qa-engineer",
+  "started_at": "2026-12-14T11:07:00Z",
+  "ended_at": "2026-12-14T15:58:00Z",
+  "request_summary": "Implementare F10+F11 di M05: publisher FDR3 idempotente (fdr3_publisher.py) e CLI giornaliera (publish_daily_flows.py) con test unitari, fino a implemented-not-run; poi un fix bonus richiesto da qa-runner.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Lette persona, workflow, python-scripts.instructions.md, README delle utility, sezioni del piano e API reali; nessuna lezione P-NNN attiva.",
+      "tool": "Read, Grep"
+    },
+    {
+      "description": "Delegati al python-utility-engineer registrato i due moduli e i due file di test con contratto completo; scritto in uat.yaml solo il commento sull'eccezione channel_password.",
+      "tool": "Agent, Edit"
+    },
+    {
+      "description": "Riletti staticamente i quattro file, ricontate le funzioni di test con grep, corretto l'assessment README della specialista.",
+      "tool": "Read, Grep"
+    },
+    {
+      "description": "Fix bonus 1 richiesto da qa-runner: in test_publish_daily_flows.py l'helper _run ha il parametro parse_records e il test dell'help non interpreta piu' lo stdout come JSON; asserzioni invariate, nessun file del publisher toccato.",
+      "tool": "Edit"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "Consegna implemented-not-run poi verificata da qa-runner: 603 passed dopo un fix al solo helper di test (test_fdr3_publisher 188, test_publish_daily_flows 136); dry-run conforme."
+  },
+  "notes": "Il python-utility-engineer non e' partecipante ACE configurato: il suo lavoro (4 file nuovi, nessuna esecuzione) e' riportato qui senza identita' propria.",
+  "friction": [
+    {
+      "description": "RestClient con DUMP_HTTP stampa chiave e corpi su stdout: servita una guardia nella CLI che blocca l'esecuzione reale.",
+      "recovered": true
+    },
+    {
+      "description": "Effetti all'import di rest_client (truststore, allure) e di configuration obbligano a import pigri per tenere offline il dry-run.",
+      "recovered": true
+    },
+    {
+      "description": "perform_fdr_action serializza con json= e non e' adatto alle scritture con importi a due decimali: corpi pre-serializzati inviati con lo stesso client.",
+      "recovered": true
+    },
+    {
+      "description": "Il trattino nel nome della suite impedisce l'import come package: duplicati helper privati della probe (debito tecnico).",
+      "recovered": false
+    },
+    {
+      "description": "Conflitto tra piano par. 5 e la regola data sulle date senza offset, segnalato e non risolto.",
+      "recovered": false
+    },
+    {
+      "description": "L'helper _run, scritto insieme ai test mai eseguiti, imponeva stdout tutto JSON anche per l'help: difetto emerso solo in esecuzione e corretto con un tentativo bonus.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-14T16:03:38.431Z"
+}
