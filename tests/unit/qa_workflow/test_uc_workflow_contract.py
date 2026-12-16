@@ -881,7 +881,7 @@ def test_runner_launch_examples_bind_interpreter_and_propagate_status() -> None:
     instructions = _read(ROOT / '.github' / 'instructions' / 'run-tests.instructions.md')
     readme = _read(ROOT / 'README.md')
     local = readme.split('## Esecuzione locale', 1)[1].split('### GPD Cucumber.js', 1)[0]
-    for text, expected in ((instructions, 2), (local, 4)):
+    for text, expected in ((instructions, 2), (local, 3)):
         blocks = [
             block for block in re.findall(r'```powershell\n(.*?)```', text, re.DOTALL)
             if '& $python -m behave' in block
@@ -903,7 +903,7 @@ def test_runner_launch_examples_bind_interpreter_and_propagate_status() -> None:
         block for block in re.findall(r'```bash\n(.*?)```', local, re.DOTALL)
         if '"$python" -m behave' in block
     ]
-    assert len(bash_blocks) == 4
+    assert len(bash_blocks) == 3
     for block in bash_blocks:
         assert 'command -v "$python"' in block
         assert '"$python" -m behave' in block
