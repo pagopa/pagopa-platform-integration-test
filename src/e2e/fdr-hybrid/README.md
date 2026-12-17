@@ -4,7 +4,7 @@ Suite in costruzione (Jira PQ-905, ambiente UAT) per verificare che un flusso di
 
 ## Stato attuale
 
-Sono presenti solo i componenti sotto elencati. Il resto è pianificato e **non esiste ancora**: decodifica XML completa, confronti, step e hook Behave, workflow, voce NRT. I test unitari della cartella sono stati eseguiti in locale il 14/12/2026: 603 passed (`flow_rules.py` 110, `legacy_soap.py` 94, `legacy_probe.py` 75, publisher 188, riga di comando della publisher 136), con trasporto e configurazione finti. Lo stesso giorno il dry-run della publisher per il 13/12/2026 ha prodotto le sei righe attese. Nessuna chiamata UAT è stata ancora eseguita: né la probe né la publisher in modalità reale.
+Sono presenti solo i componenti sotto elencati. Il resto è pianificato e **non esiste ancora**: decodifica XML completa, confronti, step e hook Behave, workflow attivo, voce NRT. Esiste solo il workflow manuale della publisher, con cron commentato (vedi tabella). I test unitari della cartella sono stati eseguiti in locale il 14/12/2026: 603 passed (`flow_rules.py` 110, `legacy_soap.py` 94, `legacy_probe.py` 75, publisher 188, riga di comando della publisher 136), con trasporto e configurazione finti. Lo stesso giorno il dry-run della publisher per il 13/12/2026 ha prodotto le sei righe attese. Nessuna chiamata UAT è stata ancora eseguita: né la probe né la publisher in modalità reale.
 
 | Percorso | Contenuto |
 |---|---|
@@ -16,6 +16,7 @@ Sono presenti solo i componenti sotto elencati. Il resto è pianificato e **non 
 | `utility/legacy_probe.py` | Probe di sola lettura da riga di comando per scoprire indirizzo, `Content-Type`, fault e formato dei flussi FDR1 (vedi «Probe») |
 | `utility/fdr3_publisher.py` | Pubblicazione idempotente su FDR3, lato PSP, di un flusso del dataset, con lettura di ritorno e confronto (vedi «Publisher») |
 | `utility/publish_daily_flows.py` | Riga di comando della publisher: un flusso per ogni riga del dataset del giorno D, dry-run senza rete (vedi «Publisher») |
+| `.github/workflows/fdr-hybrid-publish-flows.yml` (radice del repository) | Workflow della publisher, **solo manuale**: `workflow_dispatch` con `flow_date`, `rows`, `dry_run`; ambiente `uat`; segreti da `NRT_SECRETS_BUNDLE`, rimossi a fine job. Il cron `17 18 * * *` è commentato fino all'attivazione (M12). Il pulsante «Run workflow» compare solo con il file su `main`; una run senza `dry_run` pubblica flussi in UAT in modo irreversibile. Non ancora eseguito in Actions; struttura YAML controllata il 17/12/2026, sintassi delle espressioni GitHub no |
 | `uat.yaml` | Configurazione UAT versionata, come nelle altre suite: contiene solo segnaposto `$nome`, mai valori di segreti; timeout in secondi (PSP e SOAP 60). Unica eccezione al blocco su `PLACEHOLDER`: `global_configuration.channel_password` (vedi «Publisher»). Vedi «Segreti» |
 | `tests/unit/e2e_fdr_hybrid/` (radice del repository) | Test unitari: `test_flow_rules.py` (110 casi), `test_legacy_soap.py` (94), `test_legacy_probe.py` (75), `test_fdr3_publisher.py` (188), `test_publish_daily_flows.py` (136); 603 passed il 14/12/2026. La cartella è ignorata da `.gitignore` (regola `/tests/unit/*`): i test restano locali |
 

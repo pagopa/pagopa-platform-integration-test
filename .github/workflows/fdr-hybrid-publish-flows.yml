@@ -1,0 +1,146 @@
+# ============================================================================
+# WORKFLOW SOLO MANUALE - CRON DISATTIVATO FINO A M12
+#
+# Questo workflow si avvia solo a mano (`workflow_dispatch`) da Actions. Il
+# dispatch e' disponibile dal ramo predefinito (main), quindi dopo il merge.
+# Il cron `17 18 * * *` (scelta utente 15/12/2026) e' COMMENTATO nel blocco `on:`
+# e va riattivato decommentandolo come compito di M12.
+#
+# ATTENZIONE: una run reale (senza dry_run) pubblica flussi su FDR3 (UAT) in
+# modo irreversibile. Per una prova senza effetti usare dry_run=true.
+#
+# Cosa fa: pubblica su FDR3 (UAT) i flussi del dataset fdr-hybrid del giorno D
+# con `src/e2e/fdr-hybrid/utility/publish_daily_flows.py` (idempotente, senza
+# ritentativi; uscite 0 = ok, 1 = almeno una riga fallita, 2 = uso/configurazione).
+#
+# Ordine giornaliero (UTC), valido quando il cron sara' attivo:
+#   1. 05:00 giorno D    sync segreti (nrt-sync-secrets.yml)
+#   2. 18:17 giorno D    questa publisher (cron `17 18 * * *`, scelta utente 15/12/2026)
+#   3. 06:17 giorno D+1  NRT, che legge i flussi pubblicati il giorno D (12 ore dopo)
+# L'orario 18:17Z e' successivo alle 05:00Z, prima delle quali la publisher
+# rifiuta la data odierna.
+#
+# Scelte:
+# - dry_run: la publisher in dry-run e' interamente offline (legge solo la
+#   configurazione non risolta, nessun segreto, nessuna chiamata). Quindi con
+#   dry_run=true la preparazione dei segreti viene SALTATA: nessun segreto viene
+#   materializzato inutilmente e la prova non dipende dal bundle. Il controllo
+#   dei segreti (completezza del bundle) si ottiene solo con l'esecuzione reale.
+# - PYTHONPATH: non serve; lo script aggiunge da se' radice del repository e
+#   cartella utility a sys.path. Si esegue dalla radice del repository.
+# - Input di workflow_dispatch: mai interpolati in `run:`; passati via `env:` e
+#   trasformati in argomenti con un array bash tra virgolette.
+# - Nessun segreto in output e nessuna `DUMP_HTTP` (la publisher la rifiuta).
+# - Tutte le action sono fissate a SHA, le stesse di nrt-run-suite.yml.
+# - Notifica: `TRIGGER` distingue manual/scheduled; con il cron commentato oggi
+#   vale sempre `manual`, ma il ramo `scheduled` resta valido per M12.
+# ============================================================================
+
+name: FDR hybrid - Publish daily flows
+
+on:
+  # Cron disattivato fino a M12; riattivare decommentando le due righe seguenti.
+  # schedule:
+  #   - cron: '17 18 * * *'
+  workflow_dispatch:
+    inputs:
+      flow_date:
+        description: 'Day D of the flows, AAAA-MM-GG (default: today UTC; not before 05:00Z; future refused)'
+        required: false
+        type: string
+      rows:
+        description: 'Comma-separated subset of the dataset rows, e.g. R01,R03 (default: all)'
+        required: false
+        type: string
+      dry_run:
+        description: 'Print the plan only: fully offline, no secrets, no calls'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fdr-hybrid-publish-flows
+  cancel-in-progress: false
+
+jobs:
+  publish_flows:
+    name: Publish FDR hybrid flows - uat
+    runs-on: ubuntu-latest
+    environment: uat
+    timeout-minutes: 30
+    env:
+      SECRETS_RESOLVER: dict
+      TARGET_ENV: uat
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: 3.x
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Materialize NRT environment secrets
+        if: ${{ !inputs.dry_run }}
+        env:
+          NRT_SECRETS_BUNDLE: ${{ secrets.NRT_SECRETS_BUNDLE }}
+        run: python .github/scripts/nrt-prepare-secrets.py src/e2e/fdr-hybrid
+
+      - name: Publish daily flows
+        env:
+          FLOW_DATE: ${{ inputs.flow_date }}
+          ROWS: ${{ inputs.rows }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          args=()
+          if [[ -n "$FLOW_DATE" ]]; then
+            args+=(--date "$FLOW_DATE")
+          fi
+          if [[ -n "$ROWS" ]]; then
+            args+=(--rows "$ROWS")
+          fi
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python src/e2e/fdr-hybrid/utility/publish_daily_flows.py "${args[@]}"
+
+      - name: Remove plaintext secrets
+        if: always()
+        run: rm -f config/.secrets.yaml
+
+  notify_failure:
+    name: Notify FDR hybrid publisher failure
+    if: always() && needs.publish_flows.result == 'failure'
+    needs: [publish_flows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send failure alert to Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_INTEGRATION_TEST_WEBHOOK_URL }}
+          WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TRIGGER: ${{ github.event_name == 'workflow_dispatch' && 'manual' || 'scheduled' }}
+        shell: bash
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo 'SLACK_INTEGRATION_TEST_WEBHOOK_URL is not configured.' >&2
+            exit 1
+          fi
+
+          payload=$(jq -cn \
+            --arg trigger "$TRIGGER" \
+            --arg url "$WORKFLOW_URL" \
+            '{text:("⚠️ FDR hybrid daily flows publication failed (" + $trigger + " run, uat). Flows of the day may be missing for the next NRT read. <" + $url + "|Open workflow run>.")}')
+          curl --silent --show-error --fail-with-body --max-time 20 \
+            -H 'Content-Type: application/json' \
+            --data "$payload" \
+            "$SLACK_WEBHOOK_URL"
