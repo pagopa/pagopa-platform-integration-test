@@ -1,0 +1,28 @@
+{
+  "task_id": "2026-12-17-fdr-hybrid-m06-workflow-template",
+  "agent": "qa-runner",
+  "started_at": "2026-12-17T08:40:00Z",
+  "ended_at": "2026-12-17T08:45:00Z",
+  "request_summary": "Consegnare M06 (F12) di PQ-905: template inattivo del workflow publisher FDR hybrid in .github/workflow-templates, con controllo statico.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Controllo statico approvato dall'utente: parse YAML con .venv python -I e nove asserzioni su trigger, permessi, concorrenza, job, segreti, cleanup, SHA, notify e scope Git; SHA-256 del template registrato.",
+      "tool": "Bash"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "pagopa-platform-integration-test-auto",
+    "detail": "Passed senza consumare attempt 0; limiti: actionlint assente, runtime non verificato."
+  },
+  "notes": "Esito riportato dal runner, non rieseguito dall'orchestratore.",
+  "friction": [
+    {
+      "description": "Script passato da stdin invece che da file temporaneo, per non scrivere file.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-17T08:56:09.113Z"
+}

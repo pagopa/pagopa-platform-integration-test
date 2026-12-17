@@ -1,0 +1,28 @@
+{
+  "task_id": "2026-12-17-fdr-hybrid-m06-promote-workflow",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-17T09:10:00Z",
+  "ended_at": "2026-12-17T09:40:00Z",
+  "request_summary": "M06 PQ-905: spostare il workflow publisher in .github/workflows con cron commentato e riallineare piano e README.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Delegato lo spostamento a qa-engineer, riletto il file e il diff col template, rimosso il template, aggiornato piano e README, chiesta e ottenuta l'approvazione del nuovo controllo statico, delegato al runner.",
+      "tool": "Agent, Bash, Edit, AskUserQuestion"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "File riletto, diff col template limitato a intestazione e blocco on; runner passed."
+  },
+  "notes": "Decisione utente 17/12/2026 che sostituisce la regola nessun file in workflows prima di M12.",
+  "friction": [
+    {
+      "description": "La modifica ha invalidato il controllo statico precedente e riaperto M06: serviti un nuovo piano e una nuova approvazione.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-17T09:02:32.883Z"
+}
