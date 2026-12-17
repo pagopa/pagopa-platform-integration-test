@@ -1,0 +1,35 @@
+{
+  "task_id": "2026-12-17-uc-payopt-003-to-feature",
+  "agent": "qa-analyst",
+  "started_at": "2026-12-17T09:25:00+01:00",
+  "ended_at": "2026-12-17T09:40:00+01:00",
+  "request_summary": "Traduzione dello UC-PAYOPT-003 in feature Gherkin con la skill uc-to-feature.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Scritti 00-run, 01-context, 02-test-data, 03-feature-report, report_traduzione e FEAT_003 (6 scenari, 15 FND, 0 SP); dati dell'avviso e esiti EF-02/EF-03 senza dettaglio forniti dall'umano.",
+      "tool": "create"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "L'orchestratore ha verificato su disco l'esistenza dei sei file; readiness bozza per placeholder dati e copertura parziale."
+  },
+  "notes": "Nessun bullet ACE attivo. Nessuna documentazione ne' fonte dati.",
+  "friction": [
+    {
+      "description": "Lanciato un comando PowerShell non ammesso (Get-ChildItem) per listare file; sola lettura, poi usati glob e view.",
+      "recovered": true
+    },
+    {
+      "description": "behave non disponibile per behave --lang-help it; keyword dalle istruzioni.",
+      "recovered": true
+    },
+    {
+      "description": "Suite OdP assente dal README: tag di esecuzione scelto provvisoriamente @skip.",
+      "recovered": true
+    }
+  ]
+}
