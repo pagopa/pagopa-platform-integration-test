@@ -1,0 +1,40 @@
+{
+  "task_id": "2026-12-17-fdr-hybrid-m06-workflow-template",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-17T08:00:00Z",
+  "ended_at": "2026-12-17T09:00:00Z",
+  "request_summary": "Consegnare M06 (F12) di PQ-905: template inattivo del workflow publisher FDR hybrid in .github/workflow-templates, con controllo statico.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letti piano (M06, §3.3, §13), persona, routing, operations e ACE; confermato il branch con l'utente, che ha scelto un nuovo branch; verificato che M05 fosse mergiata (PR 250), gate Git, fast-forward di main e creazione di PQ-905-fdr-hybrid-publish-workflow-template.",
+      "tool": "Bash, Read, AskUserQuestion"
+    },
+    {
+      "description": "Delegato F12 a qa-engineer con brief e ownership del solo template; riletto il file consegnato contro i requisiti del piano e git status (solo file nuovo non tracciato).",
+      "tool": "Agent, Read, Bash"
+    },
+    {
+      "description": "Piano esatto del controllo statico approvato dall'utente e delegato a qa-runner (passed); assessment README: aggiornati stato e tabella componenti di src/e2e/fdr-hybrid/README.md.",
+      "tool": "AskUserQuestion, Agent, Edit"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "Template consegnato, riletto e controllato staticamente dal runner; nessuna esecuzione in Actions."
+  },
+  "notes": "Deviazione dal piano: PYTHONPATH non impostato perche' lo script ha il bootstrap di sys.path.",
+  "friction": [
+    {
+      "description": "Il manifest ACE dichiara runtime gh/* mentre l'esecuzione avviene da Claude Code tramite wrapper.",
+      "recovered": true
+    },
+    {
+      "description": "Il piano indica PYTHONPATH per la publisher ma lo script ne ha gia' il bootstrap: divergenza gestita come deviazione documentata.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-17T08:56:09.113Z"
+}

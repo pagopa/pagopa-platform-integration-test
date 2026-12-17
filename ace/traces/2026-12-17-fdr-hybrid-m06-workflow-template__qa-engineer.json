@@ -1,0 +1,32 @@
+{
+  "task_id": "2026-12-17-fdr-hybrid-m06-workflow-template",
+  "agent": "qa-engineer",
+  "started_at": "2026-12-17T08:20:00Z",
+  "ended_at": "2026-12-17T08:30:00Z",
+  "request_summary": "Consegnare M06 (F12) di PQ-905: template inattivo del workflow publisher FDR hybrid in .github/workflow-templates, con controllo statico.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letti piano §3.3, nrt-run-suite.yml, nrt-sync-secrets.yml, nrt-prepare-secrets.py e publish_daily_flows.py; scritto .github/workflow-templates/fdr-hybrid-publish-flows.yml con input via env, SHA fissati, cleanup e notify_failure.",
+      "tool": "Read, Grep, Write"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "implemented-not-run; l'orchestratore ha riletto il file e lo ha confrontato con i requisiti del brief."
+  },
+  "notes": "Scelta documentata: con dry_run=true il passo dei segreti e' saltato.",
+  "friction": [
+    {
+      "description": "Il percorso del piano e' nella radice del repository, non nella cartella superiore.",
+      "recovered": true
+    },
+    {
+      "description": "Nessun validatore YAML disponibile per il ruolo: controllo solo statico per lettura.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-17T08:56:09.113Z"
+}
