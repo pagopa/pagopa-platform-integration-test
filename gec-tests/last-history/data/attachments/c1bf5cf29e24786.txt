@@ -1,0 +1,20 @@
+POST https://api.uat.platform.pagopa.it/afm/calculator-service/v1/psps/PPAYITR1XXX/fees
+Params: {}
+Headers: {"User-Agent": "python-requests/2.33.0", "Accept-Encoding": "gzip, deflate, zstd", "Accept": "*/*", "Connection": "keep-alive", "Ocp-Apim-Subscription-Key": "***"}
+
+{
+  "paymentAmount": 799999999999988,
+  "primaryCreditorInstitution": "77777777777",
+  "bin": "309500",
+  "paymentMethod": "PO",
+  "transferList": [
+    {
+      "creditorInstitution": "77777777777",
+      "transferCategory": "TAX1"
+    },
+    {
+      "creditorInstitution": "77777777778",
+      "transferCategory": "TAX2"
+    }
+  ]
+}
