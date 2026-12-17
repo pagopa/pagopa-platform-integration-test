@@ -1,0 +1,47 @@
+{
+  "task_id": "2026-12-14-fdr-hybrid-m05-publisher",
+  "agent": "qa-runner",
+  "started_at": "2026-12-14T13:26:00Z",
+  "ended_at": "2026-12-14T16:00:00Z",
+  "request_summary": "Eseguire il piano approvato di M05: test unitari di tests/unit/e2e_fdr_hybrid e, se verdi, dry-run offline del publisher per il 13/12/2026, con al massimo 5 fix bonus tramite qa-engineer.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Primo giro (run-id fdrhybrid-m05-unit-20261214T132727Z): SHA-256 degli 11 file, initial-00 con exit 2 per ModuleNotFoundError truststore in collection; diagnosi per lettura di requirements.txt e site-packages; fermato come blocked senza fix.",
+      "tool": "PowerShell, Read"
+    },
+    {
+      "description": "Secondo giro dopo l'installazione di truststore decisa dall'utente (run-id fdrhybrid-m05-unit-20261214T155531Z): initial-00 con 1 failed su 603 nel test dell'help; diagnosi e delega del fix a qa-engineer limitata al file di test.",
+      "tool": "PowerShell, Agent"
+    },
+    {
+      "description": "bonus-01: exit 0, 603 passed, conteggi per file letti da junit.xml; dryrun-00: exit 0, stderr vuoto, 6 righe JSON R01..R06 planned/ok con 7 operazioni previste e nessun campo sensibile; hash finali e git status controllati.",
+      "tool": "PowerShell"
+    }
+  ],
+  "outcome": {
+    "status": "success",
+    "evaluated_by": "verified",
+    "detail": "Passed dopo 1 tentativo bonus su 5; l'orchestratore ha ricontrollato junit (603/0/0/0), output del dry-run, err.log vuoti e git status."
+  },
+  "friction": [
+    {
+      "description": "Il piano non prevedeva un preflight di sola lettura delle dipendenze del .venv rispetto a requirements.txt: il disallineamento e' emerso solo al primo import di src.utility.rest.",
+      "recovered": false
+    },
+    {
+      "description": "Il manifest ACE dichiara platform copilot e runtime gh/qa-runner mentre l'esecuzione avviene da Claude Code tramite il wrapper .claude.",
+      "recovered": true
+    },
+    {
+      "description": "Il piano non definiva il nome della prima esecuzione della fase 2 dopo un bonus: usato dryrun-00 e dichiarato nel report.",
+      "recovered": true
+    },
+    {
+      "description": "Con Start-Process -PassThru e' servito leggere Handle subito dopo l'avvio per avere un ExitCode affidabile.",
+      "recovered": true
+    }
+  ],
+  "counted_for_playbook_at": "2026-12-14T16:03:38.431Z"
+}

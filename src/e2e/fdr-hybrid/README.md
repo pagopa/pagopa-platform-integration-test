@@ -4,7 +4,7 @@ Suite in costruzione (Jira PQ-905, ambiente UAT) per verificare che un flusso di
 
 ## Stato attuale
 
-Sono presenti solo i componenti sotto elencati. Il resto è pianificato e **non esiste ancora**: publisher, decodifica XML completa, confronti, step e hook Behave, workflow, voce NRT. I test unitari della cartella sono stati eseguiti in locale l'11/12/2026: 279 passed (`flow_rules.py` 110, `legacy_soap.py` 94, `legacy_probe.py` 75), con trasporto e configurazione finti. Nessuna chiamata UAT è stata ancora eseguita, nemmeno la probe.
+Sono presenti solo i componenti sotto elencati. Il resto è pianificato e **non esiste ancora**: decodifica XML completa, confronti, step e hook Behave, workflow, voce NRT. I test unitari della cartella sono stati eseguiti in locale il 14/12/2026: 603 passed (`flow_rules.py` 110, `legacy_soap.py` 94, `legacy_probe.py` 75, publisher 188, riga di comando della publisher 136), con trasporto e configurazione finti. Lo stesso giorno il dry-run della publisher per il 13/12/2026 ha prodotto le sei righe attese. Nessuna chiamata UAT è stata ancora eseguita: né la probe né la publisher in modalità reale.
 
 | Percorso | Contenuto |
 |---|---|
@@ -14,8 +14,10 @@ Sono presenti solo i componenti sotto elencati. Il resto è pianificato e **non 
 | `utility/flow_rules.py` | Dataset deterministico delle sei righe e regole di identificazione (vedi sotto) |
 | `utility/legacy_soap.py` | Buste SOAP `nodoChiediElencoFlussiRendicontazione` e `nodoChiediFlussoRendicontazione`, lettura strutturata delle risposte (fault compreso), guardie `[TEST NON VALIDO]` e offuscamento di password e chiavi. Invio tramite `send_raw_soap_request` di `src/utility/soap` |
 | `utility/legacy_probe.py` | Probe di sola lettura da riga di comando per scoprire indirizzo, `Content-Type`, fault e formato dei flussi FDR1 (vedi «Probe») |
-| `uat.yaml` | Configurazione UAT versionata, come nelle altre suite: contiene solo segnaposto `$nome`, mai valori di segreti; timeout in secondi (PSP e SOAP 60). Vedi «Segreti» |
-| `tests/unit/e2e_fdr_hybrid/` (radice del repository) | Test unitari: `test_flow_rules.py` (110 casi), `test_legacy_soap.py` (94), `test_legacy_probe.py` (75); 279 passed l'11/12/2026. La cartella è ignorata da `.gitignore` (regola `/tests/unit/*`): i test restano locali |
+| `utility/fdr3_publisher.py` | Pubblicazione idempotente su FDR3, lato PSP, di un flusso del dataset, con lettura di ritorno e confronto (vedi «Publisher») |
+| `utility/publish_daily_flows.py` | Riga di comando della publisher: un flusso per ogni riga del dataset del giorno D, dry-run senza rete (vedi «Publisher») |
+| `uat.yaml` | Configurazione UAT versionata, come nelle altre suite: contiene solo segnaposto `$nome`, mai valori di segreti; timeout in secondi (PSP e SOAP 60). Unica eccezione al blocco su `PLACEHOLDER`: `global_configuration.channel_password` (vedi «Publisher»). Vedi «Segreti» |
+| `tests/unit/e2e_fdr_hybrid/` (radice del repository) | Test unitari: `test_flow_rules.py` (110 casi), `test_legacy_soap.py` (94), `test_legacy_probe.py` (75), `test_fdr3_publisher.py` (188), `test_publish_daily_flows.py` (136); 603 passed il 14/12/2026. La cartella è ignorata da `.gitignore` (regola `/tests/unit/*`): i test restano locali |
 
 ## Idea di fondo
 
@@ -59,7 +61,48 @@ Al momento non c'è nulla da eseguire a livello di suite. I test unitari, dalla 
 .venv\Scripts\python.exe -B -m pytest tests\unit\e2e_fdr_hybrid -q -ra -p no:cacheprovider
 ```
 
-Richiedono `pytest`, i pacchetti di `requirements.txt` e `behave` (1.2.6). Non usano rete né segreti.
+Richiedono `pytest`, i pacchetti di `requirements.txt` e `behave` (1.2.6). I test della publisher importano `src.utility.rest`, che ha bisogno di `truststore`: un `.venv` creato prima che fosse aggiunto a `requirements.txt` va aggiornato. Non usano rete né segreti.
+
+Il piano della publisher si vede senza rete né segreti con il dry-run (vedi «Publisher»).
+
+## Publisher
+
+La publisher pubblica su FDR3, lato PSP, un flusso per ogni riga del dataset del giorno D. Va lanciata una volta al giorno; il test del giorno D+1 legge poi quei flussi da FDR1.
+
+```powershell
+python src\e2e\fdr-hybrid\utility\publish_daily_flows.py --date 2026-12-13 --dry-run
+```
+
+| Argomento | Valori |
+|---|---|
+| `--date` | Giorno D, `AAAA-MM-GG`; predefinito oggi UTC. Non sono ammessi un giorno futuro né oggi prima delle 05:00:00Z (`fdrDate` è D alle 05:00:00Z), nemmeno in dry-run. I giorni passati sono ammessi. `FDRHYBRID_FLOW_DATE` qui non vale: è l'override lato test |
+| `--rows` | Sottoinsieme di `R01..R06` separato da virgole, per esempio `R04`. Una riga sconosciuta o ripetuta è un errore d'uso. Predefinito: tutte |
+| `--dry-run` | Stampa il piano senza chiamate (vedi sotto) |
+
+Per ogni riga:
+
+1. legge il flusso pubblicato (revisione 1). Se c'è ed è uguale al dataset la riga è `already-published`; se c'è ma è diverso la riga fallisce **senza scrivere nulla**;
+2. se non è pubblicato, cerca una bozza lasciata da una run precedente e la cancella;
+3. crea il flusso, aggiunge tutti i pagamenti con una sola richiesta, pubblica e rilegge il flusso per confrontarlo con il dataset (`published`).
+
+Nessuna chiamata viene ripetuta. Una scrittura interrotta, per esempio da un timeout, chiude la riga come `failed` e la run successiva la riprende: cancella la bozza e ricrea il flusso, oppure trova il flusso pubblicato e lo confronta. Una riga fallita non ferma le altre.
+
+Il confronto riguarda `fdr`, `revision` (1), `status` (`PUBLISHED`), `totPayments` e `sumPayments` dichiarati e calcolati, `fdrDate` come istante (confronto in UTC; una data senza fuso è sempre una differenza) e `regulationDate` come giorno. I pagamenti pubblicati non vengono ancora confrontati. Ogni differenza è una riga `[PUBLISHER] <campo> | flusso=<fdr> riga=<Rnn> | atteso=<valore> | trovato=<valore>`.
+
+Gli importi viaggiano come numeri JSON con esattamente due decimali (`100.00`), come richiede l'XSD FDR1. Per questo creazione e aggiunta dei pagamenti inviano un corpo già serializzato, con lo stesso `RestClient` e gli stessi percorsi di `perform_fdr_action` della suite fdr3, che li scriverebbe come `100.0`. Letture, cancellazione della bozza e pubblicazione passano da `perform_fdr_action`.
+
+**Dry-run.** Non carica segreti, non usa Key Vault e non fa chiamate. Legge `uat.yaml` senza risolvere i `$nome`, controlla solo `psp`, `organization`, `broker_psp` e `channel` di `global_configuration` e stampa per ogni riga il flusso e le operazioni previste (`planned_operations`).
+
+**Esecuzione reale.** Prima di qualsiasi chiamata:
+
+- si ferma se `DUMP_HTTP` è impostata, perché il client REST stamperebbe chiave e corpi;
+- carica la configurazione con `load_configurations` (servono i segreti, vedi «Segreti») e controlla ogni valore usato: un valore vuoto, `PLACEHOLDER` o un `$nome` non risolto la ferma. Unica eccezione, decisa il 14/12/2026: `global_configuration.channel_password` viene inviato così com'è come `sender.password`, anche se vale `PLACEHOLDER`, come nel template della suite fdr3.
+
+Stampa su stdout una riga JSON per ogni riga del dataset (`row`, `fdr`, `flow_date`, `action`, `tot_payments`, `sum_payments`, `operations` con stato HTTP o tipo di eccezione, `outcome`, `message`) e su stderr gli errori d'uso o di configurazione, sempre in JSON. Non stampa mai corpi, chiavi o password.
+
+Codici di uscita: `0` righe tutte pubblicate o già pubblicate (in dry-run: piano costruito); `1` almeno una riga fallita; `2` errore d'uso o di configurazione, senza alcuna chiamata.
+
+**La pubblicazione reale non si annulla**: in UAT i flussi pubblicati non si modificano né si cancellano. Se FDR3 restituisse date o importi in una forma diversa da quella attesa, la riga fallirebbe dopo una pubblicazione già avvenuta. Per la prima esecuzione reale conviene quindi una sola riga (`--rows R04`).
 
 ## Probe
 
@@ -87,7 +130,7 @@ La suite gestisce configurazione e segreti come fdr3, wisp e gec: `uat.yaml` è 
 
 | Segnaposto | Uso |
 |---|---|
-| `tas-fdr3-psp-subscription-key` | chiave lato PSP per FDR3 (stessa della suite fdr3) |
+| `tas-fdr3-psp-subscription-key` | chiave lato PSP per FDR3 (stessa della suite fdr3), usata dalla publisher |
 | `tas-nuova-connettivita-subscription-key` | chiave del gateway lato EC per le letture FDR1 (precedente WISP) |
 | `tas-station-password` | password della stazione EC `15376371009_09` (precedente WISP) |
 
