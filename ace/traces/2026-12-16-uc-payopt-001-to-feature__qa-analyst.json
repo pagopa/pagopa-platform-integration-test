@@ -1,0 +1,39 @@
+{
+  "task_id": "2026-12-16-uc-payopt-001-to-feature",
+  "agent": "qa-analyst",
+  "started_at": "2026-12-16T12:25:00+01:00",
+  "ended_at": "2026-12-16T12:46:00+01:00",
+  "request_summary": "Traduzione dello UC-PAYOPT-001 in feature Gherkin con la skill uc-to-feature (context, test-data, assemblaggio).",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Primo tentativo: bloccato perche' le cartelle di run e feature non esistevano e l'analista non puo' crearle; nessun file scritto, domande funzionali restituite.",
+      "tool": "agent response"
+    },
+    {
+      "description": "Seconda invocazione con risposte umane: scritti 00-run, 01-context, 02-test-data, 03-feature-report, report_traduzione e la feature FEAT_001 (11 scenari in bozza, 15 FND, 0 SP).",
+      "tool": "create"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "L'orchestratore ha verificato che i sei file esistono su disco e che la feature e' leggibile; la readiness resta bozza per placeholder dati e Q-004 aperta."
+  },
+  "notes": "Nessun bullet ACE attivo. Documento PFM-1 allegato dall'utente inesistente.",
+  "friction": [
+    {
+      "description": "L'analista non ha strumenti per creare cartelle: il workflow presuppone le cartelle di run, serve un passo di preparazione dell'orchestratore.",
+      "recovered": true
+    },
+    {
+      "description": "behave non disponibile per behave --lang-help it; keyword prese dagli esempi del repository.",
+      "recovered": true
+    },
+    {
+      "description": "Identita' di run, revisione UC e nome file richiedono accordo umano ma la delega non ha un canale diretto.",
+      "recovered": true
+    }
+  ]
+}

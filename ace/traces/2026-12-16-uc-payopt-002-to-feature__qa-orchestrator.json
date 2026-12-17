@@ -1,0 +1,35 @@
+{
+  "task_id": "2026-12-16-uc-payopt-002-to-feature",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-16T14:29:00+01:00",
+  "ended_at": "2026-12-16T14:57:00+01:00",
+  "request_summary": "Richiesta di eseguire uc-to-feature su UC-PAYOPT-002, instradata alla QA-analyst.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letto lo UC, verificati branch e stato Git, chiesti all'umano cartella feature, documentazione, dati e esito EF-06; creata la cartella di run.",
+      "tool": "view/powershell/ask_user"
+    },
+    {
+      "description": "Delegata la traduzione alla QA-analyst e verificata su disco l'esistenza dei file prodotti.",
+      "tool": "task/powershell"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "Feature e report presenti su disco; readiness bozza. Nessun test, commit o PR."
+  },
+  "notes": "Nessun bullet ACE attivo.",
+  "friction": [
+    {
+      "description": "La cartella di run e' stata creata in parallelo alla delega invece che prima; nessun danno ma l'ordine corretto e' prima la cartella.",
+      "recovered": true
+    },
+    {
+      "description": "node non installato: il passo di privacy ACE non e' eseguibile.",
+      "recovered": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": "2026-12-17-uc-payopt-003-to-feature",
+  "agent": "qa-orchestrator",
+  "started_at": "2026-12-17T09:24:00+01:00",
+  "ended_at": "2026-12-17T09:42:00+01:00",
+  "request_summary": "Richiesta di eseguire uc-to-feature su UC-PAYOPT-003, instradata alla QA-analyst.",
+  "playbook_bullets_seen": [],
+  "playbook_bullets_cited": [],
+  "actions": [
+    {
+      "description": "Letto lo UC, verificati branch e stato Git, chiesti all'umano i dettagli funzionali, creata la cartella di run prima della delega.",
+      "tool": "view/powershell/ask_user"
+    },
+    {
+      "description": "Delegata la traduzione alla QA-analyst e verificata su disco l'esistenza dei file prodotti.",
+      "tool": "task/powershell"
+    }
+  ],
+  "outcome": {
+    "status": "partial",
+    "evaluated_by": "verified",
+    "detail": "Feature e report presenti su disco; readiness bozza. Nessun test, commit o PR."
+  },
+  "notes": "Nessun bullet ACE attivo.",
+  "friction": [
+    {
+      "description": "node non installato: il passo di privacy ACE non e' eseguibile e le trace dei task UC-001, 002 e 003 restano non sanitizzate.",
+      "recovered": false
+    }
+  ]
+}
