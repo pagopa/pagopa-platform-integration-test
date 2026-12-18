@@ -1,0 +1,32 @@
+POST https://api.uat.platform.pagopa.it/afm/calculator-service/v2/fees
+Params: {"maxOccurrences": "10"}
+Headers: {"User-Agent": "python-requests/2.33.0", "Accept-Encoding": "gzip, deflate, zstd", "Accept": "*/*", "Connection": "keep-alive", "Ocp-Apim-Subscription-Key": "***"}
+
+{
+  "bin": "309500",
+  "paymentMethod": "CP",
+  "touchpoint": "CHECKOUT",
+  "idPspList": null,
+  "paymentNotice": [
+    {
+      "primaryCreditorInstitution": "77777777777",
+      "paymentAmount": 899999999998993,
+      "transferList": [
+        {
+          "creditorInstitution": "77777777777",
+          "transferCategory": "TAX1"
+        }
+      ]
+    },
+    {
+      "primaryCreditorInstitution": "77777777778",
+      "paymentAmount": 1000,
+      "transferList": [
+        {
+          "creditorInstitution": "77777777778",
+          "transferCategory": "TAX2"
+        }
+      ]
+    }
+  ]
+}
