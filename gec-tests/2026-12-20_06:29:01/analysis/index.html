@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>🤖 AI Analysis · GEC - NRT ANALYSIS · 2026-12-20_06:29:01</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    body { background-color: #f5f8fa; padding: 2rem; }
+    .hero {
+      background-color: #6f42c1;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      border-radius: 0.5rem;
+    }
+    .content-card {
+      background: white;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    .content-card h2 { margin-top: 1.5rem; color: #6f42c1; }
+    .content-card h3 { color: #495057; }
+    .content-card pre {
+      background: #f1f3f5;
+      padding: 0.75rem;
+      border-radius: 0.35rem;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    .hero code {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+    }
+    .content-card code {
+      color: #ff61b0;
+      background: #fff0f7;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    footer code {
+      color: #6f42c1;
+      background: #f3ebff;
+      padding: 0.1rem 0.3rem;
+      border-radius: 0.25rem;
+    }
+    .btn-secondary { background-color: #6c757d; border: none; }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="display-6">🤖 AI Analysis · GEC - NRT ANALYSIS</h1>
+  <p class="lead mb-1">Run: <code>2026-12-20_06:29:01</code></p>
+  
+  <p class="mb-0"><a class="link-light" href="full.html">Analisi completa di tutte le suite</a></p>
+  
+</header>
+
+<div class="container">
+  <div class="content-card">
+    <div id="analysis-content">
+      <div class="text-center text-muted">Rendering in corso...</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Powered by GitHub Models · Model: <code>gemini-3.5-flash-lite</code></p>
+</footer>
+
+<script>
+  const markdown = "## Suite: gec\n\n# 1. Ricerca con importo negativo per entrambi i metodi di pagamento di test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo negativo per entrambi i metodi di pagamento di test`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order...\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 409, in step_assert_alphabetic_order\n    assert names == expected_order, (\n```\n### Root cause\nPayment methods sorting logic returned items out of the expected alphabetical order due to case sensitivity or list ordering bugs.\n### Category\napplication bug\n### Recommended action\nFix sorting implementation in the GEC payment methods API response builder to handle casing consistently.\n\n---\n\n# 2. Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Forbidden payment methods found: [\u0027CARDS-test\u0027, \u0027PAYPAL-test\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 372, in step_assert_payment_methods_absent\n    raise AssertionError(f\"Forbidden payment methods found: {sorted(ids.intersection(forbidden))}\")\n```\n### Root cause\nGEC configuration returned test payment methods that should have been excluded for the specified user device.\n### Category\ntest data\n### Recommended action\nReview and correct GEC configuration data for device-specific payment method mappings.\n\n---\n\n# 3. Ricerca con importo in intervallo per entrambi i metodi di pagamento di test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo in intervallo per entrambi i metodi di pagamento di test`\n- **message**: AssertionError: Method \u0027PAYPAL-test\u0027: expected status \u0027ENABLED\u0027, got \u0027DISABLED\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 501, in step_assert_payment_method_states\n    assert actual_status == expected_status, (\n```\n### Root cause\nPAYPAL-test method status evaluation failed incorrectly evaluating amount ranges.\n### Category\napplication bug\n### Recommended action\nVerify amount range evaluation logic in GEC for payment method availability.\n\n---\n\n# 4. Ricerca senza indicare il dispositivo utente\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca senza indicare il dispositivo utente`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order...\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 409, in step_assert_alphabetic_order\n    assert names == expected_order, (\n```\n### Root cause\nPayment methods list ordering does not match the expected alphabetical sequence.\n### Category\napplication bug\n### Recommended action\nEnsure the sorting algorithm normalizes strings alphabetically without case-sensitivity issues.\n\n---\n\n# 5. Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Forbidden payment methods found: [\u0027CARDS-test\u0027, \u0027PAYPAL-test\u0027]\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 372, in step_assert_payment_methods_absent\n    raise AssertionError(f\"Forbidden payment methods found: {sorted(ids.intersection(forbidden))}\")\n```\n### Root cause\nTest payment methods were returned despite touchpoint filtering rules.\n### Category\ntest data\n### Recommended action\nCorrect touchpoint configuration rules in GEC for test payment methods.\n\n---\n\n# 6. Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test`\n- **message**: AssertionError: Method \u0027PAYPAL-test\u0027: expected status \u0027DISABLED\u0027, got \u0027ENABLED\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 501, in step_assert_payment_method_states\n    assert actual_status == expected_status, (\n```\n### Root cause\nPAYPAL-test remained enabled when evaluated against out-of-range amounts.\n### Category\napplication bug\n### Recommended action\nFix amount validation logic for payment method enabling/disabling in GEC.\n\n---\n\n# 7. Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test`\n- **message**: AssertionError: Method \u0027PAYPAL-test\u0027: expected status \u0027DISABLED\u0027, got \u0027ENABLED\u0027\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 501, in step_assert_payment_method_states\n    assert actual_status == expected_status, (\n```\n### Root cause\nPAYPAL-test status was not correctly disabled when tested with out-of-range amounts.\n### Category\napplication bug\n### Recommended action\nReview range validation implementation for PAYPAL-test in GEC.\n\n---\n\n# 8. Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order...\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 409, in step_assert_alphabetic_order\n    assert names == expected_order, (\n```\n### Root cause\nAlphabetical sorting order failed due to case sensitivity in payment method descriptions.\n### Category\napplication bug\n### Recommended action\nApply case-insensitive sorting on payment method lists.\n\n---\n\n# 9. Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento\n- **status**: failed\n- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento`\n- **message**: AssertionError: Payment methods after the first are not in alphabetical order...\n- **trace**:\n```\nFile \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py\", line 1329, in run\n    match.run(runner.context)\n  File \"/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py\", line 98, in run\n    self.func(context, *args, **kwargs)\n  File \"src/integration/gec/steps/feat_001_common_steps.py\", line 409, in step_assert_alphabetic_order\n    assert names == expected_order, (\n```\n### Root cause\nAlphabetical sorting order failed due to case sensitivity in payment method descriptions.\n### Category\napplication bug\n### Recommended action\nApply case-insensitive sorting on payment method lists.\n\n---\n\n## Common patterns\nGEC failures cluster around two main issues: sorting order assertions failing due to case-sensitivity handling in payment method names, and incorrect status/presence filtering for test payment methods (specifically PAYPAL-test).";
+  const target = document.getElementById('analysis-content');
+  if (markdown && markdown.trim().length > 0) {
+    target.innerHTML = marked.parse(markdown);
+  } else {
+    target.innerHTML = '<div class="alert alert-warning">Nessuna analisi disponibile per questa run.</div>';
+  }
+</script>
+
+</body>
+</html>
