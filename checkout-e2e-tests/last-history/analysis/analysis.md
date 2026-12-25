@@ -1,33 +1,6 @@
 ## Suite: checkout
 
-# 1. Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1
-- **status**: failed
-- **fullName**: `Attivazione pagamento: Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999`
-- **message**: AssertionError: Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemi nella risposta'
-- **trace**:
-```
-File "/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
-    match.run(runner.context)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
-    self.func(context, *args, **kwargs)
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 245, in step_error_modal_header
-    assert expected_header in header_text, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-The application returned a generic creditor institution error modal instead of the expected unknown payment error modal (`PAA_PAGAMENTO_SCONOSCIUTO`).
-
-### Category
-application bug
-
-### Recommended action
-Verify the backend error mapping logic for invalid notice codes in the specified range to ensure it correctly returns unknown payment status instead of service error.
-
----
-
-# 2. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
+# 1. Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1
 - **status**: failed
 - **fullName**: `Attivazione pagamento Autenticato: Un pagamento con configurazione carta "Poste" viene completato con successo`
 - **message**: AssertionError: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'
@@ -44,13 +17,40 @@ File "/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Payment authorization or execution failed during NPG card flow with Poste card configuration in authenticated context.
+NPG payment transaction failed during execution with "Poste" card configuration instead of succeeding.
 
 ### Category
-environment
+application bug
 
 ### Recommended action
-Check NPG gateway logs and mock service/sandbox responses for Poste card authorization failures during testing.
+Inspect NPG gateway integration logs and downstream simulator responses for Poste card authorizations.
+
+---
+
+# 2. Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999 -- @1.1
+- **status**: failed
+- **fullName**: `Attivazione pagamento: Viene mostrato l'errore PAA_PAGAMENTO_SCONOSCIUTO per codice avviso non valido nell'intervallo 302400000000000000-302409999999999999`
+- **message**: AssertionError: Expected modal header to contain 'Non riusciamo a trovare l’avviso', but got: 'L’Ente Creditore sta avendo problemas nella risposta'
+- **trace**:
+```
+File "/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/model.py", line 1329, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave/matchers.py", line 98, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/e2e/checkout/steps/checkout_npg.py", line 245, in step_error_modal_header
+    assert expected_header in header_text, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+### Root cause
+The backend returned a generic timeout/communication error instead of mapping `PAA_PAGAMENTO_SCONOSCIUTO` to the unknown notice UI error modal.
+
+### Category
+application bug
+
+### Recommended action
+Verify notice activation fault mapping logic in the Checkout backend when receiving unknown notice errors.
 
 ---
 
@@ -71,114 +71,53 @@ File "/opt/hostedtoolcache/Python/3.15.3/x64/lib/python3.15/site-packages/behave
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Payment authorization or execution failed during NPG card flow with Poste card configuration in unauthenticated context.
-
-### Category
-environment
-
-### Recommended action
-Check NPG integration mocks and payment gateway connectivity for Poste payment method configuration.
-
----
-
-## Common patterns
-- **NPG Integration Failures**: Multiple tests executing payments with "Poste" cards failed with generic failure messages, indicating an issue with downstream NPG mock/sandbox payment processing for that provider.
-
-
-## Suite: fdr3
-
-No test failures found in the 'FDR-3' suite. Execution completed with all tests passing.
-
-
-## Suite: gec
-
-# 1. Recupero delle commissioni per CI, importo, metodo e singolo PSP
-- **status**: failed
-- **fullName**: `Recupero delle commissioni: Recupero delle commissioni per CI, importo, metodo e singolo PSP`
-- **message**: AssertionError: Expected 2 bundle options, got 0
-- **trace**:
-```
-[... earlier frames omitted ...]
-    assert len(ordered_bundles) == len(expected_rows), (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Fee calculation service returned 0 bundle options instead of the expected 2.
-
-### Category
-test data
-
-### Recommended action
-Verify active bundles configuration and test setup data in GEC for the targeted PSP, CI, and payment method.
-
----
-
-# 2. Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento`
-- **message**: AssertionError: Forbidden payment methods found: ['CARDS-test', 'PAYPAL-test']
-- **trace**:
-```
-[... earlier frames omitted ...]
-    raise AssertionError(f"Forbidden payment methods found: {sorted(ids.intersection(forbidden))}")
-```
-### Root cause
-Payment methods configured as forbidden for touchpoint `IO` (`CARDS-test`, `PAYPAL-test`) were returned in search results.
+NPG payment transaction failed during execution with "Poste" card configuration instead of succeeding.
 
 ### Category
 application bug
 
 ### Recommended action
-Inspect filtering logic in GEC payment method search API when evaluating touchpoint constraints.
+Inspect NPG gateway integration logs and downstream simulator responses for Poste card authorizations.
 
 ---
 
-# 3. Recupero delle commissioni per CI, importo, metodo, touchpoint e singolo PSP
+## Common patterns
+- **NPG Poste Card Payment Failures**: Multiple tests expecting payment completion using "Poste" card configuration failed with 'Il pagamento non è andato a buon fine'.
+
+---
+
+## Suite: fdr3
+
+Execution completed successfully; no test failures occurred in the FDR-3 suite.
+
+---
+
+## Suite: gec
+
+# 1. Ordinamento delle opzioni bundle per criterio e priorità onUsFirst -- @1.3
 - **status**: failed
-- **fullName**: `Recupero delle commissioni del PSP: Recupero delle commissioni per CI, importo, metodo, touchpoint e singolo PSP`
-- **message**: AssertionError: Response body mismatch for payload 'commissioni_ci_importo_metodo_touchpoint_response'
+- **fullName**: `Ordinamento delle opzioni bundle nel recupero delle commissioni: Ordinamento delle opzioni bundle per criterio e priorità onUsFirst`
+- **message**: AssertionError: Expected at least 3 bundle rows, got 2
 - **trace**:
 ```
 [... earlier frames omitted ...]
-    assert json.dumps(actual_body, sort_keys=True) == json.dumps(expected_payload, sort_keys=True), (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
 ```
 ### Root cause
-Actual GEC API response JSON did not match the expected static fixture payload.
+GEC service returned fewer payment options/bundles than required by the test expectations.
 
 ### Category
-test data
+application bug
 
 ### Recommended action
-Compare actual response body against expected fixture payload and update test expectations or system environment state.
+Verify bundle calculation and filtering rules in GEC for fee retrieval criteria.
 
 ---
 
-# 4. Recupero delle commissioni per importo, metodo e touchpoint
+# 2. Ricerca senza indicare il dispositivo utente
 - **status**: failed
-- **fullName**: `Recupero delle commissioni: Recupero delle commissioni per importo, metodo e touchpoint`
-- **message**: AssertionError: Expected 3 bundle options, got 2
-- **trace**:
-```
-[... earlier frames omitted ...]
-    assert len(ordered_bundles) == len(expected_rows), (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-GEC returned 2 matching bundles instead of expected 3.
-
-### Category
-test data
-
-### Recommended action
-Check environment bundle configuration data for missing active test bundle matching criteria.
-
----
-
-# 5. Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO presente nella configurazione dei metodi di pagamento`
-- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'PayPal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
+- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca senza indicare il dispositivo utente`
+- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'Paypal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
 - **trace**:
 ```
 [... earlier frames omitted ...]
@@ -187,17 +126,159 @@ Check environment bundle configuration data for missing active test bundle match
            ^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Returned payment methods array failed alphabetical ordering assertion due to case-sensitivity or unexpected sorting key logic (`Paypal` vs `PayPal`).
+Returned payment method list places 'Paypal' out of expected alphabetical position at the end.
 
 ### Category
 application bug
 
 ### Recommended action
-Ensure GEC response sorting applies consistent case-insensitive locale sorting on payment method display names.
+Ensure case-insensitive alphabetical sorting is correctly implemented across payment method response lists.
 
 ---
 
-# 6. Recupero delle commissioni oltre il limite
+# 3. Bundle del creditore con più attributi e prodotto cartesiano con PSP specificato
+- **status**: failed
+- **fullName**: `Recupero delle commissioni del PSP per più avvisi di pagamento: Bundle del creditore con più attributi e prodotto cartesiano con PSP specificato`
+- **message**: AssertionError: Expected at least 1 bundle rows, got 0
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+GEC returned 0 bundles for multi-notice fee calculation with specific PSP.
+
+### Category
+application bug
+
+### Recommended action
+Check PSP fee bundle matching algorithm when handling multiple notice Cartesian products.
+
+---
+
+# 4. Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento
+- **status**: failed
+- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB presente nella configurazione dei metodi di pagamento`
+- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'Paypal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
+- **trace**:
+```
+[... earlier frames omitted ...]
+  File "src/integration/gec/steps/feat_001_common_steps.py", line 409, in step_assert_alphabetic_order
+    assert names == expected_order, (
+           ^^^^^^^^^^^^^^^^^^^^^^^
+```
+### Root cause
+Alphabetical sorting mismatch in returned payment method list due to case sensitivity.
+
+### Category
+application bug
+
+### Recommended action
+Enforce consistent case-insensitive ordering on GEC payment method API responses.
+
+---
+
+# 5. Nessun bundle del creditore presente
+- **status**: failed
+- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Nessun bundle del creditore presente`
+- **message**: AssertionError: Expected at least 2 bundle rows, got 1
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+Fewer bundle options returned than expected when no creditor bundle is present.
+
+### Category
+application bug
+
+### Recommended action
+Review fee calculation query logic when creditor bundles are absent.
+
+---
+
+# 6. Commissione superiore alla somma delle commissioni con un solo PSP richiesto
+- **status**: failed
+- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Commissione superiore alla somma delle commissioni con un solo PSP richiesto`
+- **message**: AssertionError: Expected at least 1 bundle rows, got 0
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+GEC returned 0 bundles for single requested PSP multi-notice fee query.
+
+### Category
+application bug
+
+### Recommended action
+Investigate PSP filtering and fee aggregation logic for multi-notice requests.
+
+---
+
+# 7. Bundle del creditore multipli con codice EC di un avviso non corrispondente
+- **status**: failed
+- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Bundle del creditore multipli con codice EC di un avviso non corrispondente`
+- **message**: AssertionError: Expected at least 2 bundle rows, got 1
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+Insufficient bundle rows returned for multi-notice query with non-matching EC code.
+
+### Category
+application bug
+
+### Recommended action
+Audit bundle filtering rules when EC code does not match across notices.
+
+---
+
+# 8. Bundle del creditore e avvisi di pagamento multipli
+- **status**: failed
+- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Bundle del creditore e avvisi di pagamento multipli`
+- **message**: AssertionError: Expected at least 2 bundle rows, got 1
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+Incorrect bundle evaluation count on multiple payment notices.
+
+### Category
+application bug
+
+### Recommended action
+Verify bundle aggregation logic for multi-notice payment scenarios.
+
+---
+
+# 9. Commissione superiore alla somma delle commissioni
+- **status**: failed
+- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Commissione superiore alla somma delle commissioni`
+- **message**: AssertionError: Expected at least 2 bundle rows, got 1
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+Fewer bundles returned than expected when calculated fee exceeds individual sums.
+
+### Category
+application bug
+
+### Recommended action
+Inspect bundle eligibility and fee threshold logic in GEC service.
+
+---
+
+# 10. Recupero delle commissioni oltre il limite
 - **status**: failed
 - **fullName**: `Recupero delle commissioni: Recupero delle commissioni oltre il limite`
 - **message**: AssertionError: Expected 8 bundle options, got 6
@@ -208,17 +289,17 @@ Ensure GEC response sorting applies consistent case-insensitive locale sorting o
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Returned bundle count (6) was less than expected (8).
+Fee evaluation returned 6 bundle options instead of expected 8 when exceeding limits.
 
 ### Category
-test data
+application bug
 
 ### Recommended action
-Re-verify GEC database seed data for bundles matching queries beyond normal threshold limits.
+Verify upper bound limit evaluation and pagination/result truncation in GEC.
 
 ---
 
-# 7. Commissione inferiore alla somma delle commissioni
+# 11. Commissione inferiore alla somma delle commissioni
 - **status**: failed
 - **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Commissione inferiore alla somma delle commissioni`
 - **message**: AssertionError: Expected at least 2 bundle rows, got 1
@@ -228,181 +309,39 @@ Re-verify GEC database seed data for bundles matching queries beyond normal thre
     raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
 ```
 ### Root cause
-Multi-notice fee calculation returned fewer bundle rows (1) than expected (2).
+Missing expected bundle rows in multi-notice fee calculation response.
 
 ### Category
-test data
+application bug
 
 ### Recommended action
-Inspect seed configuration for multi-notice test bundles in GEC database.
+Check fee calculation and bundle inclusion criteria when fee is below sum.
 
 ---
 
-# 8. Recupero delle commissioni per CI, importo, touchpoint e singolo PSP
+# 12. Ricerca con importo negativo per entrambi i metodi di pagamento di test
 - **status**: failed
-- **fullName**: `Recupero delle commissioni: Recupero delle commissioni per CI, importo, touchpoint e singolo PSP`
-- **message**: AssertionError: Expected 3 bundle options, got 0
+- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo negativo per entrambi i metodi di pagamento di test`
+- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'Paypal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
 - **trace**:
 ```
 [... earlier frames omitted ...]
-    assert len(ordered_bundles) == len(expected_rows), (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/integration/gec/steps/feat_001_common_steps.py", line 409, in step_assert_alphabetic_order
+    assert names == expected_order, (
+           ^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Fee query returned 0 bundles instead of 3 expected options.
+Payment method list failed alphabetical sorting assertion.
 
 ### Category
-test data
+application bug
 
 ### Recommended action
-Ensure test environment data contains necessary PSP touchpoint configuration and active bundles.
+Fix string sorting algorithm for payment method names in backend response serialization.
 
 ---
 
-# 9. Ricerca con importo in intervallo per entrambi i metodi di pagamento di test
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo in intervallo per entrambi i metodi di pagamento di test`
-- **message**: AssertionError: Method 'PAYPAL-test': expected status 'ENABLED', got 'DISABLED'
-- **trace**:
-```
-[... earlier frames omitted ...]
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 501, in step_assert_payment_method_states
-    assert actual_status == expected_status, (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Payment method `PAYPAL-test` was returned as `DISABLED` instead of expected status `ENABLED`.
-
-### Category
-test data
-
-### Recommended action
-Update status of `PAYPAL-test` payment method configuration in target environment database to `ENABLED`.
-
----
-
-# 10. Bundle del creditore multipli con un solo avviso di pagamento e PSP specificato
-- **status**: failed
-- **fullName**: `Recupero delle commissioni del PSP per più avvisi di pagamento: Bundle del creditore multipli con un solo avviso di pagamento e PSP specificato`
-- **message**: AssertionError: Expected at least 1 bundle rows, got 0
-- **trace**:
-```
-[... earlier frames omitted ...]
-    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
-```
-### Root cause
-No bundle rows returned when retrieving fees for specified PSP with multiple CI bundles.
-
-### Category
-test data
-
-### Recommended action
-Ensure valid active bundles exist in the test environment for specified PSP and CI parameters.
-
----
-
-# 11. Bundle del creditore con più attributi e prodotto cartesiano con PSP specificato
-- **status**: failed
-- **fullName**: `Recupero delle commissioni del PSP per più avvisi di pagamento: Bundle del creditore con più attributi e prodotto cartesiano con PSP specificato`
-- **message**: AssertionError: Expected at least 1 bundle rows, got 0
-- **trace**:
-```
-[... earlier frames omitted ...]
-    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
-```
-### Root cause
-No bundle options returned for targeted PSP multi-attribute Cartesian product calculation.
-
-### Category
-test data
-
-### Recommended action
-Verify multi-attribute bundle rule setups in test environment GEC storage.
-
----
-
-# 12. Più bundle disponibili ma ne viene restituito uno solo con PSP specificato
-- **status**: failed
-- **fullName**: `Recupero delle commissioni del PSP per più avvisi di pagamento: Più bundle disponibili ma ne viene restituito uno solo con PSP specificato`
-- **message**: AssertionError: Expected at least 1 bundle rows, got 0
-- **trace**:
-```
-[... earlier frames omitted ...]
-    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
-```
-### Root cause
-Query for specified PSP returned 0 bundles instead of at least 1 expected row.
-
-### Category
-test data
-
-### Recommended action
-Check test data setup for targeted PSP multi-notice bundles.
-
----
-
-# 13. Commissione superiore alla somma delle commissioni
-- **status**: failed
-- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Commissione superiore alla somma delle commissioni`
-- **message**: AssertionError: Expected at least 2 bundle rows, got 1
-- **trace**:
-```
-[... earlier frames omitted ...]
-    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
-```
-### Root cause
-Multi-notice fee query returned 1 bundle row instead of expected minimum of 2.
-
-### Category
-test data
-
-### Recommended action
-Ensure test environment GEC dataset contains required active comparison bundles.
-
----
-
-# 14. Recupero delle commissioni per CI, importo, metodo e singolo PSP
-- **status**: failed
-- **fullName**: `Recupero delle commissioni del PSP: Recupero delle commissioni per CI, importo, metodo e singolo PSP`
-- **message**: AssertionError: Expected 2 bundle options, got 0
-- **trace**:
-```
-[... earlier frames omitted ...]
-    assert len(ordered_bundles) == len(expected_rows), (
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Single PSP fee calculation returned zero bundle options.
-
-### Category
-test data
-
-### Recommended action
-Check PSP bundle mapping rules in GEC for the requested payment method and amount.
-
----
-
-# 15. Commissione superiore alla somma delle commissioni con PSP specificato
-- **status**: failed
-- **fullName**: `Recupero delle commissioni del PSP per più avvisi di pagamento: Commissione superiore alla somma delle commissioni con PSP specificato`
-- **message**: AssertionError: Expected at least 1 bundle rows, got 0
-- **trace**:
-```
-[... earlier frames omitted ...]
-    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
-```
-### Root cause
-Specified PSP multi-notice query returned no valid bundle options.
-
-### Category
-test data
-
-### Recommended action
-Verify bundle eligibility rules and date windows for specified PSP multi-notice scenarios.
-
----
-
-# 16. Recupero delle commissioni per importo e metodo
+# 13. Recupero delle commissioni per importo e metodo
 - **status**: failed
 - **fullName**: `Recupero delle commissioni: Recupero delle commissioni per importo e metodo`
 - **message**: AssertionError: Expected 8 bundle options, got 6
@@ -413,59 +352,17 @@ Verify bundle eligibility rules and date windows for specified PSP multi-notice 
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Fee response contained 6 bundles instead of expected 8.
-
-### Category
-test data
-
-### Recommended action
-Audit environment bundle database to ensure all expected test bundles are populated and unexpired.
-
----
-
-# 17. Commissione superiore alla somma delle commissioni con un solo PSP richiesto
-- **status**: failed
-- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Commissione superiore alla somma delle commissioni con un solo PSP richiesto`
-- **message**: AssertionError: Expected at least 1 bundle rows, got 0
-- **trace**:
-```
-[... earlier frames omitted ...]
-    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
-```
-### Root cause
-Single-PSP multi-notice query returned zero bundle options.
-
-### Category
-test data
-
-### Recommended action
-Verify seed configuration for single PSP bundle options under multi-notice criteria.
-
----
-
-# 18. Ricerca senza indicare il dispositivo utente
-- **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca senza indicare il dispositivo utente`
-- **message**: AssertionError: Payment methods after the first are not in alphabetical order: expected ['APPLEPAY', 'BANCOMATPAY', 'Carte', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'PayPal', 'SATISPAY'], got ['Carte', 'APPLEPAY', 'BANCOMATPAY', 'Conto Banca Popolare di Sondrio', 'Conto BancoPosta', 'Conto BancoPosta Impresa', 'Conto ICONTO', 'Conto Intesa Sanpaolo', 'Fabrick Pay By Bank', 'GOOGLEPAY', 'KLARNA', 'MyBank', 'Paga con Postepay', 'PayPal', 'PayPal', 'SATISPAY', 'Paypal']
-- **trace**:
-```
-[... earlier frames omitted ...]
-  File "src/integration/gec/steps/feat_001_common_steps.py", line 409, in step_assert_alphabetic_order
-    assert names == expected_order, (
-           ^^^^^^^^^^^^^^^^^^^^^^^
-```
-### Root cause
-Payment method search results were returned with incorrect/non-alphabetical ordering.
+GEC fee lookup returned 6 bundles instead of expected 8 for specified amount and method.
 
 ### Category
 application bug
 
 ### Recommended action
-Fix backend sorting algorithm for payment method search when user device is unmapped.
+Check configured bundle datasets and fee search logic in GEC environment.
 
 ---
 
-# 19. Commissione inferiore alla somma delle commissioni con PSP specificato
+# 14. Commissione inferiore alla somma delle commissioni con PSP specificato
 - **status**: failed
 - **fullName**: `Recupero delle commissioni del PSP per più avvisi di pagamento: Commissione inferiore alla somma delle commissioni con PSP specificato`
 - **message**: AssertionError: Expected at least 1 bundle rows, got 0
@@ -475,19 +372,19 @@ Fix backend sorting algorithm for payment method search when user device is unma
     raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
 ```
 ### Root cause
-Query returned 0 bundle rows for specified PSP multi-notice fee calculation.
+Zero bundles returned for multi-notice query filtered by specific PSP.
 
 ### Category
-test data
+application bug
 
 ### Recommended action
-Seed required test bundles for specified PSP multi-notice scenarios in test database.
+Investigate PSP-specific bundle matching for multi-notice fee queries.
 
 ---
 
-# 20. Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento
+# 15. Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento
 - **status**: failed
-- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con dispositivo utente WEB non presente nella configurazione dei metodi di pagamento`
+- **fullName**: `Ricerca dei metodi di pagamento per touchpoint e dispositivo utente: Ricerca con touchpoint IO non presente nella configurazione dei metodi di pagamento`
 - **message**: AssertionError: Forbidden payment methods found: ['CARDS-test', 'PAYPAL-test']
 - **trace**:
 ```
@@ -495,48 +392,151 @@ Seed required test bundles for specified PSP multi-notice scenarios in test data
     raise AssertionError(f"Forbidden payment methods found: {sorted(ids.intersection(forbidden))}")
 ```
 ### Root cause
-Forbidden test payment methods (`CARDS-test`, `PAYPAL-test`) were improperly included in search results for device type `WEB`.
+Forbidden test payment methods were returned by GEC when querying for an unsupported touchpoint (IO).
 
 ### Category
 application bug
 
 ### Recommended action
-Fix filtering logic for excluded payment methods when user device `WEB` is specified.
+Ensure touchpoint filtering rules strictly exclude unconfigured payment methods.
+
+---
+
+# 16. Più bundle disponibili ma ne viene restituito uno solo con PSP specificato
+- **status**: failed
+- **fullName**: `Recupero delle commissioni del PSP per più avvisi di pagamento: Più bundle disponibili ma ne viene restituito uno solo con PSP specificato`
+- **message**: AssertionError: Expected at least 1 bundle rows, got 0
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+No bundles returned when filtering by specific PSP across multiple notices.
+
+### Category
+application bug
+
+### Recommended action
+Debug PSP-filtered multi-notice fee evaluation logic in GEC.
+
+---
+
+# 17. Bundle del creditore multipli con un solo avviso di pagamento
+- **status**: failed
+- **fullName**: `Recupero delle commissioni per più avvisi di pagamento: Bundle del creditore multipli con un solo avviso di pagamento`
+- **message**: AssertionError: Expected at least 2 bundle rows, got 1
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f"Expected at least {len(expected_rows)} bundle rows, got {len(bundles)}")
+```
+### Root cause
+Expected 2 bundle rows but received only 1 for single notice with multiple creditor bundles.
+
+### Category
+application bug
+
+### Recommended action
+Review creditor bundle matching for single notice requests.
+
+---
+
+# 18. Recupero delle commissioni per CI, importo, touchpoint e singolo PSP
+- **status**: failed
+- **fullName**: `Recupero delle commissioni: Recupero delle commissioni per CI, importo, touchpoint e singolo PSP`
+- **message**: AssertionError: Expected 3 bundle options, got 0
+- **trace**:
+```
+[... earlier frames omitted ...]
+    assert len(ordered_bundles) == len(expected_rows), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+### Root cause
+GEC failed to return any bundle options for specific CI, amount, touchpoint, and single PSP parameters.
+
+### Category
+application bug
+
+### Recommended action
+Verify configuration and availability of target PSP bundles for given CI and touchpoint.
+
+---
+
+# 19. Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test
+- **status**: failed
+- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo per entrambi i metodi di pagamento di test`
+- **message**: AssertionError: Method 'PAYPAL-test': expected status 'DISABLED', got 'ENABLED'
+- **trace**:
+```
+[... earlier frames omitted ...]
+  File "src/integration/gec/steps/feat_001_common_steps.py", line 501, in step_assert_payment_method_states
+    assert actual_status == expected_status, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+### Root cause
+Method `PAYPAL-test` remained `ENABLED` despite amount being outside configured range.
+
+### Category
+application bug
+
+### Recommended action
+Fix amount boundary enforcement for payment method availability in GEC.
+
+---
+
+# 20. Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test
+- **status**: failed
+- **fullName**: `Ricerca dei metodi di pagamento per importo: Ricerca con importo fuori intervallo solo per il metodo PAYPAL-test`
+- **message**: AssertionError: Method 'PAYPAL-test': expected status 'DISABLED', got 'ENABLED'
+- **trace**:
+```
+[... earlier frames omitted ...]
+  File "src/integration/gec/steps/feat_001_common_steps.py", line 501, in step_assert_payment_method_states
+    assert actual_status == expected_status, (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+```
+### Root cause
+Method `PAYPAL-test` was not correctly marked `DISABLED` for out-of-range amounts.
+
+### Category
+application bug
+
+### Recommended action
+Ensure GEC updates method status to `DISABLED` when amount limits are exceeded.
 
 ---
 
 ## Common patterns
-- **Missing or Incomplete Bundle Data**: The majority of failures stem from GEC bundle calculation endpoints returning fewer bundles than expected (often 0), indicating stale, missing, or misconfigured bundle test data in the environment database.
-- **Alphabetical Sorting Bug**: Payment method search endpoint fails to return methods in alphabetical order due to case sensitivity handling.
-- **Touchpoint/Device Filter Exclusion Bug**: Forbidden payment methods (`CARDS-test`, `PAYPAL-test`) are returned despite touchpoint or user device exclusions.
+- **Missing or Insufficient Bundle Results**: Multiple GEC scenarios expected N bundle rows but received fewer or 0, particularly during multi-notice or PSP-specific fee queries.
+- **Alphabetical Sorting Mismatches**: Payment method search endpoints failed alphabetical ordering checks due to case placement of 'Paypal'.
+- **Amount Boundary Status Errors**: Out-of-bound amount queries failed to disable `PAYPAL-test`.
 
+---
 
 ## Suite: wisp
 
-# 1. Utente tenta due volte di pagare la stessa RPT ma la conversione al nuovo modello fallisce
+# 1. Utente paga un pagamento singolo senza versamenti semplici e una marca da bollo gia esistente in GPD
 - **status**: failed
-- **fullName**: `Utente paga un pagamento singolo senza marche da bollo tramite nodoInviaRPT: Utente tenta due volte di pagare la stessa RPT ma la conversione al nuovo modello fallisce`
+- **fullName**: `Utente paga un pagamento singolo da posizione debitoria esistente tramite nodoInviaRPT: Utente paga un pagamento singolo senza versamenti semplici e una marca da bollo gia esistente in GPD`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
 [... earlier frames omitted ...]
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
-    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
-    assert_show_message(len(needed_process_events) > 0,
                         f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
     assert assertion_value, message
+           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-The expected `receipt-ok` event (`RT_SEND_SUCCESS`) was missing from event logs during double payment attempt conversion verification.
+Missing `receipt-ok` event in event store following payment execution.
 
 ### Category
-flaky
+application bug
 
 ### Recommended action
-Check event streaming/ingestion latency or async process timing before asserting receipt event presence.
+Investigate receipt generation and event publication pipeline in WISP/Node.
 
 ---
 
@@ -547,69 +547,312 @@ Check event streaming/ingestion latency or async process timing before asserting
 - **trace**:
 ```
 [... earlier frames omitted ...]
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
-    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
-    assert_show_message(len(needed_process_events) > 0,
                         f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
     assert assertion_value, message
+           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Async event `receipt-ok` with status `RT_SEND_SUCCESS` was not registered when paying RPT basket with stamp duty.
+Missing `receipt-ok` event in event store following payment execution.
 
 ### Category
-flaky
+application bug
 
 ### Recommended action
-Investigate async receipt delivery event delays and add polling retry logic around event log assertion.
+Inspect event processor logs for receipt publishing failures on cart payments with stamp duty.
 
 ---
 
-# 3. Utente paga un pagamento singolo con due versamenti e nessuna marca da bollo
+# 3. L'utente paga un carrello con singola RPT con una marca da bollo gia esistente in GPD
 - **status**: failed
-- **fullName**: `Utente paga un pagamento singolo senza marche da bollo tramite nodoInviaRPT: Utente paga un pagamento singolo con due versamenti e nessuna marca da bollo`
+- **fullName**: `L'utente paga carrelli di pagamento da posizione debitoria esistente tramite nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con una marca da bollo gia esistente in GPD`
 - **message**: AssertionError: There are not events with business process receipt-ok.
 - **trace**:
 ```
 [... earlier frames omitted ...]
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 926, in check_wisp_session_timers_del_and_rts_were_sent
-    check_event(context, 'receipt-ok', 'status', 'RT_SEND_SUCCESS')
-    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/steps_utils.py", line 431, in check_event
-    assert_show_message(len(needed_process_events) > 0,
                         f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
     assert assertion_value, message
+           ^^^^^^^^^^^^^^^
 ```
 ### Root cause
-Async event `receipt-ok` (`RT_SEND_SUCCESS`) was not emitted or received in time during WISP session completion check.
+Missing `receipt-ok` event in event store following payment execution.
 
 ### Category
-flaky
+application bug
 
 ### Recommended action
-Ensure event processing queue for receipt generation is functioning and introduce retry waits in step helper `check_event`.
+Verify GPD existing debt position receipt propagation to event streaming services.
+
+---
+
+# 4. L'utente paga un carrello con due RPT con almeno una marca da bollo gia esistente in GPD
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento da posizione debitoria esistente tramite nodoInviaCarrelloRPT: L'utente paga un carrello con due RPT con almeno una marca da bollo gia esistente in GPD`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Check multi-RPT cart processing for missing receipt event emissions.
+
+---
+
+# 5. Utente paga un pagamento singolo con un versamento e una marca da bollo gia esistente in GPD
+- **status**: failed
+- **fullName**: `Utente paga un pagamento singolo da posizione debitoria esistente tramite nodoInviaRPT: Utente paga un pagamento singolo con un versamento e una marca da bollo gia esistente in GPD`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Verify receipt-ok event publication when single payments involve existing GPD debt positions.
+
+---
+
+# 6. L'utente paga un carrello con due RPT, entrambe senza versamento semplice e con una marca da bollo
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con due RPT, entrambe senza versamento semplice e con una marca da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Review stamp-duty-only multi-RPT handling and receipt event publication.
+
+---
+
+# 7. L'utente paga un carrello con tre RPT con un versamento ciascuna
+- **status**: failed
+- **fullName**: `NoStamp_L'utente paga carrelli di pagamento senza marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con tre RPT con un versamento ciascuna`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Check 3-RPT cart payment flow for missing receipt generation.
+
+---
+
+# 8. L'utente paga un carrello con tre RPT, con quantita diverse di versamenti semplici e marche da bollo
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con tre RPT, con quantita diverse di versamenti semplici e marche da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Investigate event ingestion pipeline during complex 3-RPT mixed payments.
+
+---
+
+# 9. L'utente paga un carrello con due RPT, con quantita diverse di versamenti semplici e marche da bollo
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con due RPT, con quantita diverse di versamenti semplici e marche da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+                        f'There are not events with business process {business_process}.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/utility/assertions.py", line 7, in assert_show_message
+    assert assertion_value, message
+           ^^^^^^^^^^^^^^^
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Verify receipt-ok event generation for multi-RPT payment flows.
+
+---
+
+# 10. L'utente paga un carrello con due RPT, entrambe con un versamento semplice e una marca da bollo
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con due RPT, entrambe con un versamento semplice e una marca da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f'There are not events with business process {business_process}.')
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Audit receipt generation service for multi-RPT cart payments.
+
+---
+
+# 11. Utente esegue un primo reindirizzamento, poi ripete il reindirizzamento e completa il flusso di pagamento
+- **status**: failed
+- **fullName**: `Utente paga un pagamento singolo senza marche da bollo tramite nodoInviaRPT: Utente esegue un primo reindirizzamento, poi ripete il reindirizzamento e completa il flusso di pagamento`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f'There are not events with business process {business_process}.')
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Verify redirect retry flow handling to ensure receipts are published correctly upon completion.
+
+---
+
+# 12. L'utente paga un carrello con singola RPT senza versamento semplice e una marca da bollo
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT senza versamento semplice e una marca da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f'There are not events with business process {business_process}.')
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Inspect event store streaming for single RPT stamp duty payments.
+
+---
+
+# 13. L'utente paga un carrello multibeneficiario con due RPT con un totale di tre versamenti
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento multi-beneficiari su nodoInviaCarrelloRPT: L'utente paga un carrello multibeneficiario con due RPT con un totale di tre versamenti`
+- **message**: AssertionError: Response is not valid XML. HTTP status: 500. Body: { "statusCode": 500, "message": "Internal server error", "activityId": "6a9b5d5d-f3dc-4c75-8dc2-ab40279bdd88" }
+- **trace**:
+```
+[... earlier frames omitted ...]
+  File "/home/runner/work/pagopa-platform-integration-test/pagopa-platform-integration-test/src/integration/wisp/utility/utils.py", line 50, in execute_request
+    raise AssertionError(f'Response is not valid XML. HTTP status: {response.status_code}. '
+                         f'Body: {response.text[:NON_XML_BODY_MAX_CHARS]}') from error
+```
+### Root cause
+HTTP 500 Internal Server Error returned by `node-for-psp/v1` during Checkout redirection step (activityId `6a9b5d5d-f3dc-4c75-8dc2-ab40279bdd88`).
+
+### Category
+application bug
+
+### Recommended action
+Check application logs for `node-for-psp/v1` corresponding to activityId `6a9b5d5d-f3dc-4c75-8dc2-ab40279bdd88` to resolve the unhandled server exception.
+
+---
+
+# 14. L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo
+- **status**: failed
+- **fullName**: `L'utente paga carrelli di pagamento con marche da bollo su nodoInviaCarrelloRPT: L'utente paga un carrello con singola RPT con due versamenti semplici e una marca da bollo`
+- **message**: AssertionError: There are not events with business process receipt-ok.
+- **trace**:
+```
+[... earlier frames omitted ...]
+    raise AssertionError(f'There are not events with business process {business_process}.')
+```
+### Root cause
+Missing `receipt-ok` event in event store following payment execution.
+
+### Category
+application bug
+
+### Recommended action
+Verify event publication for multi-transfer single RPT payments.
 
 ---
 
 ## Common patterns
-- **Missing Asynchronous Receipt Events**: All WISP failures share the exact same root cause: `check_wisp_session_timers_del_and_rts_were_sent` failed to find `receipt-ok` events with status `RT_SEND_SUCCESS`. This indicates async event processing lag or missing event propagation during test execution.
+- **Missing `receipt-ok` Business Process Events**: 13 out of 14 WISP failures were caused by the event store failing to return `receipt-ok` events after payment scenarios completed.
 
+---
 
 ## Cross-suite correlation
 
-Across the analyzed suites, failures cluster around three distinct systemic root cause patterns:
+Across the analysed test suites (`checkout`, `gec`, and `wisp`), failures are concentrated within core backend integration points:
 
-1. **Test Data / Environment Configuration Drift (GEC & Checkout)**:
-   - **Pattern**: GEC suite failures are heavily driven by missing or un-seeded bundle data leading to empty/reduced bundle responses, along with misconfigured payment method status (`PAYPAL-test`). Checkout failures similarly trace back to invalid/unsupported configuration for specific payment cards ("Poste").
-   - **Recommended Action**: Implement automated pre-test data seeding and environment validation checks to ensure required bundles, payment methods, and provider gateways are active before running integration suites.
+1. **Event Streaming and Asynchronous Receipting (WISP)**:
+   - Almost all failures in WISP stem from missing `receipt-ok` events. This points to a shared underlying issue in downstream event generation/ingestion (e.g., event-hub or event-store service) following successful payment execution.
+   
+2. **Fee Matching and Domain Configuration (GEC)**:
+   - GEC failures are heavily pattern-based around fee option counts (returning fewer or 0 bundle rows for multi-notice/PSP-filtered requests) and ordering/status logic (case-sensitive sorting and out-of-range status updates).
 
-2. **Backend API Validation & Logic Bugs (GEC & Checkout)**:
-   - **Pattern**: Checkout exhibits an error mapping bug (showing creditor generic error instead of unknown payment modal). GEC exhibits repeated functional filtering bugs (forbidden methods returned for IO/WEB touchpoints) and sorting bugs (case-sensitive ordering mismatches).
-   - **Recommended Action**: Log backend bug tickets for GEC touchpoint/device exclusion filters, payment method alphabetical sorting logic, and Checkout error code mapping.
+3. **Payment Authorization & Error Handling (Checkout & WISP)**:
+   - Checkout exhibits failure in NPG card authorization flows ("Poste") and improper error mapping for notice activations, while WISP experienced an unhandled HTTP 500 in `node-for-psp/v1`.
 
-3. **Asynchronous Event Processing / Race Conditions (WISP)**:
-   - **Pattern**: 100% of WISP failures are caused by missing asynchronous `receipt-ok` (`RT_SEND_SUCCESS`) business process events during session verification steps.
-   - **Recommended Action**: Update test utility step `check_event` to use eventual consistency polling (retry with timeout) rather than single-shot event checks to account for event stream processing latency.
+### Recommended Action Plan Across Suites
+- **Event Pipeline**: Check event hub/store consumers responsible for indexing `receipt-ok` events for WISP payment flows.
+- **GEC Bundle & Sorting Engine**: Audit GEC bundle calculation algorithms for multi-notice fee queries and standardize alphabetical sorting logic across payment method endpoints.
+- **Gateway & Redirects**: Investigate NPG Poste card mock/integration error handling and examine `node-for-psp/v1` server logs for HTTP 500 exceptions.
