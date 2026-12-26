@@ -1,0 +1,21 @@
+POST https://api.uat.platform.pagopa.it/afm/calculator-service/v1/psps/UNCRITMM/fees
+Params: {}
+Headers: {"User-Agent": "python-requests/2.33.0", "Accept-Encoding": "gzip, deflate, zstd", "Accept": "*/*", "Connection": "keep-alive", "Ocp-Apim-Subscription-Key": "***"}
+
+{
+  "paymentAmount": 799999999999990,
+  "primaryCreditorInstitution": "77777777777",
+  "bin": "340000",
+  "paymentMethod": "CP",
+  "idPspList": null,
+  "transferList": [
+    {
+      "creditorInstitution": "77777777777",
+      "transferCategory": "TAX1"
+    },
+    {
+      "creditorInstitution": "77777777778",
+      "transferCategory": "TAX2"
+    }
+  ]
+}
