@@ -1,0 +1,86 @@
+URL: https://api.uat.platform.pagopa.it/gpd/api/v2/organizations/15376371009/paymentoptions/157584706573532/debtposition
+HTTP status: 200
+Response:
+{
+  "iupd": "wisp_15376371009_8f3c499e-bfb3-457d-a36b-049c301ab789",
+  "organizationFiscalCode": "15376371009",
+  "type": "F",
+  "companyName": "PagoPA S.p.A",
+  "officeName": null,
+  "insertedDate": "2026-12-27T06:30:56.267453",
+  "publishDate": "2026-12-27T06:30:57.187834",
+  "validityDate": "2026-12-27T06:30:56.267453",
+  "paymentDate": "2026-12-27T07:31:00",
+  "status": "PAID",
+  "lastUpdatedDate": "2026-12-27T06:31:15.017912",
+  "paymentOption": [
+    {
+      "nav": "348179835305595155",
+      "iuv": "157584706573532",
+      "organizationFiscalCode": "15376371009",
+      "amount": 38142,
+      "description": "/RFB/157584706573532/365.42/TXT/DEBITORE/VRDMRN92A12H501Z",
+      "isPartialPayment": false,
+      "dueDate": "2026-12-28T06:30:57.179412",
+      "retentionDate": null,
+      "paymentDate": "2026-12-27T07:31:00",
+      "reportingDate": null,
+      "insertedDate": "2026-12-27T06:30:56.267453",
+      "paymentMethod": "creditCard",
+      "fee": 78,
+      "notificationFee": 0,
+      "pspCompany": "Intesa Sanpaolo S.p.A",
+      "idReceipt": "aef02c81b36f442d8898fa4741e34a2f",
+      "idFlowReporting": null,
+      "status": "PO_PAID",
+      "lastUpdatedDate": "2026-12-27T06:31:15.017912",
+      "paymentOptionMetadata": [],
+      "transfer": [
+        {
+          "organizationFiscalCode": "15376371009",
+          "companyName": null,
+          "idTransfer": "1",
+          "amount": 36542,
+          "remittanceInformation": "/RFB/157584706573532/365.42/TXT/DEBITORE/VRDMRN92A12H501Z",
+          "category": "9/0301109AP",
+          "iban": "IT76P0306909790100000300089",
+          "postalIban": null,
+          "stamp": null,
+          "insertedDate": "2026-12-27T06:30:56.267453",
+          "status": "T_UNREPORTED",
+          "lastUpdatedDate": "2026-12-27T06:30:57.187834",
+          "transferMetadata": [
+            {
+              "key": "DatiSpecificiRiscossione",
+              "value": "9/0301109AP"
+            }
+          ]
+        },
+        {
+          "organizationFiscalCode": "15376371009",
+          "companyName": null,
+          "idTransfer": "2",
+          "amount": 1600,
+          "remittanceInformation": "/RFB/157584706573532/16.00/TXT/DEBITORE/VRDMRN92A12H501Z",
+          "category": "9/0301116TS/9/24B0060000000017",
+          "iban": null,
+          "postalIban": null,
+          "stamp": {
+            "hashDocument": "cXVlc3RhIMOoIHVuYSBtYXJjYSBkYSBib2xsbw==",
+            "stampType": "01",
+            "provincialResidence": "RM"
+          },
+          "insertedDate": "2026-12-27T06:30:56.267453",
+          "status": "T_UNREPORTED",
+          "lastUpdatedDate": "2026-12-27T06:30:57.187834",
+          "transferMetadata": [
+            {
+              "key": "DatiSpecificiRiscossione",
+              "value": "9/0301116TS/9/24B0060000000017"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
