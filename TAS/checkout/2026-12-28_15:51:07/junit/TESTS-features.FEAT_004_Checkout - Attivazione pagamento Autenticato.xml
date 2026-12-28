@@ -1,0 +1,93 @@
+<testsuite name="features.FEAT_004_Checkout - Attivazione pagamento Autenticato.Attivazione pagamento Autenticato" tests="3" errors="0" failures="1" skipped="0" time="127.70182" timestamp="2026-12-28T15:56:15.191598" hostname="runnervmee2he"><testcase classname="features.FEAT_004_Checkout - Attivazione pagamento Autenticato.Attivazione pagamento Autenticato" name="Un pagamento con configurazione carta &quot;Poste&quot; viene completato con successo -- @1.1 " status="failed" time="48.708152"><failure type="AssertionError" message="Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'">
+<![CDATA[
+Failing step: Allora Viene mostrato un messaggio di pagamento completato con successo ... failed in 29.725s
+Location: src/e2e/checkout/features/FEAT_004_Checkout - Attivazione pagamento Autenticato.feature:38
+Assertion Failed: Expected 'Hai pagato' in result message, but got: 'Il pagamento non è andato a buon fine'
+Captured logging:
+INFO:src.e2e.checkout.helper:Performing mock login
+INFO:src.e2e.checkout.helper:Login successful]]>
+</failure><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_004_01
+  Schema dello scenario: Un pagamento con configurazione carta "Poste" viene completato con successo -- @1.1 
+    Dato La pagina di checkout è aperta ... passed in 0.240s
+    E La lingua è impostata su "it" ... passed in 0.835s
+    E L'utente è autenticato ... passed in 7.174s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30200" ... passed in 0.331s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.197s
+    E L'utente clicca il pulsante verifica ... passed in 0.068s
+    E L'utente clicca il pulsante paga ... passed in 0.834s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.340s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.392s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.850s
+    E L'utente inserisce il numero carta "5255000260000014" ... passed in 3.767s
+    E L'utente inserisce la data di scadenza "12/30" ... passed in 0.149s
+    E L'utente inserisce il codice di sicurezza "123" ... passed in 0.130s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... passed in 0.148s
+    E L'utente seleziona il PSP con id "BPPIITRRXXX" ... passed in 3.400s
+    E L'utente conferma la selezione del PSP ... passed in 0.081s
+    E L'utente clicca il pulsante paga finale ... passed in 0.049s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... failed in 29.725s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_004_Checkout - Attivazione pagamento Autenticato.Attivazione pagamento Autenticato" name="Un pagamento con configurazione carta &quot;Wordline&quot; viene completato con successo -- @1.2 " status="passed" time="46.451793"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_004_01
+  Schema dello scenario: Un pagamento con configurazione carta "Wordline" viene completato con successo -- @1.2 
+    Dato La pagina di checkout è aperta ... passed in 0.227s
+    E La lingua è impostata su "it" ... passed in 0.835s
+    E L'utente è autenticato ... passed in 7.123s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30201" ... passed in 0.336s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.195s
+    E L'utente clicca il pulsante verifica ... passed in 0.067s
+    E L'utente clicca il pulsante paga ... passed in 0.835s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.342s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.404s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.853s
+    E L'utente inserisce il numero carta "5255000260000014" ... passed in 3.466s
+    E L'utente inserisce la data di scadenza "12/30" ... passed in 0.146s
+    E L'utente inserisce il codice di sicurezza "123" ... passed in 0.128s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... passed in 0.154s
+    E L'utente seleziona il PSP con id "BNLIITRR" ... passed in 2.398s
+    E L'utente conferma la selezione del PSP ... passed in 0.084s
+    E L'utente clicca il pulsante paga finale ... passed in 0.056s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... passed in 28.800s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="features.FEAT_004_Checkout - Attivazione pagamento Autenticato.Attivazione pagamento Autenticato" name="Un pagamento con configurazione carta &quot;Worldpay&quot; viene completato con successo -- @1.3 " status="passed" time="32.541875"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @smoke @runnable @positive @CHECKOUT_004_01
+  Schema dello scenario: Un pagamento con configurazione carta "Worldpay" viene completato con successo -- @1.3 
+    Dato La pagina di checkout è aperta ... passed in 0.233s
+    E La lingua è impostata su "it" ... passed in 0.842s
+    E L'utente è autenticato ... passed in 6.951s
+    Quando L'utente inserisce i dati dell'avviso con un codice avviso con prefisso "30201" ... passed in 0.352s
+    E L'utente inserisce il codice fiscale del pagatore "77777777777" ... passed in 0.199s
+    E L'utente clicca il pulsante verifica ... passed in 0.070s
+    E L'utente clicca il pulsante paga ... passed in 0.835s
+    E L'utente inserisce l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.341s
+    E L'utente conferma l'email "ecommerce-test-mailgroup@pagopa.it" ... passed in 0.407s
+    E L'utente seleziona il metodo di pagamento "CP" ... passed in 0.851s
+    E L'utente inserisce il numero carta "4242424242424242" ... passed in 3.634s
+    E L'utente inserisce la data di scadenza "12/30" ... passed in 0.146s
+    E L'utente inserisce il codice di sicurezza "123" ... passed in 0.129s
+    E L'utente inserisce il nome dell'intestatario carta "Test test" ... passed in 0.146s
+    E L'utente seleziona il PSP con id "WOLLNLB1" ... passed in 2.902s
+    E L'utente conferma la selezione del PSP ... passed in 0.088s
+    E L'utente clicca il pulsante paga finale ... passed in 0.055s
+    Allora Viene mostrato un messaggio di pagamento completato con successo ... passed in 14.361s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
