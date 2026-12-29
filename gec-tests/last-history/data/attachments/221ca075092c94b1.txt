@@ -1,0 +1,38 @@
+POST https://api.uat.platform.pagopa.it/afm/marketplace-service/v1/payment-methods
+Params: {}
+Headers: {"User-Agent": "python-requests/2.33.0", "Accept-Encoding": "gzip, deflate, zstd", "Accept": "*/*", "Connection": "keep-alive", "Ocp-Apim-Subscription-Key": "***"}
+
+{
+  "id": "aeb73467-ec75-4eb5-a67f-8ae4bda1ef5c",
+  "payment_method_id": "CARDS-test",
+  "group": "CP",
+  "name": {
+    "IT": "Carte",
+    "EN": "CARDS"
+  },
+  "description": {
+    "IT": "Carta di debito o credito",
+    "EN": "Debit or Credit card"
+  },
+  "status": "ENABLED",
+  "payment_method_types": [
+    "CARTE"
+  ],
+  "metadata": {
+    "installments": "true"
+  },
+  "user_touchpoint": [
+    "CHECKOUT"
+  ],
+  "user_device": [
+    "IOS",
+    "ANDROID"
+  ],
+  "validity_date_from": "2005-03-23",
+  "range_amount": {
+    "min": 0,
+    "max": 999999999
+  },
+  "method_management": "ONBOARDABLE",
+  "payment_method_asset": "https://assets.cdn.platform.pagopa.it/creditcard/generic.png"
+}
