@@ -5,7 +5,7 @@ import json
 import os
 from pathlib import Path
 
-from nrt_secret_configs import config_placeholders, environment_configs, placeholders as _placeholders
+from nrt_secret_configs import config_placeholders, environment_configs, mask_secret, placeholders as _placeholders
 
 
 def validate_bundle(raw_bundle: str, target_env: str, test_path: Path) -> dict:
@@ -45,6 +45,10 @@ def main() -> None:
         os.environ.get("TARGET_ENV", ""),
         args.test_path,
     )
+    # GitHub only masks the whole bundle: mask each value before the tests can log one.
+    for secrets in bundle.values():
+        for value in secrets.values():
+            mask_secret(value)
     destination = Path("config/.secrets.yaml")
     destination.parent.mkdir(parents=True, exist_ok=True)
     with open(os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as output:

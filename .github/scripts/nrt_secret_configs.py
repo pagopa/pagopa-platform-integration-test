@@ -1,11 +1,20 @@
-"""Discover secret placeholders in suite environment YAML files."""
+"""Discover secret placeholders in suite environment YAML files and mask their values."""
 
+import os
 from pathlib import Path
 
 from dynaconf import Dynaconf
 
 
 SUITE_ROOTS = tuple(Path("src") / category for category in ("integration", "e2e", "api"))
+
+
+def mask_secret(value: str) -> None:
+    """Ask GitHub Actions to hide a value in the logs of the current job."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        # Workflow commands are single-line: the runner decodes these escapes.
+        escaped = value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        print(f"::add-mask::{escaped}")
 
 
 def placeholders(value) -> set[str]:

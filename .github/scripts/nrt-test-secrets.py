@@ -204,6 +204,43 @@ class NrtSecretsTests(unittest.TestCase):
             finally:
                 os.chdir(original_directory)
 
+    def _run_prepare(self, environment, bundle):
+        original_directory = Path.cwd()
+        output = StringIO()
+        with tempfile.TemporaryDirectory() as directory:
+            try:
+                os.chdir(directory)
+                suite_path = Path("src/api/new-suite")
+                suite_path.mkdir(parents=True)
+                (suite_path / "uat.yaml").write_text('token: "$used-key"\n')
+                with (
+                    patch.object(sys, "argv", ["nrt-prepare-secrets.py", str(suite_path)]),
+                    patch.object(sys, "stdout", output),
+                    patch.dict(os.environ, {
+                        "TARGET_ENV": "uat", "NRT_SECRETS_BUNDLE": json.dumps(bundle), **environment,
+                    }, clear=True),
+                ):
+                    PREPARE.main()
+                self.assertEqual(json.loads(Path("config/.secrets.yaml").read_text()), bundle)
+            finally:
+                os.chdir(original_directory)
+        return output.getvalue().splitlines()
+
+    def test_prepare_masks_every_bundle_value_in_github_actions(self):
+        bundle = {"uat": {"used-key": "synthetic-used", "other-key": "synthetic-other"}}
+        lines = self._run_prepare({"GITHUB_ACTIONS": "true"}, bundle)
+        self.assertEqual([line for line in lines if line.startswith("::")], ["::add-mask::synthetic-used", "::add-mask::synthetic-other"])
+
+    def test_prepare_escapes_multiline_values_in_mask_commands(self):
+        bundle = {"uat": {"used-key": "first%0A\r\nsecond"}}
+        lines = self._run_prepare({"GITHUB_ACTIONS": "true"}, bundle)
+        self.assertIn("::add-mask::first%250A%0D%0Asecond", lines)
+        self.assertNotIn("second", lines)
+
+    def test_prepare_never_prints_values_outside_github_actions(self):
+        lines = self._run_prepare({}, {"uat": {"used-key": "synthetic-used"}})
+        self.assertNotIn("synthetic-used", "\n".join(lines))
+
     def test_local_yaml_secrets_remain_supported(self):
         with tempfile.TemporaryDirectory() as directory:
             bundle_path = Path(directory) / "local.yaml"
