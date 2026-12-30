@@ -206,7 +206,8 @@ retain their own credential contracts and are not migrated by this cutover.
 
 The plaintext file is created with restrictive permissions and removed after test and
 report generation, including on failure. Secret values must not be printed, included in
-step summaries, or placed in artifacts. GitHub Environment secrets have a 48 KB limit;
+step summaries, or placed in artifacts. GitHub masks the bundle only as a whole, so the
+preflight step also masks each value in the logs of the test job. GitHub Environment secrets have a 48 KB limit;
 the generated bundle is checked against that limit before publication.
 
 Local cutover regression tests use synthetic credentials only and can be run from the

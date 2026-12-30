@@ -16,16 +16,11 @@ from nacl.public import PublicKey, SealedBox
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.conf.configuration import get_secrets_resolver
-from nrt_secret_configs import SUITE_ROOTS, config_placeholders, environment_configs
+from nrt_secret_configs import SUITE_ROOTS, config_placeholders, environment_configs, mask_secret
 
 
 GITHUB_PAT_SECRET_NAME = "pagopa-platform-domain-github-bot-cd-pat"
 MAX_GITHUB_SECRET_BYTES = 48 * 1024
-
-
-def _mask_secret(value: str) -> None:
-    if os.environ.get("GITHUB_ACTIONS") == "true":
-        print(f"::add-mask::{value}")
 
 
 def _required_environment_value(name: str) -> str:
@@ -75,7 +70,7 @@ def _resolve_bundle(resolver, target_env: str, resolved_values: dict[str, str]) 
                         f"Key Vault secret {vault_secret_name} is empty or unavailable "
                         f"({config_path})"
                     )
-                _mask_secret(value)
+                mask_secret(value)
                 resolved_values[placeholder_name] = value
 
             bundle[placeholder_name] = value
@@ -190,7 +185,7 @@ def main() -> None:
         github_token = resolver.resolve(GITHUB_PAT_SECRET_NAME)
         if not github_token:
             raise RuntimeError(f"Key Vault secret {GITHUB_PAT_SECRET_NAME} is empty or unavailable")
-        _mask_secret(github_token)
+        mask_secret(github_token)
 
         bundle = _resolve_bundle(
             resolver,
