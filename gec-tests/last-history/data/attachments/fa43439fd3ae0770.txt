@@ -1,0 +1,27 @@
+POST https://api.uat.platform.pagopa.it/afm/calculator-service/v1/payment-methods/search
+Params: {}
+Headers: {"User-Agent": "python-requests/2.33.0", "Accept-Encoding": "gzip, deflate, zstd", "Accept": "*/*", "Connection": "keep-alive", "Ocp-Apim-Subscription-Key": "***"}
+
+{
+  "userTouchpoint": "IO",
+  "userDevice": "IOS",
+  "totalAmount": 1200,
+  "paymentNotice": [
+    {
+      "paymentAmount": 1200,
+      "primaryCreditorInstitution": "BPPIITRRZZZ",
+      "transferList": [
+        {
+          "creditorInstitution": "BPPIITRRZZZ",
+          "transferCategory": "TAX1"
+        },
+        {
+          "creditorInstitution": "77777777778",
+          "transferCategory": "TAX2"
+        }
+      ]
+    }
+  ],
+  "allCCp": true,
+  "targetKey": "string"
+}

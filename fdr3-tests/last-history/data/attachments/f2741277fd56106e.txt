@@ -1,0 +1,35 @@
+PUT https://api.uat.platform.pagopa.it/fdr-psp/service/v1/psps/88888888888/fdrs/2027-01-0188888888888-063255530465/payments/add
+Params: {}
+Headers: {"User-Agent": "python-requests/2.33.0", "Accept-Encoding": "gzip, deflate, zstd", "Accept": "*/*", "Connection": "keep-alive", "Ocp-Apim-Subscription-Key": "***"}
+
+{
+  "payments": [
+    {
+      "idTransfer": 1,
+      "iuv": "769503945905584",
+      "iur": "21efe373bdbd4aed9a286ece4b0b6c72",
+      "index": 1,
+      "pay": 100.0,
+      "payStatus": "EXECUTED",
+      "payDate": "2027-01-01T06:32:55Z"
+    },
+    {
+      "idTransfer": 1,
+      "iuv": "027651316318087",
+      "iur": "a818337fd1154f5b951b04e80783c235",
+      "index": 2,
+      "pay": 100.0,
+      "payStatus": "EXECUTED",
+      "payDate": "2026-12-31T06:32:55Z"
+    },
+    {
+      "idTransfer": 1,
+      "iuv": "868391009682777",
+      "iur": "b9f7125f15db4e7fa59ea8568ddb4a56",
+      "index": 3,
+      "pay": 100.0,
+      "payStatus": "EXECUTED",
+      "payDate": "2026-12-30T06:32:55Z"
+    }
+  ]
+}
